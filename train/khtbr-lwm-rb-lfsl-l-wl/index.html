@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>اختبار علوم رابع — الفصل الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eaf4ee; --card:#ffffff; --ink:#12312a; --muted:#5b7268;
+    --primary:#0e7a5f; --deep:#0a4d3a; --deep2:#0d6e52; --accent:#f2a81d;
+    --line:#d7e6dc; --chip:#e2f0e7;
+    --ok:#147a43; --ok-bg:#e2f5e8; --bad:#c0392b; --bad-bg:#fdecea;
+    --shadow:0 10px 28px rgba(10,77,58,.12);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1a15; --card:#12261f; --ink:#e7f3ec; --muted:#9db8ab;
+      --primary:#2fbf94; --deep:#08382a; --deep2:#0a4d3a; --accent:#f5b93f;
+      --line:#214034; --chip:#173328;
+      --ok:#4ade80; --ok-bg:#123524; --bad:#f87171; --bad-bg:#3a1a1a;
+      --shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Tajawal",system-ui,sans-serif; line-height:1.8;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.display{font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif;line-height:1.5}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+
+  /* ---------- header ---------- */
+  header{
+    background:linear-gradient(160deg,var(--deep) 0%,var(--deep2) 70%,var(--primary) 130%);
+    color:#fff; padding:30px 16px 64px; position:relative; overflow:hidden;
+  }
+  header .inner{max-width:760px;margin:0 auto;position:relative;z-index:1}
+  header .kicker{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.25);border-radius:999px;
+    padding:2px 14px;font-size:.92rem;font-weight:700;
+  }
+  header h1{font-size:2.15rem;font-weight:800;margin:14px 0 2px}
+  header .sub{font-size:1.08rem;opacity:.92;margin:0}
+  header .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  header .stats span{
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+    border-radius:12px;padding:4px 14px;font-weight:700;font-size:.95rem;
+  }
+  header .stats b{color:var(--accent);font-size:1.1rem}
+  .deco{position:absolute;inset-inline-end:-30px;top:-20px;opacity:.16;z-index:0}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px 20px;
+  }
+  .lift{margin-top:-44px;position:relative;z-index:2}
+
+  /* ---------- start ---------- */
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
+  .how div{background:var(--chip);border-radius:16px;padding:12px 10px;text-align:center}
+  .how .n{
+    width:34px;height:34px;margin:0 auto 4px;border-radius:50%;
+    background:var(--primary);color:#fff;font-weight:800;font-size:1.05rem;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Baloo Bhaijaan 2",sans-serif;
+  }
+  .how p{margin:0;font-size:.95rem;font-weight:700;line-height:1.6}
+  .sec-list{list-style:none;margin:14px 0 0;padding:0}
+  .sec-list li{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:10px 4px;border-bottom:1px dashed var(--line);font-weight:700;
+  }
+  .sec-list li:last-child{border-bottom:0}
+  .sec-list .cnt{
+    background:var(--chip);color:var(--primary);border-radius:999px;
+    padding:0 12px;font-size:.9rem;white-space:nowrap;
+  }
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    min-height:60px;border:0;border-radius:16px;padding:12px 20px;
+    font-size:1.2rem;font-weight:800;font-family:"Baloo Bhaijaan 2",sans-serif;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:linear-gradient(160deg,var(--primary),var(--deep2));color:#fff;box-shadow:0 8px 20px rgba(14,122,95,.35)}
+  .btn-accent{background:linear-gradient(160deg,#f7bc45,var(--accent));color:#4a3200;box-shadow:0 8px 20px rgba(242,168,29,.35)}
+  .btn-ghost{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+  .start-btn{margin-top:20px}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .home-btn{
+    flex:0 0 auto;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);
+    background:var(--card);color:var(--primary);font-size:1.25rem;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .progress{flex:1}
+  .progress .row{display:flex;justify-content:space-between;font-weight:800;font-size:.98rem}
+  .progress .row .score{color:var(--primary)}
+  .bar{height:12px;background:var(--chip);border-radius:999px;overflow:hidden;margin-top:4px}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),var(--primary));transition:width .35s ease}
+  .tally{display:flex;gap:8px;margin-top:10px}
+  .tally span{border-radius:999px;padding:1px 14px;font-weight:800;font-size:.92rem}
+  .tally .ok{background:var(--ok-bg);color:var(--ok)}
+  .tally .bad{background:var(--bad-bg);color:var(--bad)}
+  .mode-tag{
+    display:none;background:var(--accent);color:#4a3200;font-weight:800;
+    border-radius:999px;padding:1px 14px;font-size:.92rem;
+  }
+  .mode-tag.on{display:inline-block}
+
+  .section-chip{
+    display:inline-block;background:var(--chip);color:var(--primary);
+    font-weight:800;border-radius:999px;padding:2px 16px;font-size:.95rem;margin-bottom:12px;
+  }
+  .q-text{font-size:1.32rem;font-weight:800;line-height:1.9;margin:0 0 18px}
+  .options{display:grid;gap:12px}
+  .opt{
+    display:flex;align-items:flex-start;gap:12px;width:100%;text-align:start;
+    min-height:60px;padding:14px 16px;border-radius:16px;
+    border:2px solid var(--line);background:var(--card);color:var(--ink);
+    font-size:1.1rem;font-weight:700;line-height:1.75;
+    transition:border-color .12s ease, background .12s ease, transform .1s ease;
+  }
+  .opt:not(:disabled):hover{border-color:var(--primary)}
+  .opt:not(:disabled):active{transform:scale(.99)}
+  .opt .letter{
+    flex:0 0 auto;width:36px;height:36px;border-radius:12px;margin-top:1px;
+    background:var(--chip);color:var(--primary);font-weight:800;font-size:1.05rem;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Baloo Bhaijaan 2",sans-serif;
+  }
+  .opt .label{flex:1}
+  .opt .mark{margin-inline-start:auto;flex:0 0 auto;font-size:1.3rem;font-weight:800;visibility:hidden}
+  .opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+  .opt.correct .letter{background:var(--ok);color:#fff}
+  .opt.correct .mark{visibility:visible;color:var(--ok)}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .opt.wrong .letter{background:var(--bad);color:#fff}
+  .opt.wrong .mark{visibility:visible;color:var(--bad)}
+  .opt.dim{opacity:.55}
+  .opt:disabled{cursor:default;color:var(--ink)}
+
+  .feedback{display:none;margin-top:18px;border-radius:16px;padding:16px 18px}
+  .feedback.show{display:block;animation:pop .25s ease}
+  .feedback.ok{background:var(--ok-bg)}
+  .feedback.bad{background:var(--bad-bg)}
+  .feedback h3{margin:0 0 4px;font-size:1.25rem}
+  .feedback.ok h3{color:var(--ok)} .feedback.bad h3{color:var(--bad)}
+  .feedback p{margin:0;font-size:1.05rem}
+  .feedback .why{font-weight:800}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    .feedback.show{animation:none} .bar i{transition:none} .btn,.opt{transition:none}
+  }
+  .next-btn{margin-top:16px;display:none}
+  .next-btn.show{display:flex}
+
+  /* ---------- results ---------- */
+  .result-head{text-align:center}
+  .ring-wrap{position:relative;width:176px;height:176px;margin:6px auto 4px}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-bg{fill:none;stroke:var(--chip);stroke-width:14}
+  .ring-fg{fill:none;stroke:var(--primary);stroke-width:14;stroke-linecap:round;
+    transition:stroke-dashoffset 1s ease}
+  @media (prefers-reduced-motion: reduce){.ring-fg{transition:none}}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center}
+  .ring-center .pct{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:2.5rem;
+    font-weight:800;line-height:1.2;color:var(--primary)}
+  .ring-center .frac{font-weight:800;color:var(--muted);font-size:.92rem;max-width:120px;line-height:1.5}
+  .result-msg{font-size:1.45rem;font-weight:800;margin:8px 0 0}
+  .result-sub{color:var(--muted);font-weight:700;margin:2px 0 0}
+
+  .sec-scores{margin-top:22px;display:grid;gap:14px}
+  .sec-score .row{display:flex;justify-content:space-between;font-weight:800;gap:10px}
+  .sec-score .row .val{color:var(--primary);white-space:nowrap}
+  .sec-score .bar{height:10px}
+  .sec-score .bar i{background:var(--primary)}
+  .sec-score.full .bar i{background:var(--accent)}
+
+  .actions{display:grid;gap:12px;margin-top:24px}
+  .review{margin-top:28px}
+  .review h2{font-size:1.4rem;margin:0 0 4px}
+  .review .hint{color:var(--muted);font-weight:700;margin:0 0 14px}
+  .mistake{
+    border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;
+    background:var(--card);
+  }
+  .mistake .m-sec{color:var(--primary);font-weight:800;font-size:.92rem}
+  .mistake .m-q{font-weight:800;font-size:1.12rem;margin:2px 0 10px;line-height:1.85}
+  .mistake .m-line{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-weight:700}
+  .mistake .m-line .tag{flex:0 0 auto;border-radius:8px;padding:0 10px;font-size:.88rem;font-weight:800;margin-top:3px}
+  .mistake .yours .tag{background:var(--bad-bg);color:var(--bad)}
+  .mistake .right .tag{background:var(--ok-bg);color:var(--ok)}
+  .mistake .m-why{margin:10px 0 0;background:var(--chip);border-radius:12px;padding:10px 14px}
+  .perfect{
+    text-align:center;background:var(--ok-bg);color:var(--ok);border-radius:16px;
+    padding:18px;font-weight:800;font-size:1.2rem;margin-top:24px;
+  }
+  footer{text-align:center;color:var(--muted);font-weight:700;font-size:.95rem;margin-top:28px}
+  .hidden{display:none !important}
+  @media (max-width:480px){
+    header h1{font-size:1.8rem}
+    .q-text{font-size:1.2rem}
+    .how p{font-size:.88rem}
+    .card{padding:20px 16px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="deco" width="220" height="220" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+    <path d="M50 8 C78 22 90 48 86 78 C58 84 30 74 16 50 C24 28 36 14 50 8Z" fill="#fff"/>
+    <path d="M50 12 C48 38 44 62 30 84" stroke="#0a4d3a" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <div class="inner">
+    <span class="kicker">🌿 اختبار مركزي — تدريب تفاعلي</span>
+    <h1>علوم الصف الرابع</h1>
+    <p class="sub">الفصل الدراسي الأول • نموذج المنطقة الشرقية 1447هـ</p>
+    <div class="stats">
+      <span><b>45</b> سؤالًا</span>
+      <span><b>4</b> أسئلة رئيسة</span>
+      <span>تصحيح فوري مع الشرح</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ======= start ======= -->
+  <section id="screen-start" class="card lift">
+    <h2 style="margin:0 0 12px;font-size:1.45rem">كيف تتدرب؟</h2>
+    <div class="how">
+      <div><div class="n">1</div><p>اختر الإجابة باللمس</p></div>
+      <div><div class="n">2</div><p>اعرف الصواب وسببه فورًا</p></div>
+      <div><div class="n">3</div><p>راجع أخطاءك وتدرّب عليها</p></div>
+    </div>
+    <ul class="sec-list" id="sec-list"></ul>
+    <button class="btn btn-primary start-btn" id="btn-start">ابدأ التدريب ←</button>
+  </section>
+
+  <!-- ======= quiz ======= -->
+  <section id="screen-quiz" class="hidden" style="margin-top:-44px;position:relative;z-index:2">
+    <div class="card">
+      <div class="quiz-top">
+        <button class="home-btn" id="btn-home" aria-label="العودة للبداية" title="العودة للبداية">⌂</button>
+        <div class="progress">
+          <div class="row">
+            <span id="q-counter">السؤال 1 من 45</span>
+            <span class="score" id="q-score">النقاط: 0</span>
+          </div>
+          <div class="bar"><i id="q-bar"></i></div>
+        </div>
+      </div>
+      <div class="tally">
+        <span class="mode-tag" id="mode-tag">🎯 تدريب الأخطاء فقط</span>
+        <span class="ok" id="tally-ok">✓ صح: 0</span>
+        <span class="bad" id="tally-bad">✗ خطأ: 0</span>
+      </div>
+      <div style="margin-top:18px">
+        <span class="section-chip" id="q-section"></span>
+        <p class="q-text" id="q-text"></p>
+        <div class="options" id="q-options"></div>
+        <div class="feedback" id="feedback" aria-live="polite">
+          <h3 id="feedback-title"></h3>
+          <p><span class="why">لماذا؟ </span><span id="feedback-text"></span></p>
+        </div>
+        <button class="btn btn-primary next-btn" id="btn-next">السؤال التالي ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= results ======= -->
+  <section id="screen-result" class="hidden" style="margin-top:-44px;position:relative;z-index:2">
+    <div class="card">
+      <div class="result-head">
+        <h2 id="result-title" style="margin:0;font-size:1.5rem">نتيجتك</h2>
+        <div class="ring-wrap">
+          <svg width="176" height="176" viewBox="0 0 176 176" aria-hidden="true">
+            <circle class="ring-bg" cx="88" cy="88" r="78"></circle>
+            <circle class="ring-fg" id="ring-fg" cx="88" cy="88" r="78"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="pct" id="result-pct">0٪</div>
+            <div class="frac" id="result-frac"></div>
+          </div>
+        </div>
+        <p class="result-msg" id="result-msg"></p>
+        <p class="result-sub" id="result-sub"></p>
+      </div>
+
+      <div class="sec-scores" id="sec-scores"></div>
+
+      <div class="perfect hidden" id="perfect-box">🎉 أحسنت! لا توجد أخطاء — إجاباتك كلها صحيحة</div>
+
+      <div class="actions">
+        <button class="btn btn-accent hidden" id="btn-retry-mistakes">🎯 تدرّب على أخطائي فقط</button>
+        <button class="btn btn-primary" id="btn-restart-full">↻ إعادة الاختبار كاملًا</button>
+        <button class="btn btn-ghost" id="btn-back-home">العودة للبداية</button>
+      </div>
+
+      <div class="review hidden" id="review">
+        <h2>مراجعة الأخطاء</h2>
+        <p class="hint">اقرأ كل خطأ وسبب الإجابة الصحيحة، ثم تدرّب عليها فقط.</p>
+        <div id="mistake-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>أسئلة من نموذج الاختبار المركزي للعلوم — المنطقة الشرقية 1447هـ • الصف الرابع، الفصل الأول</footer>
+</div>
+
+<script>
+"use strict";
+var QUESTIONS = [{"answer": 0, "explain": "الطعام الملوث ينقل مسببات المرض إلى الجسم، أما البقية فهي طرق وقاية.", "options": ["تناول طعام ملوث", "تغطية الفم عند العطاس", "غسل اليدين بانتظام", "تناول الأغذية الصحية"], "q": "من طرق انتقال العدوى:", "section": "السؤال الأول: اختر الإجابة الصحيحة"}, {"answer": 2, "explain": "الأرنب يتنفس بالرئتين والسمكة بالخياشيم، وكلاهما له قلب يضخ الدم.", "options": ["كلاهما يتنفس بالخياشيم ولديهما قلب", "الأرنب يتنفس بالخياشيم، والسمكة بالرئتين ولديهما قلب", "الأرنب يتنفس بالرئتين والسمكة بالخياشيم، ولديهما قلب", "الأرنب والسمكة لا يمتلكان قلب وكلاهما يتنفس بالرئتين"], "q": "أي مما يلي يعبّر عن أوجه التشابه والاختلاف بين الأرنب والسمكة من حيث الجهازين الدوري والتنفسي؟", "section": "السؤال الأول: اختر الإجابة الصحيحة"}, {"answer": 3, "explain": "النوم المبكر الكافي يريح الجسم ويحافظ على نشاطه وتركيزه.", "options": ["زيادة الشعور بالتعب", "ضعف التركيز في اليوم التالي", "فقدان الشهية للطعام", "يحافظ على نشاط الجسم"], "q": "من فوائد النوم مبكرا:", "section": "السؤال الأول: اختر الإجابة الصحيحة"}, {"answer": 1, "explain": "لون الشعر ينتقل بالوراثة، أما طريقة الحديث فيتعلمها الإنسان من بيئته فهي مكتسبة.", "options": ["كلتاهما صفات موروثة", "لون الشعر صفة موروثة، وطريقة الحديث صفة مكتسبة", "لون الشعر صفة مكتسبة، وطريقة الحديث صفة موروثة", "كلتاهما صفات مكتسبة"], "q": "لاحظت طالبة أن صديقتها تشبه والدتها في لون الشعر، لكنها تختلف عنها في طريقة الحديث أمام الآخرين. أي العبارات التالية تُظهر تطبيقا صحيحا للمقارنة بين الصفات الموروثة والمكتسبة؟", "section": "السؤال الأول: اختر الإجابة الصحيحة"}, {"answer": 2, "explain": "الصحة هي اكتمال السلامة الجسدية والعقلية والنفسية.", "options": ["التغذية", "المناعة", "الصحة", "المرض"], "q": "حالة اكتمال السلامة جسديا وعقليا ونفسيا يسمى بـ:", "section": "السؤال الأول: اختر الإجابة الصحيحة"}, {"answer": 0, "explain": "الأنفلونزا مرض يسببه فيروس.", "options": ["الفيروس", "البكتيريا", "الفطريات", "الديدان"], "q": "أصيب أحد الطلاب بالأنفلونزا. ما نوع المخلوق الدقيق الذي سبب له المرض؟", "section": "السؤال الأول: اختر الإجابة الصحيحة"}, {"answer": 0, "explain": "السحلية والسنجاب من الفقاريات لوجود عمود فقري لديهما.", "options": ["كلاهما يمتلك عمودا فقاريا", "كلاهما يعيش على اليابسة", "كلاهما يتغذى على النباتات", "كلاهما يتكاثر بالبيض"], "q": "كيف يمكن لكل من السحلية والسنجاب أن يكونا في الشعبة نفسها؟", "section": "السؤال الأول: اختر الإجابة الصحيحة"}, {"answer": 3, "explain": "تلف الجهاز الهضمي يمنع هضم الغذاء وامتصاصه فيضعف الحيوان ويفقد طاقته.", "options": ["يزداد نشاط الحيوان", "يبقى الحيوان بصحة جيدة", "تزداد كمية الطعام في جسمه", "يضعف الحيوان ويفقد طاقته"], "q": "إذا تعرّض الجهاز الهضمي لحيوان للتلف، فما النتيجة الأكثر احتمالا؟", "section": "السؤال الأول: اختر الإجابة الصحيحة"}, {"answer": 2, "explain": "الرئة عضو يتكون من أنسجة مختلفة ويؤدي وظيفة التنفس.", "options": ["خلية", "نسيج", "عضو", "جهاز حيوي"], "q": "حسب مستويات التنظيم، يمكن تصنيف الرئة على أنها:", "section": "السؤال الأول: اختر الإجابة الصحيحة"}, {"answer": 0, "explain": "الجماعة الحيوية أفراد النوع الواحد كالضفادع، والمجتمع الحيوي جميع الجماعات في المكان.", "options": ["الضفادع جماعة حيوية، وجميع الكائنات مجتمع حيوي", "الضفادع مجتمع حيوي، وجميع الكائنات الحية جماعة حيوية", "النباتات والحيوانات معا جماعة حيوية", "كل نوع من الكائنات في البركة يمثل مجتمعا حيويا"], "q": "«في بركة ماء، توجد مجموعة من الضفادع تعيش مع أسماك ونباتات مائية وحشرات» من خلال هذه العبارة، حدّد أي مما يلي يُعد جماعة حيوية، وأيها يُعد مجتمعا حيويا.", "section": "السؤال الأول: اختر الإجابة الصحيحة"}, {"answer": 0, "explain": "العبارة صحيحة كما هي؛ فتكيف المخلوق هو استجابته وملاءمته لتغيرات بيئته ليبقى حيا.", "options": ["التكيف", "التلوث", "العدوى", "الانقراض"], "q": "صوّب الكلمة التي تحتها خط في العبارة: «استجابة الحيوان للتغير الحادث في بيئته يسمى التكيف». الكلمة الصحيحة هي:", "section": "السؤال الثاني (أ): صوّب الكلمة التي تحتها خط"}, {"answer": 2, "explain": "خلايا الدم البيضاء هي التي تهاجم مسببات المرض وتدافع عن الجسم.", "options": ["خلايا الدم الحمراء", "الخلايا العصبية", "خلايا الدم البيضاء", "الخلايا العضلية"], "q": "صوّب الكلمة التي تحتها خط في العبارة: «الخلايا التي تهاجم مسببات المرض هي الخلايا التنفسية». الكلمة الصحيحة هي:", "section": "السؤال الثاني (أ): صوّب الكلمة التي تحتها خط"}, {"answer": 3, "explain": "الجهاز العصبي هو الذي يتحكم في جميع أجهزة الجسم وينسق عملها.", "options": ["الجهاز التنفسي", "الجهاز العضلي", "الجهاز الهضمي", "الجهاز العصبي"], "q": "صوّب الكلمة التي تحتها خط في العبارة: «الجهاز الدوري الدموي هو الذي يتحكم في جميع أجهزة الجسم». الكلمة الصحيحة هي:", "section": "السؤال الثاني (أ): صوّب الكلمة التي تحتها خط"}, {"answer": 2, "explain": "المملكة هي أكبر مجموعة تصنف إليها المخلوقات الحية.", "options": ["الطائفة", "النوع", "المملكة", "الفصيلة"], "q": "صوّب الكلمة التي تحتها خط في العبارة: «المجموعة الكبرى التي تصنف إليها المخلوقات الحية تسمى الشعبة». الكلمة الصحيحة هي:", "section": "السؤال الثاني (أ): صوّب الكلمة التي تحتها خط"}, {"answer": 0, "explain": "المرض هو الحالة غير الطبيعية التي تؤثر على جسم المخلوق الحي.", "options": ["المرض", "التكيف", "الصحة", "المناعة"], "q": "صوّب الكلمة التي تحتها خط في العبارة: «العدوى حالة غير طبيعية تؤثر على جسم المخلوق الحي». الكلمة الصحيحة هي:", "section": "السؤال الثاني (أ): صوّب الكلمة التي تحتها خط"}, {"answer": 0, "explain": "اختفاء أفراد النوع كلها من الأرض يسمى الانقراض.", "options": ["الانقراض", "التكيف", "الهجرة", "السبات"], "q": "صوّب الكلمة التي تحتها خط في العبارة: «اختفاء أو عدم وجود أفراد النوع كلها يسمى التلوث». الكلمة الصحيحة هي:", "section": "السؤال الثاني (أ): صوّب الكلمة التي تحتها خط"}, {"answer": 1, "explain": "التهام الجراد للنباتات يقللها فيقل غذاء الكائنات المعتمدة عليها ويختل توازن النظام البيئي.", "options": ["زيادة كمية النباتات في الحقل", "نقص كمية النباتات وقلة الغذاء للكائنات التي تتغذى عليها", "زيادة كمية الأمطار على الحقل", "اختفاء الجراد من الحقل"], "q": "اجتاحت أسراب من الجراد أحد الحقول الزراعية، والتهمت كميات كبيرة من النباتات خلال فترة قصيرة. من خلال هذه العبارة، ما التغير الذي أحدثه الجراد في النظام البيئي؟", "section": "السؤال الثاني (ب)"}, {"answer": 2, "explain": "الرمال والصبار والشمس الساطعة من ملامح المنطقة الحيوية الصحراوية.", "options": ["الغابة المطيرة", "المنطقة القطبية", "الصحراء", "المحيط"], "q": "انظر إلى الشكل الذي يوضح أحد المناطق الحيوية (رمال وجبال ونبات الصبار وشمس ساطعة). ما اسم المنطقة الحيوية؟", "section": "السؤال الثاني (ب)"}, {"answer": 0, "explain": "تتميز الصحراء بقلة الأمطار وارتفاع الحرارة نهارا وقلة النباتات.", "options": ["قلة الأمطار وارتفاع درجة الحرارة نهارا", "كثرة الأمطار واعتدال الحرارة طوال العام", "وجود الجليد طوال العام وانخفاض الحرارة", "كثافة الأشجار العالية وكثرة الأنهار"], "q": "عدّد اثنين من مميزات المنطقة الحيوية الصحراوية:", "section": "السؤال الثاني (ب)"}, {"answer": 2, "explain": "المناعة الطبيعية موجودة في الجسم أو ينتجها بعد الإصابة، والاصطناعية تكتسب بالتطعيم.", "options": ["لا فرق بينهما", "الطبيعية من الأدوية، والاصطناعية من الغذاء", "الطبيعية ينتجها الجسم بنفسه، والاصطناعية تكتسب بالتطعيم", "الطبيعية تكتسب بالتطعيم، والاصطناعية يولد بها الإنسان"], "q": "ما الفرق بين المناعة الطبيعية والمناعة الاصطناعية؟ (يكتفى بذكر فرق واحد)", "section": "السؤال الثاني (ج)"}, {"answer": 3, "explain": "الرخويات أجسامها لينة ولها تراكيب صلبة كالأصداف تحميها.", "options": ["الديدان الحلقية", "الديدان الأسطوانية", "اللاسعات", "الرخويات"], "q": "اختر المجموعة المناسبة للخصائص التالية: «أجسامها لينة، لها تراكيب صلبة لدعمها وحمايتها».", "section": "السؤال الثالث (أ): المطابقة"}, {"answer": 0, "explain": "اللاسعات كقنديل البحر لها لوامس تشبه الأذرع تستخدمها للإمساك بالفريسة.", "options": ["اللاسعات", "الرخويات", "الديدان الحلقية", "الديدان الأسطوانية"], "q": "اختر المجموعة المناسبة للخصائص التالية: «لها أجزاء تشبه الأذرع تسمى لوامس».", "section": "السؤال الثالث (أ): المطابقة"}, {"answer": 3, "explain": "الديدان الأسطوانية رفيعة مدببة النهايات وبعضها يعيش متطفلا داخل أجسام الحيوانات.", "options": ["اللاسعات", "الرخويات", "الديدان الحلقية", "الديدان الأسطوانية"], "q": "اختر المجموعة المناسبة للخصائص التالية: «لها أجسام رفيعة ونهايات مدببة وتعيش داخل أجسام بعض الحيوانات».", "section": "السؤال الثالث (أ): المطابقة"}, {"answer": 1, "explain": "الفجوة العصارية كبيرة في الخلية النباتية وتخزن الماء والمواد.", "options": ["النواة", "الفجوة العصارية", "الجدار الخلوي", "البلاستيدات الخضراء"], "q": "أمامك رسم الخلية النباتية، السهم العلوي يشير إلى الجزء الكبير في وسط الخلية. ما اسم هذا الجزء؟", "section": "السؤال الثالث (ب)"}, {"answer": 0, "explain": "الجدار الخلوي طبقة صلبة تحيط بالخلية النباتية وتدعمها وتحميها.", "options": ["الجدار الخلوي", "السيتوبلازم", "الغشاء البلازمي", "النواة"], "q": "أمامك رسم الخلية النباتية، السهم السفلي يشير إلى الطبقة الخارجية الصلبة المحيطة بالخلية. ما اسم هذا الجزء؟", "section": "السؤال الثالث (ب)"}, {"answer": 0, "explain": "نجم البحر والإسفنج كلاهما حيوان بحري لا فقاري، أي ليس له عمود فقري.", "options": ["كلاهما من اللافقاريات البحرية", "كلاهما من الفقاريات", "كلاهما يتنفس بالرئتين", "كلاهما من الأسماك"], "q": "أمامك نوعان من المخلوقات الحية البحرية: (نجم البحر، حيوان الإسفنج)، ما وجه التشابه بين هذه المخلوقات؟", "section": "السؤال الثالث (ب)"}, {"answer": 1, "explain": "الجراد يتغذى على النبات، والضفدع على الجراد، والثعبان على الضفدع، والصقر على الثعبان.", "options": ["جراد ← نبات ← ضفدع ← ثعبان ← صقر", "نبات ← جراد ← ضفدع ← ثعبان ← صقر", "نبات ← ضفدع ← جراد ← صقر ← ثعبان", "صقر ← ثعبان ← ضفدع ← جراد ← نبات"], "q": "أمامك مجموعة من الكائنات الحية: نبات، جراد، ضفدع، ثعبان، صقر. أكمل السلسلة الغذائية باختيار الترتيب الصحيح لانتقال الطاقة:", "section": "السؤال الثالث (ب)"}, {"answer": 1, "explain": "ميل أزهار تباع الشمس نحو ضوء الشمس استجابة لمؤثر خارجي هو الضوء.", "options": ["التكاثر", "الاستجابة للمؤثرات", "التنفس", "الإخراج"], "q": "تُظهر الصورة التي أمامك أزهار نبات تباع الشمس حيث تميل في الاتجاه نفسه، وهي تمثل أحد الأدلة على أن النباتات تقوم بوظائف المخلوقات الحية. ما الوظيفة التي يؤديها النبات في هذه الصورة؟", "section": "السؤال الثالث (ج)"}, {"answer": 3, "explain": "العنكبوت من المفصليات لأن أرجله مفصلية، أما الأخطبوط فمن الرخويات.", "options": ["كلاهما من المفصليات", "لا أحد منهما من المفصليات", "الأخطبوط؛ لأن له أذرعا كثيرة", "العنكبوت؛ لأن له أرجل مفصلية"], "q": "ضع دائرة حول الإجابة الصحيحة: أي مما يلي يُعد من المفصليات: (العنكبوت - الأخطبوط)؟ ولماذا؟", "section": "السؤال الثالث (ج)"}, {"answer": 2, "explain": "الجمل من الثدييات، والثدييات ثابتة درجة حرارة الجسم.", "options": ["لا فقارية", "برمائية", "ثابتة درجة الحرارة", "متغيرة درجة الحرارة"], "q": "صنف الحيوانات الفقارية التالية إلى حيوانات ثابتة درجة الحرارة وحيوانات متغيرة درجة الحرارة: (الجمل - السلمندر - الببغاء - الأسماك). الجمل من الحيوانات:", "section": "السؤال الثالث (د)"}, {"answer": 1, "explain": "السلمندر من البرمائيات، وحرارة جسمه تتغير بتغير حرارة البيئة.", "options": ["ثابتة درجة الحرارة", "متغيرة درجة الحرارة", "لا فقارية", "ثديية"], "q": "صنف الحيوانات الفقارية التالية إلى حيوانات ثابتة درجة الحرارة وحيوانات متغيرة درجة الحرارة: (الجمل - السلمندر - الببغاء - الأسماك). السلمندر من الحيوانات:", "section": "السؤال الثالث (د)"}, {"answer": 0, "explain": "الببغاء من الطيور، والطيور ثابتة درجة حرارة الجسم.", "options": ["ثابتة درجة الحرارة", "متغيرة درجة الحرارة", "لا فقارية", "برمائية"], "q": "صنف الحيوانات الفقارية التالية إلى حيوانات ثابتة درجة الحرارة وحيوانات متغيرة درجة الحرارة: (الجمل - السلمندر - الببغاء - الأسماك). الببغاء من الحيوانات:", "section": "السؤال الثالث (د)"}, {"answer": 3, "explain": "الأسماك متغيرة درجة حرارة الجسم تبعا لحرارة الماء حولها.", "options": ["لا فقارية", "ثديية", "ثابتة درجة الحرارة", "متغيرة درجة الحرارة"], "q": "صنف الحيوانات الفقارية التالية إلى حيوانات ثابتة درجة الحرارة وحيوانات متغيرة درجة الحرارة: (الجمل - السلمندر - الببغاء - الأسماك). الأسماك من الحيوانات:", "section": "السؤال الثالث (د)"}, {"answer": 0, "explain": "القائمة الأولى متنوعة فيها بروتين ونشويات وخضار وفاكهة ودهون، فهي متوازنة.", "options": ["القائمة الأولى؛ لأنها متنوعة وتحتوي على عناصر غذائية مختلفة", "القائمتان متوازنتان بالدرجة نفسها", "القائمة الثانية؛ لأن البطاطس المقلية غنية بالفيتامينات", "القائمة الثانية؛ لأنها تحتوي على مشروب غازي"], "q": "اختر الإجابة الصحيحة، ثم وضّح سبب اختيارك: أمامك قائمتان من الطعام: القائمة الأولى: (سمك، خبز، جزر، زبدة، عنب) - القائمة الثانية: (خبز، مشروب غازي، بطاطس مقلية). أيهما تعد غذاء صحيا متوازنا؟ وما سبب ذلك؟", "section": "السؤال الرابع (أ)"}, {"answer": 1, "explain": "مرض السكري غير معد ولا ينتقل بالمخالطة، فيعامل زميلهم بشكل طبيعي.", "options": ["عدم مخالطته أو الجلوس معه؛ لأن السكري مرض معد", "الجلوس معه بشكل طبيعي؛ لأن السكري مرض غير معد", "عدم مخالطته؛ لأنه ينتقل بالهواء", "الجلوس معه مع لبس الكمامة؛ لأنه ينتقل بالعطاس"], "q": "أُصيب أحد الطلاب بمرض السكري، مما أدى إلى وجود قلق لدى زملائه إن كان يمكن أن ينتقل لهم عند مخالطته في الصف أم لا؟ برأيك ما التصرف الصحيح الذي يجب أن يطبقه الطلاب في مثل هذه الحالة؟ وما سبب ذلك؟", "section": "السؤال الرابع (أ)"}, {"answer": 2, "explain": "النباتات في قاعدة الهرم منتجات لأنها تصنع غذاءها بنفسها.", "options": ["المفترسات", "المستهلكات", "المنتجات", "المحللات"], "q": "أكمل الفراغات فيما يلي: في الشكل المقابل (هرم غذائي قاعدته نباتات)، تسمى المخلوقات الحية التي يشير إليها السهم في هرم الطاقة بـ........", "section": "السؤال الرابع (ب)"}, {"answer": 1, "explain": "تقل الطاقة كلما انتقلنا إلى مستوى أعلى في هرم الطاقة.", "options": ["تزداد", "تقل", "تبقى ثابتة", "تختفي تماما"], "q": "أكمل الفراغات فيما يلي: عند الانتقال من أسفل هرم الطاقة الغذائي إلى أعلاه ........ الطاقة.", "section": "السؤال الرابع (ب)"}, {"answer": 1, "explain": "سمك القرش من الأسماك الغضروفية، هيكله من الغضاريف.", "options": ["عظمي", "غضروفي", "لا يوجد له هيكل داخلي", "هيكل خارجي"], "q": "أكمل الجداول التالية حسب ما هو مطلوب منك: حدد الهيكل الداخلي لطوائف الأسماك التي أمامك: سمك القرش هيكله الداخلي:", "section": "السؤال الرابع (ب)"}, {"answer": 3, "explain": "سمك الكنعد من الأسماك العظمية، هيكله الداخلي من العظام.", "options": ["غضروفي", "لا يوجد له هيكل داخلي", "هيكل خارجي", "عظمي"], "q": "أكمل الجداول التالية حسب ما هو مطلوب منك: حدد الهيكل الداخلي لطوائف الأسماك التي أمامك: سمك الكنعد هيكله الداخلي:", "section": "السؤال الرابع (ب)"}, {"answer": 1, "explain": "البيض غني بالبروتين فيصنف مع مجموعة اللحوم والبيض.", "options": ["الحبوب والنشويات", "البروتينات (اللحوم والبيض)", "الحليب ومشتقاته", "الدهون والزيوت"], "q": "صنف المواد الغذائية حسب مجموعاتها الغذائية: البيض ينتمي إلى مجموعة:", "section": "السؤال الرابع (ب)"}, {"answer": 0, "explain": "الفواكه والخضروات مصدر رئيس للفيتامينات والأملاح المعدنية والألياف.", "options": ["الفيتامينات والأملاح المعدنية", "الدهون", "البروتينات", "النشويات"], "q": "صنف المواد الغذائية حسب مجموعاتها الغذائية: الفواكه والخضروات تنتمي إلى مجموعة:", "section": "السؤال الرابع (ب)"}, {"answer": 1, "explain": "الكربوهيدرات الموجودة في الحبوب والخبز هي المصدر الرئيس لطاقة الجسم.", "options": ["البروتينات", "الكربوهيدرات (النشويات)", "الفيتامينات", "الأملاح المعدنية"], "q": "في المجموعات الغذائية، المصدر الرئيسي الذي يمد الجسم بالطاقة هو:", "section": "السؤال الرابع (ب)"}, {"answer": 3, "explain": "كتابة ما يتوقع حدوثه قبل التجربة هي وضع الفرضية.", "options": ["الاستنتاج", "جمع البيانات", "الملاحظة", "وضع الفرضية"], "q": "ضع دائرة حول الإجابة الصحيحة فيما يلي: في تجربة عملية، وضع طالب ساق من نبات الكرفس في كوب ماء مضاف إليه صبغة زرقاء، ثم كتب ما توقع أنه سيحدث لأوراق الكرفس بعد مرور ٣٠ دقيقة من بداية التجربة. حدّد أي خطوة من خطوات الطريقة العلمية قام بها الطالب؟", "section": "السؤال الرابع (ج)"}, {"answer": 0, "explain": "الفرضية توقع يكتبه الباحث قبل إجراء التجربة للتحقق منه.", "options": ["لأنه توقّع ما سيحدث قبل بدء التجربة", "لأنه سجّل ما شاهده أثناء التجربة", "لأنه طبّق خطوات التجربة عمليا", "لأنه كتب ما حدث بعد انتهاء التجربة"], "q": "اختر سبب إجابتك عن خطوة الطريقة العلمية في تجربة الكرفس والصبغة الزرقاء:", "section": "السؤال الرابع (ج)"}, {"answer": 0, "explain": "يظهر الرسم انخفاض الوزن بعد ممارسة الرياضة، فهي تقلل السمنة وتقوي الجسم.", "options": ["تقلّل السمنة وتُقوّي الجسم", "تضعف العضلات", "تقلّل النشاط اليوم", "تسبّب زيادة السمنة"], "q": "يشير الرسم البياني (أثر الرياضة على صحة الإنسان) إلى مقارنة بين أفراد يمارسون الرياضة وآخرين لا يمارسونها، ما تأثير الرياضة في المحافظة على صحة الإنسان؟", "section": "السؤال الرابع (ج)"}];
+var LETTERS = ["أ","ب","ج","د"];
+var PRAISE = ["أحسنت! إجابة صحيحة 🎉","رائع! إجابة صحيحة ⭐","ممتاز! إجابة صحيحة 🌟","صحيح! واصل التقدم 💪"];
+
+var queue = [];        // indices into QUESTIONS for this round
+var pos = 0;           // position in queue
+var chosen = {};       // question index -> chosen option (this round)
+var answered = false;
+var mode = "full";     // "full" | "mistakes"
+var lastMistakes = []; // indices missed in the finished round
+
+function $(id){ return document.getElementById(id); }
+function mainSection(sec){
+  var m = sec.match(/^(السؤال [^\s:(]+)/);
+  return m ? m[1] : sec;
+}
+function show(screen){
+  ["screen-start","screen-quiz","screen-result"].forEach(function(id){
+    $(id).classList.toggle("hidden", id !== screen);
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ----- start screen section list ----- */
+(function buildSectionList(){
+  var order = [], counts = {};
+  QUESTIONS.forEach(function(q){
+    var s = mainSection(q.section);
+    if(!(s in counts)){ counts[s] = 0; order.push(s); }
+    counts[s]++;
+  });
+  var ul = $("sec-list");
+  order.forEach(function(s){
+    var li = document.createElement("li");
+    var name = document.createElement("span"); name.textContent = s;
+    var cnt = document.createElement("span"); cnt.className = "cnt";
+    cnt.textContent = counts[s] + " سؤالًا";
+    li.appendChild(name); li.appendChild(cnt); ul.appendChild(li);
+  });
+})();
+
+/* ----- quiz flow ----- */
+function startRound(indices, roundMode){
+  queue = indices.slice();
+  mode = roundMode;
+  pos = 0; chosen = {};
+  $("mode-tag").classList.toggle("on", mode === "mistakes");
+  show("screen-quiz");
+  renderQuestion();
+}
+function roundStats(){
+  var ok = 0, bad = 0;
+  queue.forEach(function(idx){
+    if(idx in chosen){
+      if(chosen[idx] === QUESTIONS[idx].answer) ok++; else bad++;
+    }
+  });
+  return {ok:ok, bad:bad};
+}
+function renderQuestion(){
+  answered = false;
+  var idx = queue[pos], q = QUESTIONS[idx], st = roundStats();
+  $("q-counter").textContent = "السؤال " + (pos+1) + " من " + queue.length;
+  $("q-score").textContent = "النقاط: " + st.ok;
+  $("q-bar").style.width = (pos / queue.length * 100) + "%";
+  $("tally-ok").textContent = "✓ صح: " + st.ok;
+  $("tally-bad").textContent = "✗ خطأ: " + st.bad;
+  $("q-section").textContent = q.section;
+  $("q-text").textContent = q.q;
+
+  var box = $("q-options"); box.innerHTML = "";
+  q.options.forEach(function(text, i){
+    var b = document.createElement("button");
+    b.className = "opt"; b.type = "button";
+    var letter = document.createElement("span"); letter.className = "letter";
+    letter.textContent = LETTERS[i];
+    var label = document.createElement("span"); label.className = "label"; label.textContent = text;
+    var mark = document.createElement("span"); mark.className = "mark";
+    b.appendChild(letter); b.appendChild(label); b.appendChild(mark);
+    b.addEventListener("click", function(){ answer(i); });
+    box.appendChild(b);
+  });
+
+  $("feedback").className = "feedback";
+  $("btn-next").classList.remove("show");
+}
+function answer(i){
+  if(answered) return;
+  answered = true;
+  var idx = queue[pos], q = QUESTIONS[idx];
+  chosen[idx] = i;
+  var isRight = i === q.answer;
+
+  var opts = $("q-options").children;
+  for(var k = 0; k < opts.length; k++){
+    opts[k].disabled = true;
+    var mark = opts[k].querySelector(".mark");
+    if(k === q.answer){ opts[k].classList.add("correct"); mark.textContent = "✓"; }
+    else if(k === i){ opts[k].classList.add("wrong"); mark.textContent = "✗"; }
+    else opts[k].classList.add("dim");
+  }
+
+  var fb = $("feedback");
+  fb.className = "feedback show " + (isRight ? "ok" : "bad");
+  $("feedback-title").textContent = isRight
+    ? PRAISE[pos % PRAISE.length]
+    : "ليست الإجابة الصحيحة — الصواب: (" + LETTERS[q.answer] + ") " + q.options[q.answer];
+  $("feedback-text").textContent = q.explain;
+
+  var st = roundStats();
+  $("q-score").textContent = "النقاط: " + st.ok;
+  $("tally-ok").textContent = "✓ صح: " + st.ok;
+  $("tally-bad").textContent = "✗ خطأ: " + st.bad;
+  $("q-bar").style.width = ((pos+1) / queue.length * 100) + "%";
+
+  var next = $("btn-next");
+  next.textContent = pos === queue.length - 1 ? "عرض النتيجة 🏁" : "السؤال التالي ←";
+  next.classList.add("show");
+  next.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+$("btn-next").addEventListener("click", function(){
+  if(pos < queue.length - 1){ pos++; renderQuestion(); window.scrollTo({top:0,behavior:"smooth"}); }
+  else showResult();
+});
+
+/* ----- results ----- */
+function resultMessage(pct){
+  if(pct === 100) return "علامة كاملة! أنت نجم العلوم 🌟";
+  if(pct >= 90) return "ممتاز جدًا! قربت من العلامة الكاملة 🏆";
+  if(pct >= 75) return "أحسنت! مستوى قوي، راجع أخطاءك لتصل للقمة 💪";
+  if(pct >= 50) return "جيد! راجع الأخطاء وتدرّب عليها وستتحسن بسرعة 📚";
+  return "بداية طيبة! راجع الشرح وتدرّب على الأخطاء ثم حاول مجددًا 🌱";
+}
+function showResult(){
+  var st = roundStats(), total = queue.length;
+  var pct = Math.round(st.ok / total * 100);
+  lastMistakes = queue.filter(function(idx){ return chosen[idx] !== QUESTIONS[idx].answer; });
+
+  $("result-title").textContent = mode === "mistakes" ? "نتيجة تدريب الأخطاء" : "نتيجتك في الاختبار";
+  $("result-pct").textContent = pct + "٪";
+  $("result-frac").textContent = st.ok + " من " + total + " إجابة صحيحة";
+  $("result-msg").textContent = resultMessage(pct);
+  $("result-sub").textContent = lastMistakes.length
+    ? "لديك " + lastMistakes.length + " خطأً للمراجعة والتدريب"
+    : "أنهيت التدريب دون أي خطأ";
+
+  var C = 2 * Math.PI * 78, ring = $("ring-fg");
+  ring.style.strokeDasharray = C;
+  ring.style.strokeDashoffset = C;
+  show("screen-result");
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      ring.style.strokeDashoffset = C * (1 - st.ok / total);
+    });
+  });
+
+  /* per-section scores (main sections present in this round) */
+  var order = [], agg = {};
+  queue.forEach(function(idx){
+    var s = mainSection(QUESTIONS[idx].section);
+    if(!(s in agg)){ agg[s] = {ok:0, total:0}; order.push(s); }
+    agg[s].total++;
+    if(chosen[idx] === QUESTIONS[idx].answer) agg[s].ok++;
+  });
+  var box = $("sec-scores"); box.innerHTML = "";
+  order.forEach(function(s){
+    var a = agg[s];
+    var div = document.createElement("div");
+    div.className = "sec-score" + (a.ok === a.total ? " full" : "");
+    var row = document.createElement("div"); row.className = "row";
+    var name = document.createElement("span"); name.textContent = s;
+    var val = document.createElement("span"); val.className = "val";
+    val.dir = "ltr";
+    val.textContent = a.ok + " / " + a.total + (a.ok === a.total ? " ⭐" : "");
+    row.appendChild(name); row.appendChild(val);
+    var bar = document.createElement("div"); bar.className = "bar";
+    var fill = document.createElement("i");
+    fill.style.width = (a.ok / a.total * 100) + "%";
+    bar.appendChild(fill);
+    div.appendChild(row); div.appendChild(bar);
+    box.appendChild(div);
+  });
+
+  $("perfect-box").classList.toggle("hidden", lastMistakes.length > 0);
+  var retry = $("btn-retry-mistakes");
+  retry.classList.toggle("hidden", lastMistakes.length === 0);
+  if(lastMistakes.length){
+    retry.textContent = "🎯 تدرّب على أخطائي فقط (" + lastMistakes.length + " سؤالًا)";
+  }
+
+  /* mistakes review */
+  var review = $("review"), list = $("mistake-list");
+  list.innerHTML = "";
+  review.classList.toggle("hidden", lastMistakes.length === 0);
+  lastMistakes.forEach(function(idx){
+    var q = QUESTIONS[idx];
+    var card = document.createElement("div"); card.className = "mistake";
+    var sec = document.createElement("div"); sec.className = "m-sec";
+    sec.textContent = q.section + " • سؤال " + (idx+1);
+    var qt = document.createElement("p"); qt.className = "m-q"; qt.textContent = q.q;
+    card.appendChild(sec); card.appendChild(qt);
+
+    [["yours","إجابتك ✗", LETTERS[chosen[idx]] + " — " + q.options[chosen[idx]]],
+     ["right","الصواب ✓", LETTERS[q.answer] + " — " + q.options[q.answer]]]
+    .forEach(function(parts){
+      var line = document.createElement("div"); line.className = "m-line " + parts[0];
+      var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = parts[1];
+      var txt = document.createElement("span"); txt.textContent = parts[2];
+      line.appendChild(tag); line.appendChild(txt); card.appendChild(line);
+    });
+
+    var why = document.createElement("p"); why.className = "m-why";
+    var b = document.createElement("b"); b.textContent = "لماذا؟ ";
+    why.appendChild(b); why.appendChild(document.createTextNode(q.explain));
+    card.appendChild(why);
+    list.appendChild(card);
+  });
+}
+
+/* ----- wiring ----- */
+function allIndices(){ return QUESTIONS.map(function(_, i){ return i; }); }
+$("btn-start").addEventListener("click", function(){ startRound(allIndices(), "full"); });
+$("btn-restart-full").addEventListener("click", function(){ startRound(allIndices(), "full"); });
+$("btn-retry-mistakes").addEventListener("click", function(){
+  if(lastMistakes.length) startRound(lastMistakes, "mistakes");
+});
+$("btn-home").addEventListener("click", function(){ show("screen-start"); });
+$("btn-back-home").addEventListener("click", function(){ show("screen-start"); });
+</script>
+</body>
+</html>

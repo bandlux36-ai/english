@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>اختبار رياضيات سادس الفصل الثاني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef4f1; --card:#ffffff; --ink:#14231d; --muted:#5b6f66;
+    --green:#0b6e4f; --green-d:#07402e; --teal:#0e7c86; --gold:#c9962e; --gold-l:#f3d98b;
+    --line:#dbe7e0; --opt:#f6faf8; --opt-line:#cfe0d7;
+    --good:#0b7a43; --good-bg:#e2f4e8; --bad:#b3261e; --bad-bg:#fbe7e5;
+    --shadow:0 10px 30px rgba(7,64,46,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1512; --card:#16211c; --ink:#e9f2ec; --muted:#9db3a8;
+      --green:#2fae7d; --green-d:#0a2e21; --teal:#2aa7b3; --gold:#e0b34e; --gold-l:#f3d98b;
+      --line:#26362e; --opt:#1b2922; --opt-line:#2e4438;
+      --good:#4cc983; --good-bg:#123524; --bad:#ff8a80; --bad-bg:#3d1a17;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 24px);
+    -webkit-tap-highlight-color:transparent;
+  }
+  h1,h2,h3,.font-head{font-family:"Cairo",sans-serif}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(circle at 88% -10%, rgba(243,217,139,.35), transparent 42%),
+      radial-gradient(circle at -10% 110%, rgba(14,124,134,.55), transparent 50%),
+      linear-gradient(150deg,#07402e 0%,#0b6e4f 55%,#0e7c86 130%);
+    padding:34px 0 30px;border-radius:0 0 28px 28px;
+  }
+  .hero::after{
+    content:"÷ × + − = ½ ¾ ⅓";position:absolute;inset-inline-end:6px;bottom:-14px;
+    font-family:"Cairo",sans-serif;font-weight:900;font-size:64px;letter-spacing:6px;
+    color:rgba(255,255,255,.08);white-space:nowrap;pointer-events:none;
+  }
+  .hero .kicker{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    padding:6px 14px;border-radius:999px;
+  }
+  .hero h1{margin:14px 0 6px;font-size:clamp(28px,7vw,40px);font-weight:900;line-height:1.25}
+  .hero p{margin:0;color:#d8efe4;font-size:16px;line-height:1.7;max-width:34em}
+  .hero .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .hero .stat{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    border-radius:16px;padding:10px 16px;min-width:96px;text-align:center;
+  }
+  .hero .stat b{display:block;font-family:"Cairo",sans-serif;font-size:24px;font-weight:900;color:var(--gold-l);line-height:1.2}
+  .hero .stat span{font-size:12.5px;color:#d8efe4}
+
+  /* ---------- Cards / buttons ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px;margin-top:18px}
+  .card h2{margin:0 0 4px;font-size:21px;font-weight:800}
+  .card .sub{color:var(--muted);font-size:14.5px;line-height:1.7;margin:0 0 16px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    min-height:56px;border-radius:16px;font-size:17px;font-weight:700;
+    font-family:"Cairo",sans-serif;transition:transform .12s ease,filter .12s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:linear-gradient(135deg,var(--green),var(--teal));color:#fff;box-shadow:0 8px 20px rgba(11,110,79,.30)}
+  .btn-gold{background:linear-gradient(135deg,#d9a83c,#b97f1c);color:#fff;box-shadow:0 8px 20px rgba(185,127,28,.30)}
+  .btn-ghost{background:var(--opt);border:1.5px solid var(--opt-line);color:var(--ink)}
+  .btn[disabled]{opacity:.45;pointer-events:none}
+  .btn-row{display:grid;gap:10px;margin-top:14px}
+  @media(min-width:560px){.btn-row.two{grid-template-columns:1fr 1fr}}
+
+  .section-item{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:right;
+    background:var(--opt);border:1.5px solid var(--opt-line);border-radius:16px;
+    padding:14px 16px;min-height:64px;margin-bottom:10px;transition:border-color .15s ease;
+  }
+  .section-item:hover{border-color:var(--green)}
+  .section-item .num{
+    flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--green),var(--teal));color:#fff;
+    font-family:"Cairo",sans-serif;font-weight:900;font-size:18px;
+  }
+  .section-item .t{flex:1;font-weight:600;font-size:15.5px;line-height:1.55}
+  .section-item .c{flex:0 0 auto;color:var(--muted);font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+  .section-item .arr{flex:0 0 auto;color:var(--muted);font-size:18px}
+
+  /* ---------- Quiz ---------- */
+  .quiz-top{display:flex;align-items:center;gap:12px;margin-top:20px}
+  .icon-btn{
+    flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+    background:var(--card);border:1.5px solid var(--line);font-size:19px;color:var(--muted);
+  }
+  .quiz-meta{flex:1;min-width:0}
+  .quiz-meta .mode{font-family:"Cairo",sans-serif;font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .quiz-meta .count{color:var(--muted);font-size:13.5px}
+  .live-score{flex:0 0 auto;display:flex;gap:8px;font-weight:700;font-size:14px}
+  .live-score span{padding:6px 12px;border-radius:999px}
+  .live-score .ok{background:var(--good-bg);color:var(--good)}
+  .live-score .no{background:var(--bad-bg);color:var(--bad)}
+  .progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:14px 0 4px}
+  .progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .35s ease}
+  .sec-label{
+    display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--green);
+    background:var(--good-bg);padding:5px 13px;border-radius:999px;
+  }
+  .q-text{font-size:clamp(19px,5.2vw,23px);font-weight:700;line-height:1.85;margin:14px 0 20px}
+  .options{display:grid;gap:11px}
+  .opt{
+    display:flex;align-items:center;gap:13px;width:100%;text-align:right;
+    background:var(--opt);border:2px solid var(--opt-line);border-radius:16px;
+    padding:14px 16px;min-height:58px;font-size:17.5px;font-weight:600;line-height:1.6;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .opt .letter{
+    flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+    background:var(--card);border:1.5px solid var(--opt-line);
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:16px;color:var(--muted);
+  }
+  .opt:not([disabled]):hover{border-color:var(--green)}
+  .opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+  .opt.correct .letter{background:var(--good);border-color:var(--good);color:#fff}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .opt.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+  .opt.dim{opacity:.55}
+  .opt .mark{margin-inline-start:auto;font-size:20px;font-weight:900;flex:0 0 auto}
+
+  .explain{
+    margin-top:18px;border-radius:16px;padding:16px 18px;line-height:1.85;font-size:16px;
+    display:none;
+  }
+  .explain.show{display:block;animation:rise .3s ease}
+  .explain.ok{background:var(--good-bg);border:1.5px solid var(--good)}
+  .explain.no{background:var(--bad-bg);border:1.5px solid var(--bad)}
+  .explain .head{font-family:"Cairo",sans-serif;font-weight:900;font-size:17px;margin-bottom:4px}
+  .explain.ok .head{color:var(--good)} .explain.no .head{color:var(--bad)}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+  .next-wrap{margin-top:16px;display:none}
+  .next-wrap.show{display:block}
+
+  /* ---------- Result ---------- */
+  .score-ring{position:relative;width:168px;height:168px;margin:6px auto 4px}
+  .score-ring svg{transform:rotate(-90deg)}
+  .score-ring .center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .score-ring .pct{font-family:"Cairo",sans-serif;font-size:42px;font-weight:900;line-height:1.1;color:var(--green)}
+  .score-ring .of{color:var(--muted);font-size:14px;font-weight:600}
+  .verdict{text-align:center;font-family:"Cairo",sans-serif;font-weight:800;font-size:20px;margin:8px 0 2px}
+  .verdict-sub{text-align:center;color:var(--muted);margin:0 0 6px;line-height:1.7}
+  .tally{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+  .tally div{border-radius:16px;padding:14px;text-align:center}
+  .tally .ok{background:var(--good-bg);color:var(--good)}
+  .tally .no{background:var(--bad-bg);color:var(--bad)}
+  .tally b{display:block;font-family:"Cairo",sans-serif;font-size:28px;font-weight:900;line-height:1.2}
+  .tally span{font-size:13.5px;font-weight:600}
+  .breakdown{margin-top:8px}
+  .bd-row{padding:12px 0;border-bottom:1px solid var(--line)}
+  .bd-row:last-child{border-bottom:none}
+  .bd-row .bd-head{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:600;line-height:1.6;margin-bottom:7px}
+  .bd-row .bd-head .v{flex:0 0 auto;color:var(--muted);font-weight:700}
+  .bd-bar{height:9px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bd-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--green))}
+  .bd-bar i.low{background:linear-gradient(90deg,#d97706,#b3261e)}
+
+  /* ---------- Review ---------- */
+  .review-item{border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;background:var(--card)}
+  .review-item .sec-label{margin-top:0}
+  .review-item .q{font-size:17.5px;font-weight:700;line-height:1.8;margin:10px 0 12px}
+  .review-item .ans{display:flex;gap:9px;align-items:flex-start;border-radius:12px;padding:11px 14px;font-size:15.5px;line-height:1.7;margin-bottom:9px}
+  .review-item .ans.yours{background:var(--bad-bg);color:var(--bad)}
+  .review-item .ans.right{background:var(--good-bg);color:var(--good)}
+  .review-item .ans b{flex:0 0 auto}
+  .review-item .why{color:var(--muted);line-height:1.85;font-size:15.5px;margin:4px 2px 0}
+  .empty{text-align:center;padding:26px 10px}
+  .empty .big{font-size:52px;line-height:1}
+  .empty h3{font-size:21px;font-weight:800;margin:12px 0 4px}
+  .empty p{color:var(--muted);margin:0;line-height:1.8}
+
+  .screen{display:none}
+  .screen.active{display:block;animation:rise .3s ease}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;line-height:1.8;padding:0 16px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">✦ تدريب الاختبارات المركزية</span>
+    <h1>رياضيات الصف السادس<br>الفصل الدراسي الثاني</h1>
+    <p>أسئلة نموذج تبوك 1446هـ، مع تحويل بعض الأسئلة إلى اختيار من متعدد للتدريب، وتصحيح فوري وشرح لكل سؤال، ثم نتيجة ومراجعة لأخطائك وتدريب عليها حتى تتقنها.</p>
+    <div class="stats">
+      <div class="stat"><b id="stat-total">٣٦</b><span>سؤالًا</span></div>
+      <div class="stat"><b id="stat-sections">٧</b><span>أقسام</span></div>
+      <div class="stat"><b>تبوك</b><span>نموذج 1446هـ</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== Home ===== -->
+  <section id="screen-home" class="screen active">
+    <div class="card">
+      <h2>الاختبار الكامل</h2>
+      <p class="sub">حلّ الأسئلة كلها بالترتيب كما في ورقة الاختبار، وستظهر نتيجتك وتحليل أدائك في كل قسم عند الانتهاء.</p>
+      <button class="btn btn-primary" id="btn-full">ابدأ الاختبار الكامل ←</button>
+    </div>
+
+    <div class="card">
+      <h2>التدريب حسب القسم</h2>
+      <p class="sub">ركّز على قسم واحد في كل مرة، مثل أسئلة الصح والخطأ أو أكمل الفراغات.</p>
+      <div id="section-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== Quiz ===== -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-top">
+      <button class="icon-btn" id="btn-quit" aria-label="خروج">✕</button>
+      <div class="quiz-meta">
+        <div class="mode" id="quiz-mode"></div>
+        <div class="count" id="quiz-count"></div>
+      </div>
+      <div class="live-score">
+        <span class="ok">✓ <b id="live-ok">٠</b></span>
+        <span class="no">✗ <b id="live-no">٠</b></span>
+      </div>
+    </div>
+    <div class="progress"><i id="progress-fill"></i></div>
+
+    <div class="card" style="margin-top:14px">
+      <span class="sec-label" id="q-section"></span>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+      <div class="explain" id="q-explain">
+        <div class="head" id="explain-head"></div>
+        <div id="explain-body"></div>
+      </div>
+      <div class="next-wrap" id="next-wrap">
+        <button class="btn btn-primary" id="btn-next">السؤال التالي ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Result ===== -->
+  <section id="screen-result" class="screen">
+    <div class="card">
+      <div class="score-ring">
+        <svg width="168" height="168" viewBox="0 0 168 168">
+          <circle cx="84" cy="84" r="74" fill="none" stroke="var(--line)" stroke-width="13"/>
+          <circle id="ring-fill" cx="84" cy="84" r="74" fill="none" stroke="var(--green)" stroke-width="13"
+                  stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465"/>
+        </svg>
+        <div class="center">
+          <div class="pct" id="result-pct">٠٪</div>
+          <div class="of" id="result-of"></div>
+        </div>
+      </div>
+      <div class="verdict" id="result-verdict"></div>
+      <p class="verdict-sub" id="result-sub"></p>
+      <div class="tally">
+        <div class="ok"><b id="tally-ok">٠</b><span>إجابة صحيحة</span></div>
+        <div class="no"><b id="tally-no">٠</b><span>إجابة خاطئة</span></div>
+      </div>
+      <div class="btn-row two" id="result-actions"></div>
+    </div>
+
+    <div class="card">
+      <h2>أداؤك في كل قسم</h2>
+      <p class="sub">الأقسام الأقل نسبة هي أولى ما تراجعه وتتدرّب عليه.</p>
+      <div class="breakdown" id="breakdown"></div>
+    </div>
+  </section>
+
+  <!-- ===== Review mistakes ===== -->
+  <section id="screen-review" class="screen">
+    <div class="quiz-top">
+      <button class="icon-btn" id="btn-review-back" aria-label="رجوع">→</button>
+      <div class="quiz-meta">
+        <div class="mode">مراجعة الأخطاء</div>
+        <div class="count" id="review-count"></div>
+      </div>
+    </div>
+    <div style="height:16px"></div>
+    <div id="review-list"></div>
+    <div class="btn-row" id="review-actions"></div>
+  </section>
+
+</main>
+
+<footer>أسئلة من نموذج الاختبار المركزي — منطقة تبوك 1446هـ<br>رياضيات الصف السادس الابتدائي · الفصل الدراسي الثاني</footer>
+
+<script>
+var DATA = {"grade": 6, "subject": "رياضيات", "term": 2, "models": [{"region": "تبوك 1446هـ", "questions": [{"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "القواسم المشتركة للعددين ١٢، ١٨:", "options": ["١، ٢", "١، ٢، ٣، ٥", "١، ٢، ٣، ٦", "١، ٢، ٣، ٦، ٨"], "answer": 2, "explain": "قواسم ١٢ و١٨ المشتركة هي ١، ٢، ٣، ٦."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "يُكتب الكسر ٩/١٥ في أبسط صورة:", "options": ["٤/٥", "٣/٥", "٢/٥", "١/٥"], "answer": 1, "explain": "نقسم البسط والمقام على ٣ فينتج ٣/٥."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "يُكتب الكسر غير الفعلي ٧/٣ في صورة عدد كسري:", "options": ["٤ ١/٣", "٣ ١/٣", "٢ ١/٣", "١ ١/٣"], "answer": 2, "explain": "٧÷٣=٢ والباقي ١، فيكون ٢ ١/٣."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "الإشارة المناسبة للمقارنة بين الكسرين ٥/٧ ○ ١٥/٢١:", "options": ["+", "<", ">", "="], "answer": 3, "explain": "١٥/٢١=٥/٧ بعد التبسيط، فهما متساويان."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "تقطع سيارةُ خليلٍ مسافة ٨٫٧٥ كيلومتراتٍ مستهلكةً لترًا واحدًا من البنزين، تُكتب هذه المسافة في صورة عددٍ كسريٍّ في أبسط صورةٍ:", "options": ["٨ ٣/٤", "٨ ٢/٤", "٨ ١/٣", "٨ ١/٤"], "answer": 0, "explain": "٠٫٧٥=٣/٤، فتكون ٨ ٣/٤."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "الوحدة المناسبة لقياس كتلة بطيخةٍ كبيرة هي:", "options": ["طن", "كجم", "جم", "ملجم"], "answer": 1, "explain": "كتلة البطيخة تُقاس بالكيلوجرام."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "يُقرَّب الكسر ٧/٨ إلى أقرب نصف:", "options": ["٠", "١", "١/٢", "١/٨"], "answer": 1, "explain": "٧/٨ أقرب إلى ١ منه إلى ١/٢."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "العدد المفقود في النمط ٢٣٤، ٣٤٥، □، ٥٦٧ هو:", "options": ["٣٣٤", "٣٤٦", "٤٥٦", "٥٧٧"], "answer": 2, "explain": "يزيد كل عدد ١١١ عن سابقه، فالمفقود ٤٥٦."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "ناتج طرح ٧/١٢ − ٢/١٢ يساوي:", "options": ["٥/١٢", "٤/١٢", "٣/١٢", "٢/١٢"], "answer": 0, "explain": "نطرح البسطين: ٧−٢=٥ على المقام ١٢."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "إذا قُسمت ٢/٣ قطعةِ أرضٍ زراعيةٍ ٤ قطعٍ متساوية المساحة، فإن الكسر الدال على كلِّ قطعةٍ منها في أبسط صورةٍ هو:", "options": ["٤/٦", "٣/٦", "٢/٦", "١/٦"], "answer": 3, "explain": "٢/٣÷٤=٢/١٢=١/٦."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "يُكتب ناتج ضرب ١/٢ × ٢ ١/٣ في أبسط صورةٍ:", "options": ["١/٦", "١ ١/٦", "٢ ١/٦", "٣ ١/٦"], "answer": 1, "explain": "١/٢×٧/٣=٧/٦=١ ١/٦."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "٥ ل = ........ مل", "options": ["٥٠٠٠", "٥٠٠", "٥٠", "٥"], "answer": 0, "explain": "اللتر ١٠٠٠ مل، فـ٥ لترات = ٥٠٠٠ مل."}, {"section": "السؤال الأول (ب) (حُوّل إلى اختيار من متعدد)", "q": "شاهدَ إسماعيلُ زميله ماجدًا في المكتبة العامة في أحدِ الأيام. فإذا كان إسماعيل يزور المكتبة كلَّ ٤ أيامٍ، وماجدٌ كلَّ ١٠ أيامٍ، فبعدَ كم يومٍ سيزورانها معًا المرة القادمة؟", "options": ["١٤ يومًا", "٢٠ يومًا", "٤٠ يومًا", "١٠ أيام"], "answer": 1, "explain": "المضاعف المشترك الأصغر للعددين ٤ و١٠ هو ٢٠."}, {"section": "السؤال الثاني (أ): أكمل الفراغات (حُوّل إلى اختيار من متعدد)", "q": "لدى تاجرٍ سياراتٍ ١٢ سيارةً، باعَ منها ٦ سياراتٍ. فإن الكسر الدال على عددِ السياراتِ التي باعَها في أبسطِ صورةٍ هو ........", "options": ["٦/١٢", "١/٢", "٢/١", "١/٦"], "answer": 1, "explain": "٦/١٢ تُبسَّط بقسمة البسط والمقام على ٦ فتصبح ١/٢."}, {"section": "السؤال الثاني (أ): أكمل الفراغات (حُوّل إلى اختيار من متعدد)", "q": "مقلوب الكسر ٣/٥ هو ........", "options": ["٣/٥", "٥/٣", "١ ٣/٥", "٢/٥"], "answer": 1, "explain": "مقلوب الكسر يُبدَّل فيه البسط والمقام."}, {"section": "السؤال الثاني (أ): أكمل الفراغات (حُوّل إلى اختيار من متعدد)", "q": "العدد المناسب في □ ليصبح الكسران متكافئين: ١/٢ = □/٨", "options": ["٢", "٤", "٦", "٨"], "answer": 1, "explain": "نضرب البسط والمقام في ٤ فيكون البسط ٤."}, {"section": "السؤال الثاني (أ): أكمل الفراغات (حُوّل إلى اختيار من متعدد)", "q": "إذا كانت جـ = ٦، د = ١ ١/٢ فإن قيمة جـ ÷ د تساوي ........", "options": ["٩", "٤", "٣", "١٢"], "answer": 1, "explain": "٦÷٣/٢=٦×٢/٣=٤."}, {"section": "السؤال الثاني (أ): أكمل الفراغات (حُوّل إلى اختيار من متعدد)", "q": "أُضيفَ ٢/٥ لترٍ من عصير الأناناس إلى وعاءٍ يحوي على ٣/٥ لترٍ من عصير التفاح. فإن كمية مزيج العصير الموجودة في الوعاء هي ........", "options": ["٥/٥ لتر = لتر واحد", "١/٥ لتر", "٦/٥ لتر", "٥/١٠ لتر"], "answer": 0, "explain": "٢/٥+٣/٥=٥/٥=١ لتر."}, {"section": "السؤال الثاني (أ): أكمل الفراغات (حُوّل إلى اختيار من متعدد)", "q": "حديقةٌ مستطيلةُ الشكل طولها ١٠٠ ١/٢ م تقريبًا. يُكتب طول هذه الحديقة في صورة كسرٍ غير فعليٍّ ........", "options": ["١٠٠/٢", "٢٠١/٢", "١٠١/٢", "٢٠٠/٢"], "answer": 1, "explain": "١٠٠ ١/٢=(١٠٠×٢+١)/٢=٢٠١/٢."}, {"section": "السؤال الثاني (أ): أكمل الفراغات (حُوّل إلى اختيار من متعدد)", "q": "يُكتب الكسر الاعتيادي ٩/١٠ في صورة كسر عشري ........", "options": ["٠٫٠٩", "٩٫٠", "٠٫٩", "٠٫١"], "answer": 2, "explain": "٩/١٠=٠٫٩."}, {"section": "السؤال الثاني (أ): أكمل الفراغات (حُوّل إلى اختيار من متعدد)", "q": "ناتج طرح العبارة ٧ − ٢ ١/٤ يساوي ........", "options": ["٥ ١/٤", "٤ ٣/٤", "٤ ١/٤", "٥ ٣/٤"], "answer": 1, "explain": "٧−٢ ١/٤=٤ ٣/٤."}, {"section": "السؤال الثاني (أ): أكمل الفراغات (حُوّل إلى اختيار من متعدد)", "q": "الوحدة المناسبة لقياس كمية الحبر في قلم هي ........", "options": ["لتر", "مللتر (مل)", "كجم", "متر"], "answer": 1, "explain": "كمية الحبر صغيرة فتُقاس بالمللتر."}, {"section": "السؤال الثاني (ب) (حُوّل إلى اختيار من متعدد)", "q": "أوجد ناتج جمع ما يأتي في أبسط صورة: ٣/١٠ + ١/٥", "options": ["٤/١٥", "١/٢", "٤/١٠", "٢/٥"], "answer": 1, "explain": "١/٥=٢/١٠، فالمجموع ٥/١٠=١/٢."}, {"section": "السؤال الثاني (ج) (حُوّل إلى اختيار من متعدد)", "q": "قدّر مساحة ممر مستطيل الشكل طوله ٩ ٣/٤ م وعرضه ٤ م (مساحة المستطيل = الطول × العرض):", "options": ["٣٦ م²", "٤٠ م²", "١٤ م²", "٣٩ م²"], "answer": 1, "explain": "نقرّب ٩ ٣/٤ إلى ١٠، فالمساحة التقديرية ١٠×٤=٤٠ م²."}, {"section": "السؤال الثالث (أ): صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: يُكتب الكسر العشري ٠٫٥ في صورة كسر اعتيادي في أبسط صورة ١/٢.", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 0, "explain": "٠٫٥=٥/١٠=١/٢."}, {"section": "السؤال الثالث (أ): صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: ناتج الضرب ١/٢ × ٣/٥ يساوي ٣/١٠.", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 0, "explain": "نضرب البسطين والمقامين: ٣/١٠."}, {"section": "السؤال الثالث (أ): صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: ناتج العبارة ٧/٨ + ٥/٨ − ١/٨ باستعمال ترتيب العمليات هو ١١/٢٤.", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 1, "explain": "الناتج ١١/٨ لأن المقامات موحدة."}, {"section": "السؤال الثالث (أ): صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: الوحدة المناسبة لقياس طول المسافة التي يقطعها قطار الرياض من وزارة التعليم إلى المتحف الوطني هي كلم.", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 0, "explain": "المسافات الطويلة تُقاس بالكيلومتر."}, {"section": "السؤال الثالث (أ): صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: تستعمل هدى ثلاثة أنواعٍ من الخرز في صنع القلائد أطوالها ٢ ١/٤ سم، ٢ ١/٢ سم، ٢ ١/٣ سم فإن أكبر هذه الأطوال هو ٢ ١/٢ سم.", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 0, "explain": "١/٢ أكبر من ١/٣ و١/٤."}, {"section": "السؤال الثالث (أ): صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: المضاعف المشترك الأصغر للعددين ٢، ١٠ هو ١٢.", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 1, "explain": "المضاعف المشترك الأصغر هو ١٠."}, {"section": "السؤال الثالث (أ): صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: العدد الذي إذا ضربته في ٦ ثم أضفت ١٣ إلى ناتج الضرب يكون الناتج الأخير ٧٩ هو ٥.", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 1, "explain": "(٧٩−١٣)÷٦=١١ لا ٥."}, {"section": "السؤال الثالث (أ): صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: الوحدة المترية المناسبة لقياس أطوال مآذن الحرم المكي الشريف هي المتر.", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 0, "explain": "أطوال المآذن تُقاس بالمتر."}, {"section": "السؤال الثالث (أ): صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: تجلس ستُّ طالباتٍ على مائدة طعامٍ، فإذا انضمَّ إليهنَّ طالبتان وغادرت ثلاثٌ منهن في الوقت نفسه، فإن عدد الطالبات اللواتي يجلسن على المائدة الآن هو ١٠.", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 1, "explain": "٦+٢−٣=٥ طالبات."}, {"section": "السؤال الثالث (أ): صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: القاسم المشترك الأكبر للعددين ١١، ١٤ هو ١.", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 0, "explain": "لا قاسم مشترك لهما غير ١."}, {"section": "السؤال الثالث (أ): صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: ناتج ضرب ١/٢ × ١/٣ × ١/٤ = ٢/٧.", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 1, "explain": "الناتج ١/٢٤."}, {"section": "السؤال الثالث (ب) (حُوّل إلى اختيار من متعدد)", "q": "اكتب عبارة طرحٍ للنموذج المجاور ثم أوجد الناتج. النموذج: مستطيل مقسم إلى ٣ أجزاء متساوية، جُزآن مظللان وأحدهما مشطوب (✗):", "options": ["٢/٣ − ١/٣ = ١/٣", "١/٣ − ١/٣ = ٠", "٣/٣ − ١/٣ = ٢/٣", "٢/٣ − ٢/٣ = ٠"], "answer": 0, "explain": "المظلل ٢/٣ وشُطب ١/٣ فيبقى ١/٣."}]}], "skipped": []};
+var QUESTIONS = DATA.models[0].questions;
+var LETTERS = ["أ","ب","ج","د","هـ","و"];
+
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["screen-home","screen-quiz","screen-result","screen-review"].forEach(function(s){
+    $(s).classList.toggle("active", s === id);
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* Sections in order of appearance */
+var sections = [];
+QUESTIONS.forEach(function(q, i){
+  var found = null;
+  sections.forEach(function(s){ if (s.name === q.section) found = s; });
+  if (!found){ found = {name:q.section, idx:[]}; sections.push(found); }
+  found.idx.push(i);
+});
+
+$("stat-total").textContent = ar(QUESTIONS.length);
+$("stat-sections").textContent = ar(sections.length);
+
+/* Home: section list */
+var listEl = $("section-list");
+sections.forEach(function(s, si){
+  var b = document.createElement("button");
+  b.className = "section-item";
+  b.innerHTML = '<span class="num">' + ar(si + 1) + '</span>' +
+                '<span class="t"></span>' +
+                '<span class="c">' + ar(s.idx.length) + ' سؤال</span>' +
+                '<span class="arr">‹</span>';
+  b.querySelector(".t").textContent = s.name;
+  b.addEventListener("click", function(){ startRun(s.idx.slice(), s.name); });
+  listEl.appendChild(b);
+});
+
+/* ---------- Run state ---------- */
+var run = null; /* {queue:[idx], pos, answers:{idx:{chosen,correct}}, mode} */
+var lastRun = null;
+
+function startRun(queue, mode){
+  run = { queue: queue, pos: 0, answers: {}, mode: mode };
+  show("screen-quiz");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var idx = run.queue[run.pos];
+  var q = QUESTIONS[idx];
+  var ok = 0, no = 0;
+  Object.keys(run.answers).forEach(function(k){ run.answers[k].correct ? ok++ : no++; });
+
+  $("quiz-mode").textContent = run.mode;
+  $("quiz-count").textContent = "السؤال " + ar(run.pos + 1) + " من " + ar(run.queue.length);
+  $("live-ok").textContent = ar(ok);
+  $("live-no").textContent = ar(no);
+  $("progress-fill").style.width = (run.pos / run.queue.length * 100) + "%";
+  $("q-section").textContent = q.section;
+  $("q-text").textContent = q.q;
+
+  var box = $("q-options");
+  box.innerHTML = "";
+  q.options.forEach(function(opt, oi){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + LETTERS[oi] + '</span><span class="txt"></span>';
+    b.querySelector(".txt").textContent = opt;
+    b.addEventListener("click", function(){ answer(oi); });
+    box.appendChild(b);
+  });
+
+  $("q-explain").className = "explain";
+  $("next-wrap").className = "next-wrap";
+  $("btn-next").textContent = (run.pos === run.queue.length - 1) ? "عرض النتيجة 🏁" : "السؤال التالي ←";
+}
+
+function answer(chosen){
+  var idx = run.queue[run.pos];
+  if (run.answers[idx]) return;
+  var q = QUESTIONS[idx];
+  var correct = chosen === q.answer;
+  run.answers[idx] = { chosen: chosen, correct: correct };
+
+  var opts = $("q-options").children;
+  for (var i = 0; i < opts.length; i++){
+    opts[i].disabled = true;
+    if (i === q.answer){
+      opts[i].classList.add("correct");
+      opts[i].insertAdjacentHTML("beforeend", '<span class="mark">✓</span>');
+    } else if (i === chosen){
+      opts[i].classList.add("wrong");
+      opts[i].insertAdjacentHTML("beforeend", '<span class="mark">✗</span>');
+    } else {
+      opts[i].classList.add("dim");
+    }
+  }
+
+  var ok = 0, no = 0;
+  Object.keys(run.answers).forEach(function(k){ run.answers[k].correct ? ok++ : no++; });
+  $("live-ok").textContent = ar(ok);
+  $("live-no").textContent = ar(no);
+  $("progress-fill").style.width = ((run.pos + 1) / run.queue.length * 100) + "%";
+
+  var ex = $("q-explain");
+  ex.className = "explain show " + (correct ? "ok" : "no");
+  $("explain-head").textContent = correct ? "✓ إجابة صحيحة، أحسنت!" : "✗ إجابة خاطئة — الصحيحة: " + LETTERS[q.answer] + ") " + q.options[q.answer];
+  $("explain-body").textContent = q.explain;
+  $("next-wrap").className = "next-wrap show";
+  setTimeout(function(){ ex.scrollIntoView({behavior:"smooth", block:"nearest"}); }, 60);
+}
+
+$("btn-next").addEventListener("click", function(){
+  if (run.pos < run.queue.length - 1){
+    run.pos++;
+    renderQuestion();
+    window.scrollTo({top:0, behavior:"smooth"});
+  } else {
+    lastRun = run;
+    renderResult();
+  }
+});
+$("btn-quit").addEventListener("click", function(){ show("screen-home"); });
+$("btn-full").addEventListener("click", function(){
+  startRun(QUESTIONS.map(function(_, i){ return i; }), "الاختبار الكامل — نموذج تبوك");
+});
+
+/* ---------- Result ---------- */
+function wrongIdx(r){
+  return r.queue.filter(function(i){ return r.answers[i] && !r.answers[i].correct; });
+}
+
+function renderResult(){
+  var r = lastRun;
+  var total = r.queue.length;
+  var ok = r.queue.filter(function(i){ return r.answers[i] && r.answers[i].correct; }).length;
+  var no = total - ok;
+  var pct = total ? Math.round(ok / total * 100) : 0;
+
+  show("screen-result");
+  $("result-pct").textContent = ar(pct) + "٪";
+  $("result-of").textContent = ar(ok) + " من " + ar(total) + " سؤالًا";
+  $("tally-ok").textContent = ar(ok);
+  $("tally-no").textContent = ar(no);
+
+  var verdict, sub;
+  if (pct === 100){ verdict = "ممتاز! علامة كاملة 🌟"; sub = "أتقنت أسئلة النموذج كلها، واصل على هذا المستوى."; }
+  else if (pct >= 85){ verdict = "رائع، قريب من الكمال!"; sub = "راجع أخطاءك القليلة وتدرّب عليها لتصل إلى العلامة الكاملة."; }
+  else if (pct >= 65){ verdict = "جيد، وأمامك فرصة للتحسّن"; sub = "راجع الأخطاء وتدرّب عليها، ثم أعد الاختبار لترى تقدّمك."; }
+  else if (pct >= 50){ verdict = "بداية طيبة، لا تستسلم"; sub = "ركّز على الأقسام الأقل نسبة في التحليل أسفل، وتدرّب عليها قسمًا قسمًا."; }
+  else { verdict = "كل محاولة خطوة للأمام"; sub = "راجع شرح كل خطأ بهدوء، وتدرّب على قسم واحد في كل مرة ثم أعد المحاولة."; }
+  $("result-verdict").textContent = verdict;
+  $("result-sub").textContent = sub;
+
+  var ring = $("ring-fill");
+  ring.style.transition = "none";
+  ring.style.strokeDashoffset = 465;
+  requestAnimationFrame(function(){
+    ring.style.transition = "stroke-dashoffset .9s ease";
+    ring.style.strokeDashoffset = 465 - 465 * pct / 100;
+  });
+
+  /* Breakdown by section */
+  var bd = $("breakdown");
+  bd.innerHTML = "";
+  sections.forEach(function(s){
+    var inRun = s.idx.filter(function(i){ return r.queue.indexOf(i) !== -1; });
+    if (!inRun.length) return;
+    var sOk = inRun.filter(function(i){ return r.answers[i] && r.answers[i].correct; }).length;
+    var sPct = Math.round(sOk / inRun.length * 100);
+    var row = document.createElement("div");
+    row.className = "bd-row";
+    row.innerHTML = '<div class="bd-head"><span class="t"></span><span class="v">' +
+      ar(sOk) + "/" + ar(inRun.length) + " · " + ar(sPct) + '٪</span></div>' +
+      '<div class="bd-bar"><i class="' + (sPct < 60 ? "low" : "") + '" style="width:' + sPct + '%"></i></div>';
+    row.querySelector(".t").textContent = s.name;
+    bd.appendChild(row);
+  });
+
+  /* Actions */
+  var actions = $("result-actions");
+  actions.innerHTML = "";
+  var wrong = wrongIdx(r);
+  if (wrong.length){
+    actions.appendChild(makeBtn("btn-gold", "تدريب الأخطاء (" + ar(wrong.length) + ") ⟳", function(){
+      startRun(wrong.slice(), "تدريب الأخطاء");
+    }));
+    actions.appendChild(makeBtn("btn-ghost", "مراجعة الأخطاء 👁", renderReview));
+  }
+  actions.appendChild(makeBtn("btn-primary", "إعادة الاختبار الكامل", function(){
+    startRun(QUESTIONS.map(function(_, i){ return i; }), "الاختبار الكامل — نموذج تبوك");
+  }));
+  actions.appendChild(makeBtn("btn-ghost", "الأقسام والتدريب", function(){ show("screen-home"); }));
+}
+
+function makeBtn(cls, label, fn){
+  var b = document.createElement("button");
+  b.className = "btn " + cls;
+  b.textContent = label;
+  b.addEventListener("click", fn);
+  return b;
+}
+
+/* ---------- Review ---------- */
+function renderReview(){
+  var r = lastRun;
+  var wrong = wrongIdx(r);
+  show("screen-review");
+  $("review-count").textContent = wrong.length
+    ? ar(wrong.length) + " سؤالًا أخطأت فيه — راجع الشرح ثم تدرّب عليها"
+    : "لا أخطاء في هذه المحاولة";
+
+  var list = $("review-list");
+  list.innerHTML = "";
+  if (!wrong.length){
+    list.innerHTML = '<div class="card empty"><div class="big">🌟</div><h3>لا توجد أخطاء!</h3><p>أجبت عن جميع الأسئلة إجابة صحيحة في هذه المحاولة.</p></div>';
+  }
+  wrong.forEach(function(idx){
+    var q = QUESTIONS[idx];
+    var a = r.answers[idx];
+    var item = document.createElement("div");
+    item.className = "review-item";
+    item.innerHTML =
+      '<span class="sec-label"></span>' +
+      '<div class="q"></div>' +
+      '<div class="ans yours"><b>✗ إجابتك:</b><span class="y"></span></div>' +
+      '<div class="ans right"><b>✓ الصحيحة:</b><span class="r"></span></div>' +
+      '<p class="why"></p>';
+    item.querySelector(".sec-label").textContent = q.section;
+    item.querySelector(".q").textContent = q.q;
+    item.querySelector(".y").textContent = LETTERS[a.chosen] + ") " + q.options[a.chosen];
+    item.querySelector(".r").textContent = LETTERS[q.answer] + ") " + q.options[q.answer];
+    item.querySelector(".why").textContent = "💡 " + q.explain;
+    list.appendChild(item);
+  });
+
+  var actions = $("review-actions");
+  actions.innerHTML = "";
+  if (wrong.length){
+    actions.appendChild(makeBtn("btn-gold", "تدرّب على هذه الأخطاء الآن ⟳", function(){
+      startRun(wrong.slice(), "تدريب الأخطاء");
+    }));
+  }
+  actions.appendChild(makeBtn("btn-ghost", "عودة إلى النتيجة", renderResult));
+}
+$("btn-review-back").addEventListener("click", renderResult);
+</script>
+</body>
+</html>

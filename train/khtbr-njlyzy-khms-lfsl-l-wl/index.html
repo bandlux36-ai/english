@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>اختبار إنجليزي خامس — الفصل الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4f1; --card:#ffffff; --ink:#16302a; --muted:#5d7268; --line:#d8e4dc;
+  --brand:#0c7a5c; --brand2:#0a5f47; --brand-soft:#e2f2ea; --amber:#e8a13a;
+  --good:#178a4c; --good-bg:#e3f4e8; --bad:#c93b3b; --bad-bg:#fbe7e7;
+  --shadow:0 10px 30px rgba(12,80,60,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1714; --card:#16241f; --ink:#e8f2ec; --muted:#9db5a9; --line:#274036;
+    --brand:#2fbf94; --brand2:#25a37d; --brand-soft:#1b332a; --amber:#f0b45c;
+    --good:#4cc97e; --good-bg:#173325; --bad:#f08080; --bad-bg:#3a1f1f;
+    --shadow:0 10px 30px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.en{font-family:"Rubik","IBM Plex Sans Arabic",sans-serif;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 48px}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.hero{background:linear-gradient(140deg,var(--brand2),var(--brand) 60%,#12a37c);
+  color:#fff;border-radius:22px;padding:26px 22px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"EN";position:absolute;left:-6px;bottom:-34px;font-family:Rubik,sans-serif;
+  font-size:130px;font-weight:700;color:rgba(255,255,255,.10);line-height:1;direction:ltr}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.hero h1{margin:12px 0 6px;font-size:27px;line-height:1.35}
+.hero p{margin:0;font-size:15px;opacity:.92;line-height:1.8;max-width:34em}
+.stats{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;
+  padding:10px 14px;text-align:center;flex:1}
+.stat b{display:block;font-size:22px;font-family:Rubik,sans-serif}
+.stat span{font-size:12.5px;opacity:.9}
+h2.sec{font-size:18px;margin:26px 2px 12px}
+.secgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:460px){.secgrid{grid-template-columns:1fr}}
+.seccard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+  text-align:right;color:var(--ink);display:flex;align-items:center;gap:12px;width:100%}
+.seccard:hover{border-color:var(--brand)}
+.seccard .n{flex:none;width:38px;height:38px;border-radius:12px;background:var(--brand-soft);
+  color:var(--brand2);display:grid;place-items:center;font-weight:700;font-family:Rubik,sans-serif}
+.seccard .t{flex:1;font-weight:600;font-size:15px;line-height:1.5}
+.seccard .t small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.seccard .c{flex:none;color:var(--muted);font-size:13px;font-family:Rubik,sans-serif}
+.bigbtn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:700;
+  background:var(--amber);color:#3a2703;box-shadow:var(--shadow);margin-top:16px}
+.bigbtn:active{transform:translateY(1px)}
+.ghostbtn{display:block;width:100%;border:1.5px solid var(--brand);border-radius:16px;padding:14px;
+  font-size:16px;font-weight:700;background:transparent;color:var(--brand2);margin-top:12px}
+.note{color:var(--muted);font-size:13.5px;line-height:1.9;margin:16px 4px 0}
+/* quiz */
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.topbar .back{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:12px;padding:6px 14px;font-size:14px;font-weight:600}
+.topbar .where{flex:1;font-weight:700;font-size:15px;line-height:1.5}
+.topbar .score{flex:none;background:var(--brand-soft);color:var(--brand2);font-weight:700;
+  border-radius:999px;padding:5px 14px;font-family:Rubik,sans-serif;font-size:14px}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:18px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#17b98a);
+  border-radius:999px;transition:width .35s ease}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:var(--shadow)}
+.qnum{color:var(--muted);font-size:13px;font-weight:600;margin-bottom:8px}
+.qtext{font-size:21px;font-weight:600;line-height:1.55;text-align:left}
+.qar{color:var(--muted);font-size:14.5px;margin-top:6px;line-height:1.8}
+.opts{display:grid;gap:11px;margin-top:20px}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;
+  padding:13px 16px;text-align:left;display:flex;align-items:center;gap:12px;width:100%}
+.opt .letter{flex:none;width:32px;height:32px;border-radius:50%;background:var(--brand-soft);
+  color:var(--brand2);display:grid;place-items:center;font-weight:700;font-family:Rubik,sans-serif}
+.opt .body{flex:1}
+.opt .otext{font-size:17px;font-weight:600;line-height:1.45}
+.opt .oar{color:var(--muted);font-size:13px;margin-top:2px;line-height:1.7;direction:rtl;text-align:right}
+.opt:not(:disabled):hover{border-color:var(--brand)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.right .letter{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .letter{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.feedback{margin-top:18px;border-radius:16px;padding:16px 18px;line-height:1.9;font-size:15px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--good-bg);border:1px solid var(--good)}
+.feedback.no{background:var(--bad-bg);border:1px solid var(--bad)}
+.feedback b.head{font-size:16.5px}
+.feedback .why{color:var(--ink);opacity:.9}
+.nextbtn{display:none;width:100%;border:0;border-radius:16px;padding:15px;font-size:17px;font-weight:700;
+  background:var(--brand);color:#fff;margin-top:16px;box-shadow:var(--shadow)}
+.nextbtn.show{display:block}
+/* results */
+.resultcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 22px;
+  text-align:center;box-shadow:var(--shadow)}
+.ring{width:150px;height:150px;margin:0 auto;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-content:center}
+.ring .val b{font-size:34px;font-family:Rubik,sans-serif;line-height:1}
+.ring .val span{color:var(--muted);font-size:13px;margin-top:4px}
+.resultcard h2{margin:16px 0 4px;font-size:22px}
+.resultcard p{margin:0;color:var(--muted);line-height:1.9}
+.barrow{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.barrow:last-child{border-bottom:0}
+.barrow .name{flex:1;font-weight:600;font-size:14.5px;line-height:1.6}
+.barrow .bar{flex:none;width:110px;height:9px;background:var(--line);border-radius:999px;overflow:hidden}
+.barrow .bar i{display:block;height:100%;background:var(--brand);border-radius:999px}
+.barrow .num{flex:none;width:52px;text-align:left;font-family:Rubik,sans-serif;font-size:13.5px;color:var(--muted)}
+.mistake{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.mistake .mq{font-weight:600;font-size:16.5px;text-align:left;line-height:1.55}
+.mistake .mar{color:var(--muted);font-size:13.5px;margin:4px 0 10px;line-height:1.8}
+.mistake .line{font-size:14.5px;line-height:2}
+.mistake .yours{color:var(--bad);font-weight:600}
+.mistake .correct{color:var(--good);font-weight:600}
+.mistake .why{color:var(--muted);font-size:14px;line-height:1.9;margin-top:8px;
+  border-top:1px dashed var(--line);padding-top:8px}
+.empty{background:var(--good-bg);border:1px solid var(--good);border-radius:16px;padding:18px;
+  text-align:center;font-weight:700;line-height:1.9}
+.hidden{display:none!important}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- home -->
+  <div id="home">
+    <div class="hero">
+      <span class="tag">نموذج القصيم 1447هـ</span>
+      <h1>اختبار إنجليزي خامس<br>الفصل الأول</h1>
+      <p>تدريب تفاعلي على أسئلة الاختبار المركزي: اختر الإجابة وستظهر لك النتيجة فورًا مع شرح بالعربية، وترجمة صغيرة تحت كل سؤال وخيار.</p>
+      <div class="stats">
+        <div class="stat"><b>45</b><span>سؤالًا</span></div>
+        <div class="stat"><b>10</b><span>أقسام</span></div>
+        <div class="stat"><b>4</b><span>خيارات لكل سؤال</span></div>
+      </div>
+    </div>
+    <button class="bigbtn" id="startAll">ابدأ الاختبار كاملًا (45 سؤالًا)</button>
+    <h2 class="sec">أو تدرّب على قسم واحد</h2>
+    <div class="secgrid" id="secGrid"></div>
+    <p class="note">سؤال الكتابة الموجهة (تعبئة المنظم الرسومي عن الاهتمام My interest) ليس ضمن هذا التدريب لأنه سؤال كتابي، والأسئلة هنا اختيار من متعدد فقط.</p>
+  </div>
+
+  <!-- quiz -->
+  <div id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="back" id="quitBtn">✕ إنهاء</button>
+      <div class="where" id="whereTxt"></div>
+      <div class="score" id="scoreTxt">✓ 0</div>
+    </div>
+    <div class="progress"><i id="progBar" style="width:0%"></i></div>
+    <div class="qcard">
+      <div class="qnum" id="qNum"></div>
+      <div class="qtext en" id="qText"></div>
+      <div class="qar" id="qAr"></div>
+      <div class="opts" id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="nextbtn" id="nextBtn">السؤال التالي ←</button>
+    </div>
+  </div>
+
+  <!-- results -->
+  <div id="results" class="hidden">
+    <div class="resultcard">
+      <div class="ring">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="66" fill="none" stroke="var(--line)" stroke-width="13"/>
+          <circle id="ringArc" cx="75" cy="75" r="66" fill="none" stroke="var(--brand)"
+            stroke-width="13" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="414.7"/>
+        </svg>
+        <div class="val"><b id="ringPct">0%</b><span id="ringFrac"></span></div>
+      </div>
+      <h2 id="resTitle"></h2>
+      <p id="resMsg"></p>
+    </div>
+    <h2 class="sec">نتيجتك في كل قسم</h2>
+    <div class="qcard" style="padding:8px 18px" id="secBars"></div>
+    <button class="bigbtn hidden" id="retryMistakes">تدرّب على أخطائي فقط</button>
+    <button class="ghostbtn" id="againBtn">إعادة الاختبار من جديد</button>
+    <button class="ghostbtn" id="homeBtn">العودة إلى الأقسام</button>
+    <h2 class="sec" id="mistakesTitle">مراجعة الأخطاء</h2>
+    <div id="mistakes"></div>
+  </div>
+
+</div>
+<script>
+var QUESTIONS = [{"section": "1- General Questions: A- Answer the following questions", "q": "What's your dream job?", "q_ar": "ما وظيفة أحلامك؟", "options": ["My dream job is a teacher.", "My dream job are a teacher.", "I dream job is teacher.", "My dream job is teach."], "options_ar": ["وظيفة أحلامي معلم.", "وظيفة أحلامي معلم (بصيغة خاطئة).", "وظيفة أحلامي معلم (بصيغة خاطئة).", "وظيفة أحلامي أن أُعلّم (بصيغة خاطئة)."], "answer": 0, "explain": "نموذج الإجابة يقبل أي وظيفة: My dream job is a teacher / actor / artist ..."}, {"section": "1- General Questions: A- Answer the following questions", "q": "Do you like to design your own room?", "q_ar": "هل تحب تصميم غرفتك الخاصة؟", "options": ["Yes, I do.", "Yes, I does.", "Yes, I am do.", "Yes, I likes."], "options_ar": ["نعم، أحب ذلك.", "نعم (بصيغة خاطئة).", "نعم (بصيغة خاطئة).", "نعم (بصيغة خاطئة)."], "answer": 0, "explain": "يقبل نموذج الإجابة: Yes, I do أو No, I do not."}, {"section": "1- General Questions: A- Answer the following questions", "q": "What's your favorite food?", "q_ar": "ما طعامك المفضل؟", "options": ["My favorite food is pizza.", "My favorite food are pizza.", "I favorite food pizza is.", "My favorite food is eat pizza."], "options_ar": ["طعامي المفضل البيتزا.", "طعامي المفضل البيتزا (بصيغة خاطئة).", "طعامي المفضل البيتزا (بصيغة خاطئة).", "طعامي المفضل أكل البيتزا (بصيغة خاطئة)."], "answer": 0, "explain": "يقبل نموذج الإجابة أي طعام: pizza, burger, cake ..."}, {"section": "1- General Questions: A- Answer the following questions", "q": "How many brothers do you have?", "q_ar": "كم أخًا لديك؟", "options": ["I have two brothers.", "I has two brothers.", "I am two brothers.", "I have two brotheres."], "options_ar": ["لديّ أخوان.", "لديّ أخوان (بصيغة خاطئة).", "أنا أخوان.", "لديّ أخوان (إملاء خاطئ)."], "answer": 0, "explain": "يقبل نموذج الإجابة أي عدد: I have (any number) brothers."}, {"section": "1- General Questions: B- Fill in the following blanks", "q": "We have different parts of the house, like the kitchen, ______ and ______.", "q_ar": "لدينا أجزاء مختلفة من المنزل، مثل المطبخ و... و...", "options": ["bedroom and basement", "teacher and artist", "pizza and burger", "January and March"], "options_ar": ["غرفة النوم والقبو", "المعلم والفنان", "البيتزا والبرغر", "يناير ومارس"], "answer": 0, "explain": "نموذج الإجابة: bedroom and basement (كُتبت basment في النموذج) أو أي جزء من المنزل."}, {"section": "1- General Questions: B- Fill in the following blanks", "q": "A person who paints pictures is an ______.", "q_ar": "الشخص الذي يرسم الصور هو...", "options": ["artist", "pilot", "driver", "waiter"], "options_ar": ["فنان", "طيار", "سائق", "نادل"], "answer": 0, "explain": "من يرسم الصور فنان: artist."}, {"section": "3- Reading Short Sentences: A) Match", "q": "He takes professional photos. He is a ______", "q_ar": "هو يلتقط صورًا احترافية، فهو...", "options": ["photographer", "airport", "key", "meals"], "options_ar": ["مصور", "مطار", "مفتاح", "وجبات"], "answer": 0, "explain": "من يلتقط الصور الاحترافية مصور: photographer."}, {"section": "3- Reading Short Sentences: A) Match", "q": "The door is locked, so we need a ______", "q_ar": "الباب مقفل، لذا نحتاج إلى...", "options": ["frightening", "key", "airport", "photographer"], "options_ar": ["مخيف", "مفتاح", "مطار", "مصور"], "answer": 1, "explain": "الباب المقفل يحتاج مفتاحًا: key."}, {"section": "3- Reading Short Sentences: A) Match", "q": "You shouldn't skip ______", "q_ar": "لا ينبغي أن تتخطى...", "options": ["airport", "photographer", "meals", "key"], "options_ar": ["المطار", "المصور", "الوجبات", "المفتاح"], "answer": 2, "explain": "لا ينبغي تخطي الوجبات: meals."}, {"section": "3- Reading Short Sentences: A) Match", "q": "My dad is a pilot. He works at an ______", "q_ar": "والدي طيار، يعمل في...", "options": ["meals", "key", "frightening", "airport"], "options_ar": ["وجبات", "مفتاح", "مخيف", "مطار"], "answer": 3, "explain": "الطيار يعمل في المطار: airport."}, {"section": "3- Reading Short Sentences: A) Match", "q": "I don't like horror movies, they are ______", "q_ar": "لا أحب أفلام الرعب، فهي...", "options": ["frightening", "meals", "key", "airport"], "options_ar": ["مخيفة", "وجبات", "مفتاح", "مطار"], "answer": 0, "explain": "أفلام الرعب مخيفة: frightening."}, {"section": "3- Reading Short Sentences: B) Choose the correct answer", "q": "The first month of the year is ______", "q_ar": "أول شهر في السنة هو...", "options": ["March", "January", "October", "December"], "options_ar": ["مارس", "يناير", "أكتوبر", "ديسمبر"], "answer": 1, "explain": "أول شهر في السنة يناير: January."}, {"section": "3- Reading Short Sentences: B) Choose the correct answer", "q": "We eat ______ in the evening.", "q_ar": "نأكل ... في المساء", "options": ["breakfast", "lunch", "dinner", "snack"], "options_ar": ["الفطور", "الغداء", "العشاء", "وجبة خفيفة"], "answer": 2, "explain": "وجبة المساء هي العشاء: dinner."}, {"section": "4) Grammar: A) Choose the correct answer", "q": "______ kids are in your class?", "q_ar": "كم طفلًا في فصلك؟", "options": ["How long", "How many", "How often", "How much"], "options_ar": ["كم المدة", "كم العدد", "كم مرة", "كم الكمية"], "answer": 1, "explain": "نسأل عن العدد بـ How many."}, {"section": "4) Grammar: A) Choose the correct answer", "q": "We ______ in the rain yesterday.", "q_ar": "مشينا تحت المطر أمس", "options": ["walk", "walking", "walked", "walks"], "options_ar": ["يمشي", "يمشي (مستمر)", "مشى", "يمشي (للمفرد)"], "answer": 2, "explain": "yesterday تدل على الماضي: walked."}, {"section": "4) Grammar: A) Choose the correct answer", "q": "He is the ______ student.", "q_ar": "هو الطالب الأطول", "options": ["tall", "taller than", "tallest", "more tall"], "options_ar": ["طويل", "أطول من", "الأطول", "أكثر طولًا (خاطئة)"], "answer": 2, "explain": "مع the نستعمل صيغة التفضيل: tallest."}, {"section": "4) Grammar: A) Choose the correct answer", "q": "My team ______ last Saturday.", "q_ar": "فاز فريقي يوم السبت الماضي", "options": ["win", "won", "winning", "wins"], "options_ar": ["يفوز", "فاز", "يفوز (مستمر)", "يفوز (للمفرد)"], "answer": 1, "explain": "last Saturday ماضٍ، وماضي win هو won."}, {"section": "4) Grammar: A) Choose the correct answer", "q": "They ______ bring some pajamas.", "q_ar": "سوف يحضرون بعض البيجامات", "options": ["will", "going to", "was", "is"], "options_ar": ["سوف", "سوف (ناقصة)", "كان", "يكون"], "answer": 0, "explain": "will + فعل مجرد للمستقبل: will bring."}, {"section": "4) Grammar: A) Choose the correct answer", "q": "I ______ like playing board games.", "q_ar": "أنا لا أحب لعب ألعاب الطاولة", "options": ["does not", "do not", "was not", "is not"], "options_ar": ["لا (للمفرد)", "لا (مع I)", "لم يكن", "ليس"], "answer": 1, "explain": "مع I نستعمل do not."}, {"section": "4) Grammar: A) Choose the correct answer", "q": "You ______ cook alone without asking your mother.", "q_ar": "لا ينبغي أن تطبخ وحدك دون سؤال أمك", "options": ["should", "should not", "has", "must to"], "options_ar": ["ينبغي", "لا ينبغي", "لديه", "يجب (خاطئة)"], "answer": 1, "explain": "النصيحة بالمنع: should not."}, {"section": "4) Grammar: A) Choose the correct answer", "q": "David ______ work as a waiter, but he is not sure.", "q_ar": "ربما يعمل ديفيد نادلًا، لكنه غير متأكد", "options": ["are going", "may", "might", "will to"], "options_ar": ["سوف (خاطئة)", "قد", "ربما", "سوف (خاطئة)"], "answer": 2, "explain": "نموذج الإجابة اختار might لعدم التأكد."}, {"section": "4) Grammar: B) Do as shown between brackets", "q": "She is not a driver, ______? (Complete with a tag question)", "q_ar": "هي ليست سائقة، أليس كذلك؟ (أكمل بسؤال ذيلي)", "options": ["is she?", "isn't she?", "does she?", "are she?"], "options_ar": ["أهي كذلك؟", "أليست كذلك؟", "هل تفعل؟", "أهم كذلك؟"], "answer": 0, "explain": "الجملة منفية، فيكون السؤال الذيلي مثبتًا: is she?"}, {"section": "4) Grammar: B) Do as shown between brackets", "q": "Give the opposite: kind → ______", "q_ar": "أعطِ عكس: لطيف → ...", "options": ["unkind", "kindly", "kinder", "kindness"], "options_ar": ["غير لطيف", "بلطف", "ألطف", "اللطف"], "answer": 0, "explain": "عكس kind بإضافة un- هو unkind."}, {"section": "4) Grammar: B) Do as shown between brackets", "q": "Give the opposite: clean → ______", "q_ar": "أعطِ عكس: نظيف → ...", "options": ["unclean", "cleanly", "cleaner", "cleaning"], "options_ar": ["غير نظيف", "بنظافة", "أنظف", "تنظيف"], "answer": 0, "explain": "عكس clean بإضافة un- هو unclean (كُتبت unlclean خطأ في نموذج الإجابة)."}, {"section": "4) Grammar: B) Do as shown between brackets", "q": "Rearrange: bake / If / cookies / , / like / you don't / a cake", "q_ar": "رتّب الكلمات لتكوين جملة", "options": ["If you don't like cookies, bake a cake.", "Bake a cake if cookies you don't like.", "You don't like if cookies, bake a cake.", "If bake a cake, you don't like cookies."], "options_ar": ["إذا لم تعجبك البسكويتات فاخبز كعكة.", "اخبز كعكة إذا البسكويتات لا تعجبك (خاطئة).", "لا تعجبك إذا البسكويتات فاخبز كعكة (خاطئة).", "إذا اخبز كعكة فلا تعجبك البسكويتات (خاطئة)."], "answer": 0, "explain": "الترتيب الصحيح كما في نموذج الإجابة."}, {"section": "5) Vocabulary: A) Match the pictures with the correct words", "q": "Which word matches the picture of a pillow? (cushion - messy - gallery - butter - materials - phone - ride)", "q_ar": "أي كلمة تطابق صورة الوسادة؟", "options": ["cushion", "messy", "gallery", "butter"], "options_ar": ["وسادة", "فوضوي", "معرض", "زبدة"], "answer": 0, "explain": "صورة الوسادة: cushion."}, {"section": "5) Vocabulary: A) Match the pictures with the correct words", "q": "Which word matches the picture of a bin full of things? (cushion - messy - gallery - butter - materials - phone - ride)", "q_ar": "أي كلمة تطابق صورة صندوق مليء بالأشياء؟", "options": ["messy", "materials", "ride", "phone"], "options_ar": ["فوضوي", "مواد/خامات", "لعبة/ركوب", "هاتف"], "answer": 1, "explain": "نموذج الإجابة وضع materials تحت صورة الصندوق المليء بالأشياء."}, {"section": "5) Vocabulary: A) Match the pictures with the correct words", "q": "Which word matches the picture of people looking at paintings? (cushion - messy - gallery - butter - materials - phone - ride)", "q_ar": "أي كلمة تطابق صورة أشخاص يشاهدون لوحات؟", "options": ["butter", "phone", "gallery", "cushion"], "options_ar": ["زبدة", "هاتف", "معرض فني", "وسادة"], "answer": 2, "explain": "مكان عرض اللوحات معرض: gallery."}, {"section": "5) Vocabulary: A) Match the pictures with the correct words", "q": "Which word matches the picture of a mobile? (cushion - messy - gallery - butter - materials - phone - ride)", "q_ar": "أي كلمة تطابق صورة الجوال؟", "options": ["ride", "phone", "messy", "materials"], "options_ar": ["لعبة/ركوب", "هاتف", "فوضوي", "مواد/خامات"], "answer": 1, "explain": "صورة الجوال: phone."}, {"section": "5) Vocabulary: A) Match the pictures with the correct words", "q": "Which word matches the picture of a block cut with a knife on a plate? (cushion - messy - gallery - butter - materials - phone - ride)", "q_ar": "أي كلمة تطابق صورة قالب يُقطع بسكين على صحن؟", "options": ["gallery", "cushion", "butter", "ride"], "options_ar": ["معرض فني", "وسادة", "زبدة", "لعبة/ركوب"], "answer": 2, "explain": "القالب الأصفر المقطوع زبدة: butter."}, {"section": "5) Vocabulary: A) Match the pictures with the correct words", "q": "Which word matches the picture of a roller coaster? (cushion - messy - gallery - butter - materials - phone - ride)", "q_ar": "أي كلمة تطابق صورة الأفعوانية؟", "options": ["phone", "messy", "materials", "ride"], "options_ar": ["هاتف", "فوضوي", "مواد/خامات", "لعبة/ركوب"], "answer": 3, "explain": "الأفعوانية لعبة ركوب: ride."}, {"section": "5) Vocabulary: B) Choose the right answer", "q": "The chicken is in the ______.", "q_ar": "الدجاجة في...", "options": ["door", "oven", "corner", "fridge"], "options_ar": ["الباب", "الفرن", "الركن", "الثلاجة"], "answer": 1, "explain": "الدجاجة تُطهى في الفرن: oven."}, {"section": "5) Vocabulary: B) Choose the right answer", "q": "The most important group of food is ______.", "q_ar": "أهم مجموعة غذائية هي...", "options": ["sugar", "vegetables and fruits", "fast food", "candy"], "options_ar": ["السكر", "الخضروات والفواكه", "الوجبات السريعة", "الحلوى"], "answer": 1, "explain": "أهم مجموعة غذائية الخضروات والفواكه."}, {"section": "5) Vocabulary: B) Choose the right answer", "q": "A person who is taking a tour is a ______.", "q_ar": "الشخص الذي يقوم بجولة سياحية هو...", "options": ["tourist", "novelist", "cyclist", "artist"], "options_ar": ["سائح", "روائي", "راكب دراجة", "فنان"], "answer": 0, "explain": "من يقوم بجولة سائح: tourist."}, {"section": "5) Vocabulary: B) Choose the right answer", "q": "______ the bread, then eat it.", "q_ar": "... الخبز ثم كُله", "options": ["Draw", "Smell", "Stir", "Wash"], "options_ar": ["ارسم", "شُمّ", "حرّك", "اغسل"], "answer": 1, "explain": "نشم الخبز ثم نأكله: Smell."}, {"section": "6) Orthography: A) Choose the correct spelling", "q": "Choose the correct spelling: (Gate - Geiat - Gaoet)", "q_ar": "اختر الإملاء الصحيح لكلمة بوابة", "options": ["Gate", "Geiat", "Gaoet", "Gaitt"], "options_ar": ["بوابة", "إملاء خاطئ", "إملاء خاطئ", "إملاء خاطئ"], "answer": 0, "explain": "الإملاء الصحيح: Gate."}, {"section": "6) Orthography: A) Choose the correct spelling", "q": "Choose the correct spelling: (factorey - factory - factoriy)", "q_ar": "اختر الإملاء الصحيح لكلمة مصنع", "options": ["factorey", "factory", "factoriy", "factry"], "options_ar": ["إملاء خاطئ", "مصنع", "إملاء خاطئ", "إملاء خاطئ"], "answer": 1, "explain": "الإملاء الصحيح: factory."}, {"section": "6) Orthography: A) Choose the correct spelling", "q": "Choose the correct spelling: (luky - luckky - lucky)", "q_ar": "اختر الإملاء الصحيح لكلمة محظوظ", "options": ["luky", "luckky", "lucky", "luckie"], "options_ar": ["إملاء خاطئ", "إملاء خاطئ", "محظوظ", "إملاء خاطئ"], "answer": 2, "explain": "الإملاء الصحيح: lucky."}, {"section": "6) Orthography: A) Choose the correct spelling", "q": "Choose the correct spelling: (fridge - frige - fridje)", "q_ar": "اختر الإملاء الصحيح لكلمة ثلاجة", "options": ["fridge", "frige", "fridje", "frigge"], "options_ar": ["ثلاجة", "إملاء خاطئ", "إملاء خاطئ", "إملاء خاطئ"], "answer": 0, "explain": "الإملاء الصحيح: fridge."}, {"section": "6) Orthography: B) Write the missing letters (o - n - r - d - l - w - t)", "q": "Calen_er — which letter is missing?", "q_ar": "تقويم: ما الحرف الناقص؟", "options": ["d", "o", "w", "t"], "options_ar": ["حرف d", "حرف o", "حرف w", "حرف t"], "answer": 0, "explain": "نموذج الإجابة وضع d: calendar (التقويم)."}, {"section": "6) Orthography: B) Write the missing letters (o - n - r - d - l - w - t)", "q": "hor_ible — which letter is missing?", "q_ar": "فظيع: ما الحرف الناقص؟", "options": ["n", "r", "l", "o"], "options_ar": ["حرف n", "حرف r", "حرف l", "حرف o"], "answer": 1, "explain": "horrible ينقصها r."}, {"section": "6) Orthography: B) Write the missing letters (o - n - r - d - l - w - t)", "q": "she_f — which letter is missing?", "q_ar": "رف: ما الحرف الناقص؟", "options": ["w", "t", "l", "n"], "options_ar": ["حرف w", "حرف t", "حرف l", "حرف n"], "answer": 2, "explain": "shelf ينقصها l."}, {"section": "6) Orthography: B) Write the missing letters (o - n - r - d - l - w - t)", "q": "ne_s — which letter is missing?", "q_ar": "أخبار: ما الحرف الناقص؟", "options": ["d", "o", "r", "w"], "options_ar": ["حرف d", "حرف o", "حرف r", "حرف w"], "answer": 3, "explain": "news ينقصها w."}, {"section": "6) Orthography: B) Write the missing letters (o - n - r - d - l - w - t)", "q": "ho_ey — which letter is missing?", "q_ar": "عسل: ما الحرف الناقص؟", "options": ["n", "l", "t", "d"], "options_ar": ["حرف n", "حرف l", "حرف t", "حرف d"], "answer": 0, "explain": "honey ينقصها n."}, {"section": "6) Orthography: B) Write the missing letters (o - n - r - d - l - w - t)", "q": "exci_ed — which letter is missing?", "q_ar": "متحمس: ما الحرف الناقص؟", "options": ["o", "t", "w", "r"], "options_ar": ["حرف o", "حرف t", "حرف w", "حرف r"], "answer": 1, "explain": "excited ينقصها t."}];
+var SEC_AR = {
+ "1- General Questions: A- Answer the following questions":"أسئلة عامة — أجب عن الأسئلة",
+ "1- General Questions: B- Fill in the following blanks":"أسئلة عامة — أكمل الفراغ",
+ "3- Reading Short Sentences: A) Match":"قراءة جمل قصيرة — طابق",
+ "3- Reading Short Sentences: B) Choose the correct answer":"قراءة — اختر الإجابة الصحيحة",
+ "4) Grammar: A) Choose the correct answer":"قواعد — اختر الإجابة الصحيحة",
+ "4) Grammar: B) Do as shown between brackets":"قواعد — نفّذ المطلوب بين القوسين",
+ "5) Vocabulary: A) Match the pictures with the correct words":"مفردات — طابق الصورة بالكلمة",
+ "5) Vocabulary: B) Choose the right answer":"مفردات — اختر الإجابة الصحيحة",
+ "6) Orthography: A) Choose the correct spelling":"إملاء — التهجئة الصحيحة",
+ "6) Orthography: B) Write the missing letters (o - n - r - d - l - w - t)":"إملاء — الحرف الناقص"
+};
+function secName(s){ return SEC_AR[s] || s; }
+function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+
+/* sections in order of appearance */
+var sections=[], secCount={};
+QUESTIONS.forEach(function(q){ if(!(q.section in secCount)){ secCount[q.section]=0; sections.push(q.section);} secCount[q.section]++; });
+
+var grid=document.getElementById('secGrid');
+sections.forEach(function(s,i){
+  var b=document.createElement('button'); b.className='seccard';
+  b.innerHTML='<span class="n">'+(i+1)+'</span><span class="t">'+esc(secName(s))+
+    '<small class="en" style="text-align:right">'+esc(s)+'</small></span>'+
+    '<span class="c">'+secCount[s]+' أسئلة</span>';
+  b.onclick=function(){ startQuiz(QUESTIONS.filter(function(q){return q.section===s;}), secName(s)); };
+  grid.appendChild(b);
+});
+
+var queue=[], idx=0, correct=0, answers=[], modeTitle='';
+var $=function(id){return document.getElementById(id);};
+function show(id){ ['home','quiz','results'].forEach(function(x){ $(x).classList.toggle('hidden', x!==id); }); window.scrollTo(0,0); }
+
+function startQuiz(list, title){
+  queue=list.slice(); idx=0; correct=0; answers=[]; modeTitle=title;
+  show('quiz'); renderQ();
+}
+$('startAll').onclick=function(){ startQuiz(QUESTIONS, 'الاختبار كاملًا'); };
+$('quitBtn').onclick=function(){ show('home'); };
+
+function renderQ(){
+  var q=queue[idx];
+  $('whereTxt').textContent=modeTitle;
+  $('scoreTxt').textContent='✓ '+correct;
+  $('progBar').style.width=(idx/queue.length*100)+'%';
+  $('qNum').textContent='السؤال '+(idx+1)+' من '+queue.length+' — '+secName(q.section);
+  $('qText').textContent=q.q;
+  $('qAr').textContent=q.q_ar;
+  var fb=$('feedback'); fb.className='feedback'; fb.innerHTML='';
+  $('nextBtn').className='nextbtn';
+  $('nextBtn').textContent = idx===queue.length-1 ? 'عرض النتيجة 🏁' : 'السؤال التالي ←';
+  var order=shuffle(q.options.map(function(_,i){return i;}));
+  var letters=['A','B','C','D'];
+  var box=$('opts'); box.innerHTML='';
+  order.forEach(function(oi,pos){
+    var b=document.createElement('button'); b.className='opt';
+    b.innerHTML='<span class="letter">'+letters[pos]+'</span><span class="body">'+
+      '<span class="otext en">'+esc(q.options[oi])+'</span>'+
+      '<span class="oar" style="display:block">'+esc(q.options_ar[oi])+'</span></span>';
+    b.onclick=function(){ pick(b, oi, q, box); };
+    box.appendChild(b);
+  });
+}
+
+function pick(btn, oi, q, box){
+  var btns=box.querySelectorAll('.opt');
+  btns.forEach(function(b){ b.disabled=true; });
+  var right = oi===q.answer;
+  if(right) correct++;
+  answers.push({q:q, picked:oi, right:right});
+  /* mark correct option */
+  var orderBtns=Array.prototype.slice.call(btns);
+  orderBtns.forEach(function(b){
+    /* find its option index via stored handler order: match by text */
+  });
+  btn.classList.add(right?'right':'wrong');
+  if(!right){
+    orderBtns.forEach(function(b){
+      var t=b.querySelector('.otext').textContent;
+      if(t===q.options[q.answer]) b.classList.add('right');
+      else if(b!==btn) b.classList.add('dim');
+    });
+  } else {
+    orderBtns.forEach(function(b){ if(b!==btn) b.classList.add('dim'); });
+  }
+  $('scoreTxt').textContent='✓ '+correct;
+  $('progBar').style.width=((idx+1)/queue.length*100)+'%';
+  var fb=$('feedback');
+  fb.className='feedback show '+(right?'ok':'no');
+  fb.innerHTML='<b class="head">'+(right?'أحسنت! إجابة صحيحة ✅':'إجابة غير صحيحة ❌')+'</b>'+
+    (right?'':'<div>الإجابة الصحيحة: <b class="en">'+esc(q.options[q.answer])+'</b> — '+esc(q.options_ar[q.answer])+'</div>')+
+    '<div class="why">'+esc(q.explain)+'</div>';
+  $('nextBtn').classList.add('show');
+  $('nextBtn').focus();
+}
+$('nextBtn').onclick=function(){
+  if(idx<queue.length-1){ idx++; renderQ(); } else { showResults(); }
+};
+
+function showResults(){
+  show('results');
+  var total=queue.length, pct=Math.round(correct/total*100);
+  $('ringPct').textContent=pct+'%';
+  $('ringFrac').textContent=correct+' من '+total;
+  var arc=$('ringArc');
+  arc.style.transition='stroke-dashoffset .8s ease';
+  arc.style.strokeDashoffset=String(414.7*(1-correct/total));
+  var title,msg;
+  if(pct>=90){title='ممتاز! 🌟';msg='أداء رائع، أنت جاهز للاختبار.';}
+  else if(pct>=75){title='جيد جدًا 👍';msg='راجع أخطاءك بالأسفل وستصل إلى العلامة الكاملة.';}
+  else if(pct>=50){title='جيد، واصل التدريب 💪';msg='تدرّب على أخطائك ثم أعد الاختبار.';}
+  else {title='لا بأس، التدريب يصنع الفرق 🌱';msg='راجع الشرح لكل سؤال ثم حاول مرة أخرى.';}
+  $('resTitle').textContent=title; $('resMsg').textContent=msg;
+  /* per-section bars (only sections present in this run) */
+  var per={};
+  answers.forEach(function(a){
+    if(!per[a.q.section]) per[a.q.section]={ok:0,n:0};
+    per[a.q.section].n++; if(a.right) per[a.q.section].ok++;
+  });
+  var bars=$('secBars'); bars.innerHTML='';
+  sections.forEach(function(s){
+    if(!per[s]) return;
+    var p=per[s], row=document.createElement('div'); row.className='barrow';
+    row.innerHTML='<span class="name">'+esc(secName(s))+'</span>'+
+      '<span class="bar"><i style="width:'+(p.ok/p.n*100)+'%"></i></span>'+
+      '<span class="num">'+p.ok+' / '+p.n+'</span>';
+    bars.appendChild(row);
+  });
+  var wrong=answers.filter(function(a){return !a.right;});
+  $('retryMistakes').classList.toggle('hidden', wrong.length===0);
+  $('retryMistakes').textContent='تدرّب على أخطائي فقط ('+wrong.length+' أسئلة)';
+  $('retryMistakes').onclick=function(){
+    startQuiz(wrong.map(function(a){return a.q;}), 'تدريب الأخطاء');
+  };
+  $('mistakesTitle').textContent = wrong.length? 'مراجعة الأخطاء ('+wrong.length+')' : 'مراجعة الأخطاء';
+  var box=$('mistakes'); box.innerHTML='';
+  if(!wrong.length){
+    box.innerHTML='<div class="empty">لا توجد أخطاء — علامة كاملة! 🎉</div>';
+  }
+  wrong.forEach(function(a){
+    var d=document.createElement('div'); d.className='mistake';
+    d.innerHTML='<div class="mq en">'+esc(a.q.q)+'</div>'+
+      '<div class="mar">'+esc(a.q.q_ar)+'</div>'+
+      '<div class="line">إجابتك: <span class="yours en">'+esc(a.q.options[a.picked])+'</span></div>'+
+      '<div class="line">الصحيحة: <span class="correct en">'+esc(a.q.options[a.q.answer])+'</span> — '+esc(a.q.options_ar[a.q.answer])+'</div>'+
+      '<div class="why">'+esc(a.q.explain)+'</div>';
+    box.appendChild(d);
+  });
+}
+$('againBtn').onclick=function(){ startQuiz(queue, modeTitle); };
+$('homeBtn').onclick=function(){ show('home'); };
+</script>
+</body>
+</html>

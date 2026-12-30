@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>اختبار رياضيات ثالث — الفصل الثاني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6f8; --surface:#ffffff; --surface2:#f4fafb; --ink:#12303d; --muted:#5b7683;
+  --teal:#087f8c; --teal-dark:#065e68; --navy:#123a52; --sun:#ffb703; --sun-soft:#fff3d6;
+  --coral:#ef476f; --green:#1a9e6b; --green-bg:#e2f6ec; --red:#d92d4b; --red-bg:#fde8ec;
+  --line:#d8e7eb; --shadow:0 10px 30px rgba(18,58,82,.10);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1e29; --surface:#122f3f; --surface2:#173a4d; --ink:#edf7fa; --muted:#a9c2cc;
+    --teal:#2ec4d6; --teal-dark:#7adbe8; --navy:#dceff5; --sun:#ffc233; --sun-soft:#3a3316;
+    --green:#3dd598; --green-bg:#123a2c; --red:#ff7a92; --red-bg:#3d1a24;
+    --line:#245065; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  min-height:100dvh;
+}
+h1,h2,h3,.display{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;line-height:1.25}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px;position:relative}
+
+/* decorative numbers */
+.deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.10;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;color:var(--teal)}
+.deco span{position:absolute}
+.deco span:nth-child(1){top:8px;inset-inline-start:2%;font-size:64px;transform:rotate(-12deg)}
+.deco span:nth-child(2){top:110px;inset-inline-end:3%;font-size:48px;transform:rotate(10deg)}
+.deco span:nth-child(3){top:300px;inset-inline-start:1%;font-size:40px;transform:rotate(8deg)}
+.deco span:nth-child(4){top:430px;inset-inline-end:2%;font-size:56px;transform:rotate(-8deg)}
+
+.hero{position:relative;text-align:center;padding:26px 8px 6px}
+.badge{display:inline-block;background:var(--sun-soft);color:#8a6100;border:1.5px solid var(--sun);
+  font-weight:700;font-size:14px;padding:5px 16px;border-radius:999px}
+@media (prefers-color-scheme: dark){.badge{color:var(--sun)}}
+.hero h1{font-size:clamp(32px,8vw,48px);margin:14px 0 4px;color:var(--navy);font-weight:800}
+.hero h1 .accent{color:var(--teal)}
+.hero .sub{font-size:18px;color:var(--muted);margin:0;font-weight:600}
+.hero .model{margin-top:10px;font-size:15px;color:var(--muted)}
+.hero .model b{color:var(--ink)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 14px;position:relative}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 6px;text-align:center;box-shadow:var(--shadow)}
+.stat .num{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:30px;font-weight:800;color:var(--teal);line-height:1.1}
+.stat .lbl{font-size:13.5px;color:var(--muted);font-weight:600}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;position:relative}
+.card h2{margin:0 0 12px;font-size:21px;color:var(--navy)}
+.sections{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.sections li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface2);
+  border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px;font-weight:600}
+.sections .cnt{flex:none;background:var(--sun-soft);border:1px solid var(--sun);color:#8a6100;
+  border-radius:999px;padding:2px 12px;font-size:13.5px;font-weight:700}
+@media (prefers-color-scheme: dark){.sections .cnt{color:var(--sun)}}
+.how{display:grid;gap:10px;margin-top:16px}
+.how div{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.7}
+.how svg{flex:none;margin-top:4px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:none;border-radius:16px;
+  font-size:19px;font-weight:700;padding:16px 20px;transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(8,127,140,.35)}
+@media (prefers-color-scheme: dark){.btn-primary{color:#06222a}}
+.btn-sun{background:var(--sun);color:#4a3500;box-shadow:0 8px 20px rgba(255,183,3,.35)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:default}
+.start-zone{margin-top:18px;position:relative}
+.note{text-align:center;color:var(--muted);font-size:14px;margin-top:12px;line-height:1.7}
+
+/* quiz */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}
+.qcount{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:19px;color:var(--navy)}
+.qcount small{color:var(--muted);font-size:15px}
+.live{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;padding:5px 14px;border-radius:999px;border:1.5px solid}
+.pill.ok{background:var(--green-bg);color:var(--green);border-color:var(--green)}
+.pill.no{background:var(--red-bg);color:var(--red);border-color:var(--red)}
+.progress{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:18px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--teal));border-radius:999px;transition:width .35s ease}
+.section-tag{display:inline-block;background:var(--sun-soft);border:1px solid var(--sun);color:#8a6100;
+  font-size:13.5px;font-weight:700;padding:4px 14px;border-radius:999px;margin-bottom:12px}
+@media (prefers-color-scheme: dark){.section-tag{color:var(--sun)}}
+.qtext{font-size:clamp(20px,5.4vw,26px);font-weight:700;line-height:1.75;margin:0 0 20px;color:var(--ink)}
+.options{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--surface2);
+  border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:19px;font-weight:600;color:var(--ink);
+  min-height:64px;line-height:1.6;transition:border-color .15s,background .15s}
+.opt .letter{flex:none;width:40px;height:40px;border-radius:12px;background:var(--surface);border:2px solid var(--line);
+  display:grid;place-items:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:18px;color:var(--teal)}
+.opt .mark{margin-inline-start:auto;flex:none;display:none}
+.opt:not([disabled]):hover{border-color:var(--teal)}
+.opt[disabled]{cursor:default;opacity:1}
+.opt.correct{background:var(--green-bg);border-color:var(--green)}
+.opt.correct .letter{background:var(--green);border-color:var(--green);color:#fff}
+.opt.correct .mark{display:block;color:var(--green)}
+.opt.wrong{background:var(--red-bg);border-color:var(--red)}
+.opt.wrong .letter{background:var(--red);border-color:var(--red);color:#fff}
+.opt.wrong .mark{display:block;color:var(--red)}
+.opt.dim{opacity:.55}
+
+.feedback{margin-top:18px;border-radius:16px;padding:16px 18px;display:none;line-height:1.8}
+.feedback.show{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.feedback.show{animation:none}.progress i{transition:none}}
+.feedback.good{background:var(--green-bg);border:1.5px solid var(--green)}
+.feedback.bad{background:var(--red-bg);border:1.5px solid var(--red)}
+.feedback .head{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:20px;margin-bottom:4px}
+.feedback.good .head{color:var(--green)} .feedback.bad .head{color:var(--red)}
+.feedback p{margin:0;font-size:16.5px}
+.feedback .why{font-weight:700}
+.next-zone{margin-top:18px;position:sticky;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* results */
+.result-hero{text-align:center;padding:10px 0 4px}
+.ring{width:170px;height:170px;margin:8px auto 4px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .pct b{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:44px;font-weight:800;color:var(--navy);line-height:1}
+.ring .pct span{color:var(--muted);font-weight:700;font-size:15px}
+.result-hero h2{font-size:28px;margin:8px 0 2px;color:var(--navy)}
+.result-hero p{color:var(--muted);margin:0;font-size:16.5px;line-height:1.7}
+.sec-row{margin-bottom:14px}
+.sec-row:last-child{margin-bottom:0}
+.sec-head{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15.5px;margin-bottom:6px}
+.sec-head .score{flex:none;color:var(--teal)}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.bar i.full{background:var(--green)} .bar i.low{background:var(--coral)}
+.actions{display:grid;gap:12px;margin-top:18px}
+@media(min-width:620px){.actions{grid-template-columns:1fr 1fr}.actions .wide{grid-column:1/-1}}
+
+/* review */
+.review-item{margin-bottom:14px}
+.review-item .qtext{font-size:19px;margin-bottom:12px}
+.ans-line{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:1.7;padding:9px 13px;border-radius:12px;margin-bottom:8px}
+.ans-line svg{flex:none;margin-top:4px}
+.ans-line.yours{background:var(--red-bg);color:var(--ink)}
+.ans-line.right{background:var(--green-bg);color:var(--ink)}
+.ans-line b{flex:none}
+.explain-line{font-size:15.5px;color:var(--muted);line-height:1.8;margin:4px 2px 0}
+.explain-line b{color:var(--ink)}
+.perfect{text-align:center;padding:26px 16px}
+.perfect h2{font-size:26px;color:var(--green);margin:10px 0 4px}
+.perfect p{color:var(--muted);margin:0;line-height:1.8}
+.back-row{margin-bottom:14px}
+.link-btn{background:none;border:none;color:var(--teal);font-weight:700;font-size:16px;padding:8px 4px;display:inline-flex;align-items:center;gap:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="deco" aria-hidden="true"><span>×</span><span>÷</span><span>7</span><span>+</span></div>
+
+  <!-- START -->
+  <section id="screen-start">
+    <div class="hero">
+      <span class="badge">اختبار مركزي · تدريب تفاعلي</span>
+      <h1>رياضيات <span class="accent">ثالث ابتدائي</span></h1>
+      <p class="sub">الفصل الدراسي الثاني</p>
+      <p class="model">نموذج <b>جدة <bdi>1446هـ</bdi></b> — الأسئلة نفسها، بتصحيح فوري وشرح بعد كل سؤال</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">40</div><div class="lbl">سؤالًا</div></div>
+      <div class="stat"><div class="num">6</div><div class="lbl">أقسام</div></div>
+      <div class="stat"><div class="num">× ÷</div><div class="lbl">ضرب وقسمة</div></div>
+    </div>
+
+    <div class="card">
+      <h2>أقسام الاختبار</h2>
+      <ul class="sections" id="section-list"></ul>
+      <div class="how">
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087f8c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5 11 13.5 15 9.5"/><circle cx="12" cy="12" r="9"/></svg><span>اضغط الإجابة التي تراها صحيحة، وستعرف فورًا إن أصبت أم أخطأت، مع شرح بسيط للحل.</span></div>
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087f8c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>في النهاية ترى نتيجتك ودرجة كل قسم، لتعرف أين تحتاج إلى تدريب أكثر.</span></div>
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#087f8c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 4v5h-5"/></svg><span>يمكنك مراجعة أخطائك، ثم إعادة التدرب عليها وحدها حتى تتقنها.</span></div>
+      </div>
+    </div>
+
+    <div class="start-zone">
+      <button class="btn btn-primary" id="btn-start">ابدأ الاختبار
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <p class="note">خذ وقتك وفكّر قبل الضغط، فلا يمكن تغيير الإجابة بعد اختيارها.</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="screen-quiz" hidden>
+    <div class="topbar">
+      <div class="qcount" id="qcount"></div>
+      <div class="live">
+        <span class="pill ok"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span id="live-ok">0</span></span>
+        <span class="pill no"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span id="live-no">0</span></span>
+      </div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="تقدم الاختبار"><i id="progress-fill"></i></div>
+    <div class="card">
+      <span class="section-tag" id="q-section"></span>
+      <p class="qtext" id="q-text"></p>
+      <div class="options" id="q-options"></div>
+      <div class="feedback" id="feedback" aria-live="polite">
+        <div class="head" id="feedback-head"></div>
+        <p><span class="why">الشرح: </span><span id="feedback-text"></span></p>
+      </div>
+    </div>
+    <div class="next-zone">
+      <button class="btn btn-sun" id="btn-next" hidden></button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="screen-result" hidden>
+    <div class="card">
+      <div class="result-hero">
+        <div class="ring">
+          <svg width="170" height="170" viewBox="0 0 170 170">
+            <circle cx="85" cy="85" r="74" fill="none" stroke="var(--line)" stroke-width="14"/>
+            <circle id="ring-fill" cx="85" cy="85" r="74" fill="none" stroke="var(--teal)" stroke-width="14"
+              stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465"/>
+          </svg>
+          <div class="pct"><b id="result-pct">0%</b><span id="result-frac"></span></div>
+        </div>
+        <h2 id="result-title"></h2>
+        <p id="result-msg"></p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2 id="result-sections-title">درجات الأقسام</h2>
+      <div id="result-sections"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-sun wide" id="btn-train" hidden>تدرّب على أخطائي فقط</button>
+      <button class="btn btn-ghost" id="btn-review" hidden>مراجعة الأخطاء</button>
+      <button class="btn btn-primary" id="btn-again">إعادة الاختبار كاملًا</button>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section id="screen-review" hidden>
+    <div class="back-row">
+      <button class="link-btn" id="btn-back-result">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        العودة إلى النتيجة
+      </button>
+    </div>
+    <h2 class="display" style="font-size:26px;margin:0 0 16px;color:var(--navy)" id="review-title">مراجعة الأخطاء</h2>
+    <div id="review-list"></div>
+    <div class="actions">
+      <button class="btn btn-sun" id="btn-train2" hidden>تدرّب على هذه الأخطاء</button>
+      <button class="btn btn-primary" id="btn-again2">إعادة الاختبار كاملًا</button>
+    </div>
+  </section>
+</div>
+
+<script>
+var QUESTIONS = [{"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "تعني العبارة 5 × 2 :", "options": ["5 + 5", "2 + 2 + 5", "5 + 5 + 5 + 5", "2 + 2"], "answer": 0, "explain": "5 × 2 تعني جمع 5 مرتين: 5 + 5 = 10."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "العدد الذي يجعل الجملة العددية صحيحة □ × 7 = 7 هو:", "options": ["0", "1", "2", "7"], "answer": 1, "explain": "ضرب العدد في 1 يعطي العدد نفسه: 1 × 7 = 7."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "جملة الضرب التي تعبّر عنها الشبكة المجاورة (صفّان في كل صف 5 مربعات) هي:", "options": ["2 × 3 = 6", "2 × 4 = 8", "2 × 5 = 10", "2 × 6 = 12"], "answer": 2, "explain": "الشبكة صفّان × 5 = 10 مربعات."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "ناتج قسمة 18 ÷ 9 =", "options": ["2", "3", "4", "6"], "answer": 0, "explain": "18 ÷ 9 = 2 لأن 2 × 9 = 18."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "الجملة العددية التي تُستعمل في إيجاد عدد أصابع اليدين عند 7 أشخاص هي:", "options": ["7 × 5 = 35", "7 × 10 = 70", "7 + 10 = 17", "10 - 7 = 3"], "answer": 1, "explain": "لكل شخص 10 أصابع في اليدين: 7 × 10 = 70 إصبعًا."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "9 □ 5 = 45، الرمز الذي يجعل الجملة العددية صحيحة هو:", "options": ["+", "-", "×", "÷"], "answer": 2, "explain": "9 × 5 = 45."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "ناتج ضرب العددين 8 × 8 =", "options": ["48", "56", "64", "72"], "answer": 2, "explain": "8 × 8 = 64."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "يحتاج معلم إلى 25 ورقة ليوزّعها على الطلاب، فإذا أخذ كل طالب (ورقة واحدة)، فإن عدد طلاب الصف هو:", "options": ["20", "25", "30", "35"], "answer": 1, "explain": "25 ورقة ÷ ورقة لكل طالب = 25 طالبًا."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "إذا امتلك أحمد 4 ورقات نقدية من فئة 5 ريال، فإن ما يمتلكه أحمد من الريالات هو:", "options": ["10", "15", "20", "25"], "answer": 2, "explain": "4 × 5 = 20 ريالًا."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "الجملة العددية التي تعبّر عنها الصورة المجاورة (3 مجموعات في كل مجموعة 4) هي:", "options": ["12 ÷ 3 = 4", "12 ÷ 2 = 6", "3 × 6 = 18", "4 + 3 = 7"], "answer": 0, "explain": "12 مقسومة على 3 مجموعات متساوية في كل مجموعة 4."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "جملة الضرب المناسبة للصورة المجاورة (3 صفوف في كل صف 5 حشرات) هي:", "options": ["5 × 9 = 45", "5 × 8 = 40", "5 × 7 = 35", "5 × 3 = 15"], "answer": 3, "explain": "3 صفوف × 5 = 15 حشرة."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "إذا دخل 7 طلاب إلى مكتبة المدرسة، واستعار كل طالب منهم كتابين، فإن عدد الكتب المستعارة هو:", "options": ["12", "14", "16", "18"], "answer": 1, "explain": "7 × 2 = 14 كتابًا."}, {"section": "السؤال الأول (أ): اختر الإجابة الصحيحة", "q": "إذا دفع خالد 40 ريالًا لشراء 10 علب عصير، فإن ثمن العلبة الواحدة هو:", "options": ["4", "6", "8", "10"], "answer": 0, "explain": "40 ÷ 10 = 4 ريالات للعلبة."}, {"section": "السؤال الأول (ب): اختر الإجابة الصحيحة", "q": "الجملة العددية التي تم تمثيلها على خط الأعداد (قفزات من 0 إلى 8 كل قفزة وحدتين) هي:", "options": ["4 ÷ 2 = 2", "8 ÷ 2 = 4", "16 ÷ 2 = 8", "24 ÷ 8 = 3"], "answer": 1, "explain": "الوصول إلى 8 بقفزات طولها 2 يعني 8 ÷ 2 = 4 قفزات."}, {"section": "السؤال الأول (ب): اختر الإجابة الصحيحة", "q": "يسبح فواز 3 مرات في الأسبوع، مدة 3 ساعات في المرة الواحدة، أحدّد كم ساعة يسبح في أسبوع:", "options": ["3", "6", "9", "12"], "answer": 2, "explain": "3 مرات × 3 ساعات = 9 ساعات."}, {"section": "السؤال الثاني (أ): أقرن المفردة بما يناسبها", "q": "9 × 8 = 8 × 9، هذا مثال على:", "options": ["الخاصية التجميعية", "الإبدال", "ناتج القسمة", "العوامل"], "answer": 1, "explain": "تبديل ترتيب العددين في الضرب هو خاصية الإبدال."}, {"section": "السؤال الثاني (أ): أقرن المفردة بما يناسبها", "q": "العدد 6 في الجملة العددية 42 ÷ 7 = 6 يُسمّى:", "options": ["الخاصية التجميعية", "الإبدال", "ناتج القسمة", "العوامل"], "answer": 2, "explain": "العدد 6 هو حاصل قسمة 42 على 7 فهو ناتج القسمة."}, {"section": "السؤال الثاني (أ): أقرن المفردة بما يناسبها", "q": "الجملة العددية (6 × 3) × 7 = 6 × (3 × 7) تُعدّ مثالًا على:", "options": ["الخاصية التجميعية", "الإبدال", "ناتج القسمة", "ناتج الضرب"], "answer": 0, "explain": "تغيّر تجميع الأعداد دون تغيّر الناتج هو الخاصية التجميعية."}, {"section": "السؤال الثاني (أ): أقرن المفردة بما يناسبها", "q": "يُسمّى العددان 6 و8 في جملة الضرب 6 × 8 = 48 بـ:", "options": ["الخاصية التجميعية", "ناتج الضرب", "ناتج القسمة", "العوامل"], "answer": 3, "explain": "العددان المضروبان 6 و8 هما العاملان (العوامل)."}, {"section": "السؤال الثاني (ب): ضع علامة (✓) أو (×)", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: عند ضرب أي عدد في 5، فسوف أحصل دائمًا على 5 أو صفر في منزلة الآحاد.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 0, "explain": "مضاعفات 5 تنتهي دائمًا بـ5 أو 0."}, {"section": "السؤال الثاني (ب): ضع علامة (✓) أو (×)", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: إحدى الطرق التي تساعد على إيجاد ناتج 5 × 6 هي العدّ القفزي.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 0, "explain": "العدّ القفزي بخمسات: 5، 10، 15، 20، 25، 30."}, {"section": "السؤال الثاني (ب): ضع علامة (✓) أو (×)", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: في الجملة 48 ÷ 8 = 6، العدد 8 هو المقسوم.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 1, "explain": "المقسوم هو 48، والعدد 8 هو المقسوم عليه."}, {"section": "السؤال الثاني (ب): ضع علامة (✓) أو (×)", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: عند ضرب أي عدد في صفر يكون الناتج واحدًا.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 1, "explain": "ضرب أي عدد في صفر ناتجه صفر."}, {"section": "السؤال الثاني (ب): ضع علامة (✓) أو (×)", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: مجموعة الحقائق التي تُستعمل فيها الأعداد نفسها تسمّى الحقائق المترابطة.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 0, "explain": "الحقائق المترابطة تستعمل الأعداد نفسها في الضرب والقسمة."}, {"section": "السؤال الثاني (ب): ضع علامة (✓) أو (×)", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: 72 ÷ 9 = 9.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 1, "explain": "72 ÷ 9 = 8 لأن 8 × 9 = 72."}, {"section": "السؤال الثالث (أ): أكمل الفراغات بما هو مطلوب", "q": "7 × 7 =", "options": ["42", "49", "56", "14"], "answer": 1, "explain": "7 × 7 = 49."}, {"section": "السؤال الثالث (أ): أكمل الفراغات بما هو مطلوب", "q": "العدد الذي يجعل جملة الضرب صحيحة هو 9 × .......... = 27", "options": ["2", "3", "4", "9"], "answer": 1, "explain": "27 ÷ 9 = 3، إذن 9 × 3 = 27."}, {"section": "السؤال الثالث (أ): أكمل الفراغات بما هو مطلوب", "q": "30 ÷ 5 =", "options": ["5", "6", "7", "25"], "answer": 1, "explain": "30 ÷ 5 = 6 لأن 6 × 5 = 30."}, {"section": "السؤال الثالث (أ): أكمل الفراغات بما هو مطلوب", "q": "العدد المناسب لإكمال الجدول: القاعدة أقسم على 4، المدخلات 24 و32، المخرجات 6 و□، فالعدد المناسب هو:", "options": ["6", "7", "8", "28"], "answer": 2, "explain": "32 ÷ 4 = 8."}, {"section": "السؤال الثالث (أ): أكمل الفراغات بما هو مطلوب", "q": "إذا كان ثمن علبة الحليب 7 ريالات فإن ثمن 3 علب من الحليب هو .......... ريالًا:", "options": ["10", "14", "21", "24"], "answer": 2, "explain": "3 × 7 = 21 ريالًا."}, {"section": "السؤال الثالث (ب): أجيب عن الأسئلة التالية", "q": "إذا كان سعر تذكرة دخول حديقة الحيوانات 6 ريالات للكبار، و3 ريالات للصغار: ما ثمن تذكرتين للكبار؟", "options": ["9 ريالات", "12 ريالًا", "18 ريالًا", "6 ريالات"], "answer": 1, "explain": "2 × 6 = 12 ريالًا."}, {"section": "السؤال الثالث (ب): أجيب عن الأسئلة التالية", "q": "إذا كان سعر تذكرة دخول حديقة الحيوانات 6 ريالات للكبار، و3 ريالات للصغار: ما ثمن 10 تذاكر للصغار؟", "options": ["13 ريالًا", "30 ريالًا", "60 ريالًا", "3 ريالات"], "answer": 1, "explain": "10 × 3 = 30 ريالًا."}, {"section": "السؤال الثالث (ب): أجيب عن الأسئلة التالية", "q": "استعمل الجدول المجاور للإجابة: الهواية المفضلة، كرة القدم 4 علامات، والسباحة 6 علامات، وكل علامة = 4 أشخاص. كم عدد الأشخاص الذين يمارسون رياضة كرة القدم؟", "options": ["4", "8", "16", "24"], "answer": 2, "explain": "4 علامات × 4 أشخاص = 16 شخصًا."}, {"section": "السؤال الثالث (ب): أجيب عن الأسئلة التالية", "q": "استعمل الجدول المجاور للإجابة: الهواية المفضلة، كرة القدم 4 علامات، والسباحة 6 علامات، وكل علامة = 4 أشخاص. كم عدد الأشخاص الذين يمارسون رياضة السباحة؟", "options": ["6", "12", "20", "24"], "answer": 3, "explain": "6 علامات × 4 أشخاص = 24 شخصًا."}, {"section": "السؤال الثالث (ب): أجيب عن الأسئلة التالية", "q": "يرغب معلم اصطحاب 36 طالبًا في رحلة علمية، إذا كانت كل سيارة صغيرة تتسع لـ4 طلاب، وكل حافلة تتسع لـ6 طلاب: كم سيارة صغيرة يحتاج لنقل الطلاب؟", "options": ["6", "8", "9", "12"], "answer": 2, "explain": "36 ÷ 4 = 9 سيارات صغيرة."}, {"section": "السؤال الثالث (ب): أجيب عن الأسئلة التالية", "q": "يرغب معلم اصطحاب 36 طالبًا في رحلة علمية، إذا كانت كل سيارة صغيرة تتسع لـ4 طلاب، وكل حافلة تتسع لـ6 طلاب: كم حافلة يحتاج لنقل الطلاب؟", "options": ["6", "8", "9", "12"], "answer": 0, "explain": "36 ÷ 6 = 6 حافلات."}, {"section": "السؤال الثالث (ب): أجيب عن الأسئلة التالية", "q": "مع منال 20 ريالًا، وترغب في شراء قلادة ثمنها 40 ريالًا، إذا وفّرت كل أسبوع 5 ريالات (الأسبوع الأول يصبح معها 25 ريالًا): بعد كم أسبوع تستطيع منال أن تشتري القلادة؟", "options": ["أسبوع واحد", "أسبوعان", "3 أسابيع", "4 أسابيع"], "answer": 3, "explain": "المبالغ: الأسبوع1=25، 2=30، 3=35، 4=40 ريالًا، فتشتريها بعد 4 أسابيع."}, {"section": "السؤال الثالث (ب): أجيب عن الأسئلة التالية", "q": "يبين الجدول المعدل التقريبي لكمية الأمطار لبعض مدن المملكة: جدة 5، جازان 10، حائل 20، سكاكا 6. ما المدينة التي معدّل كمية الأمطار فيها نصف معدّل كمية الأمطار في مدينة حائل؟", "options": ["جدة", "جازان", "سكاكا", "حائل"], "answer": 1, "explain": "نصف 20 هو 10، وهو معدّل جازان."}, {"section": "السؤال الثالث (ب): أجيب عن الأسئلة التالية", "q": "يبين الجدول المعدل التقريبي لكمية الأمطار لبعض مدن المملكة: جدة 5، جازان 10، حائل 20، سكاكا 6. ما المدينة التي معدّل كمية الأمطار فيها هو ناتج قسمة 25 ÷ 5؟", "options": ["جدة", "جازان", "سكاكا", "حائل"], "answer": 0, "explain": "25 ÷ 5 = 5، وهو معدّل جدة."}, {"section": "السؤال الثالث (ب): أجيب عن الأسئلة التالية", "q": "يبين الجدول المعدل التقريبي لكمية الأمطار لبعض مدن المملكة: جدة 5، جازان 10، حائل 20، سكاكا 6. كم معدّل كمية الأمطار في مدينتي جدة وجازان معًا؟", "options": ["10", "15", "20", "25"], "answer": 1, "explain": "5 + 10 = 15."}];
+var LETTERS = ["أ","ب","ج","د"];
+var PRAISE = ["أحسنت! إجابة صحيحة","رائع! أصبت","ممتاز! إجابة صحيحة","عمل جميل! صحيح"];
+var ENCOURAGE = ["لا بأس، تعلّم من الشرح","قريب! انظر إلى الإجابة الصحيحة","محاولة جيدة، ركّز في الشرح"];
+
+var queue = [];        // indices into QUESTIONS for current run
+var pos = 0;           // position in queue
+var answers = {};      // question index -> chosen option (current run)
+var mode = "full";     // full | train
+var lastWrong = [];    // wrong indices from last finished run
+var lastRunQueue = [];
+var lastAnswers = {};
+
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["screen-start","screen-quiz","screen-result","screen-review"].forEach(function(s){
+    $(s).hidden = (s !== id);
+  });
+  window.scrollTo(0,0);
+}
+function qWord(n){ return n===1 ? "سؤال واحد" : n===2 ? "سؤالان" : (n>=3 && n<=10 ? n+" أسئلة" : n+" سؤالًا"); }
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+/* keep math expressions reading left-to-right inside Arabic text */
+function fmt(s){
+  return esc(s).replace(/\.\s*$/,"").replace(/(\([0-9\s×÷+=\-()]+\)(?:\s*[×÷+=\-]\s*(?:\([0-9\s×÷+=\-()]+\)|[0-9]+))*|(?:□\s*[×÷+=\-]\s*)?[0-9]+(?:\s*[×÷+=\-]\s*(?:□|[0-9]+))*)/g,
+    '<span dir="ltr" style="unicode-bidi:isolate">$1</span>');
+}
+
+/* section list on start screen */
+(function(){
+  var counts = {}, order = [];
+  QUESTIONS.forEach(function(q){
+    if(!(q.section in counts)){ counts[q.section]=0; order.push(q.section); }
+    counts[q.section]++;
+  });
+  $("section-list").innerHTML = order.map(function(s){
+    return "<li><span>"+esc(s)+"</span><span class='cnt'>"+qWord(counts[s])+"</span></li>";
+  }).join("");
+})();
+
+function startRun(indices, runMode){
+  queue = indices.slice();
+  mode = runMode;
+  pos = 0;
+  answers = {};
+  show("screen-quiz");
+  renderQuestion();
+}
+
+function liveCounts(){
+  var ok=0,no=0;
+  queue.forEach(function(qi){
+    if(qi in answers){ if(answers[qi]===QUESTIONS[qi].answer) ok++; else no++; }
+  });
+  $("live-ok").textContent = ok;
+  $("live-no").textContent = no;
+}
+
+function renderQuestion(){
+  var qi = queue[pos], q = QUESTIONS[qi];
+  $("qcount").innerHTML = (mode==="train" ? "تدريب الأخطاء — " : "") +
+    "السؤال " + (pos+1) + " <small>من " + queue.length + "</small>";
+  $("progress-fill").style.width = (pos/queue.length*100) + "%";
+  $("q-section").textContent = q.section;
+  $("q-text").innerHTML = fmt(q.q);
+  $("feedback").className = "feedback";
+  $("btn-next").hidden = true;
+  liveCounts();
+
+  var box = $("q-options");
+  box.innerHTML = "";
+  q.options.forEach(function(opt, i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.innerHTML = "<span class='letter'>"+LETTERS[i]+"</span><span>"+fmt(opt)+"</span>" +
+      "<span class='mark'></span>";
+    b.addEventListener("click", function(){ choose(i); });
+    box.appendChild(b);
+  });
+}
+
+function choose(i){
+  var qi = queue[pos], q = QUESTIONS[qi];
+  if(qi in answers) return;
+  answers[qi] = i;
+  var correct = (i === q.answer);
+
+  var btns = $("q-options").children;
+  for(var k=0;k<btns.length;k++){
+    btns[k].disabled = true;
+    if(k === q.answer){
+      btns[k].classList.add("correct");
+      btns[k].querySelector(".mark").innerHTML =
+        '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+    } else if(k === i){
+      btns[k].classList.add("wrong");
+      btns[k].querySelector(".mark").innerHTML =
+        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+    } else {
+      btns[k].classList.add("dim");
+    }
+  }
+
+  var fb = $("feedback");
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  $("feedback-head").innerHTML = correct
+    ? esc(PRAISE[pos % PRAISE.length])
+    : esc(ENCOURAGE[pos % ENCOURAGE.length]) + " — الصحيحة: (" + LETTERS[q.answer] + ") " + fmt(q.options[q.answer]);
+  $("feedback-text").innerHTML = fmt(q.explain);
+
+  $("progress-fill").style.width = ((pos+1)/queue.length*100) + "%";
+  liveCounts();
+
+  var next = $("btn-next");
+  next.hidden = false;
+  next.textContent = (pos === queue.length-1) ? "عرض النتيجة" : "السؤال التالي";
+  next.focus({preventScroll:true});
+}
+
+$("btn-next").addEventListener("click", function(){
+  if(pos < queue.length-1){ pos++; renderQuestion(); }
+  else finishRun();
+});
+
+function finishRun(){
+  lastRunQueue = queue.slice();
+  lastAnswers = {};
+  for(var k in answers) lastAnswers[k] = answers[k];
+  lastWrong = queue.filter(function(qi){ return answers[qi] !== QUESTIONS[qi].answer; });
+
+  var total = queue.length, ok = total - lastWrong.length;
+  var pct = total ? Math.round(ok/total*100) : 0;
+
+  $("result-pct").textContent = pct + "%";
+  $("result-frac").textContent = ok + " من " + total + " صحيحة";
+  var C = 465;
+  var ring = $("ring-fill");
+  ring.style.transition = "stroke-dashoffset .8s ease";
+  ring.style.strokeDashoffset = C * (1 - (total ? ok/total : 0));
+  ring.style.stroke = pct >= 85 ? "var(--green)" : (pct >= 60 ? "var(--teal)" : "var(--coral)");
+
+  var title, msg;
+  if(mode === "train"){
+    if(lastWrong.length === 0){ title = "أتقنت أخطاءك!"; msg = "أجبت عن كل أسئلة التدريب إجابة صحيحة. جرّب الاختبار كاملًا لتتأكد من إتقانك."; }
+    else { title = "تقدّم جميل في التدريب"; msg = "بقيت " + lastWrong.length + " من الأسئلة تحتاج إلى مراجعة. راجع الشرح ثم تدرّب عليها مرة أخرى."; }
+  } else {
+    if(pct === 100){ title = "علامة كاملة!"; msg = "أجبت عن الأسئلة الأربعين كلها إجابة صحيحة. أنت مستعد للاختبار المركزي."; }
+    else if(pct >= 85){ title = "ممتاز!"; msg = "نتيجة رائعة. راجع الأخطاء القليلة المتبقية وتدرّب عليها لتصل إلى العلامة الكاملة."; }
+    else if(pct >= 70){ title = "جيد جدًا"; msg = "أداء قوي. انظر إلى الأقسام الأقل درجة، وراجع أخطاءك ثم تدرّب عليها."; }
+    else if(pct >= 50){ title = "بداية جيدة"; msg = "أنت في الطريق الصحيح. مراجعة الأخطاء والتدرب عليها سيرفعان نتيجتك كثيرًا."; }
+    else { title = "لا تستسلم!"; msg = "كل بطل يبدأ بخطوة. راجع شرح كل خطأ بهدوء، ثم تدرّب على الأخطاء وحدها، وستتحسن نتيجتك."; }
+  }
+  $("result-title").textContent = title;
+  $("result-msg").textContent = msg;
+
+  /* section breakdown for this run */
+  var secOrder = [], sec = {};
+  queue.forEach(function(qi){
+    var s = QUESTIONS[qi].section;
+    if(!(s in sec)){ sec[s] = {ok:0,total:0}; secOrder.push(s); }
+    sec[s].total++;
+    if(answers[qi] === QUESTIONS[qi].answer) sec[s].ok++;
+  });
+  $("result-sections-title").textContent = mode === "train" ? "نتيجة التدريب حسب القسم" : "درجات الأقسام";
+  $("result-sections").innerHTML = secOrder.map(function(s){
+    var d = sec[s], p = Math.round(d.ok/d.total*100);
+    var cls = p===100 ? "full" : (p<60 ? "low" : "");
+    return "<div class='sec-row'><div class='sec-head'><span>"+esc(s)+"</span>" +
+      "<span class='score' dir='ltr'>"+d.ok+" / "+d.total+"</span></div>" +
+      "<div class='bar'><i class='"+cls+"' style='width:"+p+"%'></i></div></div>";
+  }).join("");
+
+  var hasWrong = lastWrong.length > 0;
+  $("btn-train").hidden = !hasWrong;
+  $("btn-review").hidden = !hasWrong;
+  if(hasWrong){
+    $("btn-train").textContent = "تدرّب على أخطائي فقط (" + qWord(lastWrong.length) + ")";
+    $("btn-review").textContent = "مراجعة الأخطاء (" + lastWrong.length + ")";
+  }
+  show("screen-result");
+}
+
+function renderReview(){
+  $("review-title").textContent = "مراجعة الأخطاء (" + lastWrong.length + ")";
+  if(lastWrong.length === 0){
+    $("review-list").innerHTML = "<div class='card perfect'><h2>لا أخطاء!</h2><p>أجبت عن كل الأسئلة إجابة صحيحة.</p></div>";
+  } else {
+    $("review-list").innerHTML = lastWrong.map(function(qi, n){
+      var q = QUESTIONS[qi], mine = lastAnswers[qi];
+      return "<div class='card review-item'>" +
+        "<span class='section-tag'>"+esc(q.section)+"</span>" +
+        "<p class='qtext'>"+fmt(q.q)+"</p>" +
+        "<div class='ans-line yours'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='var(--red)' stroke-width='3' stroke-linecap='round'><path d='M5 5l14 14M19 5L5 19'/></svg><span><b>إجابتك:</b> "+fmt(q.options[mine])+"</span></div>" +
+        "<div class='ans-line right'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='var(--green)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12.5 9.5 18 20 6.5'/></svg><span><b>الصحيحة:</b> "+fmt(q.options[q.answer])+"</span></div>" +
+        "<p class='explain-line'><b>الشرح:</b> "+fmt(q.explain)+"</p></div>";
+    }).join("");
+  }
+  $("btn-train2").hidden = lastWrong.length === 0;
+  show("screen-review");
+}
+
+function allIndices(){ return QUESTIONS.map(function(_,i){ return i; }); }
+
+$("btn-start").addEventListener("click", function(){ startRun(allIndices(), "full"); });
+$("btn-again").addEventListener("click", function(){ startRun(allIndices(), "full"); });
+$("btn-again2").addEventListener("click", function(){ startRun(allIndices(), "full"); });
+$("btn-train").addEventListener("click", function(){ startRun(lastWrong, "train"); });
+$("btn-train2").addEventListener("click", function(){ startRun(lastWrong, "train"); });
+$("btn-review").addEventListener("click", renderReview);
+$("btn-back-result").addEventListener("click", function(){ show("screen-result"); });
+</script>
+</body>
+</html>

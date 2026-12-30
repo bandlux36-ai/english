@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>اختبار لغتي سادس الفصل الثاني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef4f1;
+    --surface:#ffffff;
+    --surface-2:#e3efe9;
+    --ink:#14231e;
+    --muted:#5b6f66;
+    --line:#cfded5;
+    --brand:#0b6b4f;
+    --brand-deep:#084c38;
+    --brand-soft:#d9eee3;
+    --gold:#c98a12;
+    --gold-soft:#fbf0d3;
+    --good:#12805c;
+    --good-soft:#dcf2e7;
+    --bad:#c0392b;
+    --bad-soft:#fbe3df;
+    --shadow:0 10px 30px rgba(8,76,56,.12);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1713;
+      --surface:#15241e;
+      --surface-2:#1b2f27;
+      --ink:#e9f3ee;
+      --muted:#9db4a9;
+      --line:#29443a;
+      --brand:#2fae82;
+      --brand-deep:#0b6b4f;
+      --brand-soft:#173b2e;
+      --gold:#e3ac3a;
+      --gold-soft:#3a2f14;
+      --good:#3ecf97;
+      --good-soft:#14382a;
+      --bad:#ff8a7a;
+      --bad-soft:#40201c;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  h1,h2,h3{font-family:"Cairo",sans-serif;line-height:1.35;margin:0}
+  button{font-family:inherit;cursor:pointer;min-height:48px}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .hidden{display:none !important}
+
+  /* ---------- Home ---------- */
+  .hero{
+    background:linear-gradient(150deg,var(--brand-deep),var(--brand) 70%);
+    color:#fff;border-radius:24px;padding:28px 22px 24px;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"لغتي";position:absolute;inset-inline-end:-8px;bottom:-46px;
+    font-family:"Amiri",serif;font-size:150px;font-weight:700;color:rgba(255,255,255,.09);
+    line-height:1;pointer-events:none;
+  }
+  .hero .kicker{font-size:14px;font-weight:600;color:#bfe6d4;margin:0 0 4px}
+  .hero h1{font-size:30px;font-weight:900}
+  .hero p.sub{margin:8px 0 0;color:#dcf2e7;font-size:16px;max-width:34em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+  .chip{
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    color:#fff;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600;
+  }
+  .chip.gold{background:var(--gold);border-color:var(--gold);color:#241a02}
+  .start-btn{
+    display:block;width:100%;margin-top:20px;border:0;border-radius:16px;
+    background:var(--gold);color:#241a02;font-family:"Cairo",sans-serif;
+    font-size:20px;font-weight:800;padding:14px 18px;box-shadow:var(--shadow);
+  }
+  .start-btn:active{transform:translateY(1px)}
+  .how{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;
+  }
+  .how div{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 12px;text-align:center;
+  }
+  .how b{display:block;font-family:"Cairo",sans-serif;font-size:16px;color:var(--brand)}
+  .how span{font-size:13.5px;color:var(--muted);line-height:1.6;display:block;margin-top:2px}
+  .sec-title{font-size:20px;font-weight:800;margin:28px 0 12px}
+  .section-list{display:grid;gap:10px}
+  .section-row{
+    display:flex;align-items:center;gap:14px;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;text-align:right;width:100%;
+    color:var(--ink);font-size:16px;
+  }
+  .section-row .num{
+    flex:0 0 auto;width:44px;height:44px;border-radius:14px;background:var(--brand-soft);
+    color:var(--brand);font-family:"Cairo",sans-serif;font-weight:800;font-size:18px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .section-row .grow{flex:1;min-width:0}
+  .section-row .name{font-weight:700;font-family:"Cairo",sans-serif;font-size:16.5px;line-height:1.5}
+  .section-row .count{color:var(--muted);font-size:14px}
+  .section-row .go{color:var(--brand);font-weight:700;font-size:14px;white-space:nowrap}
+  .note{color:var(--muted);font-size:14px;margin-top:18px;line-height:1.8}
+
+  /* ---------- Quiz ---------- */
+  .quiz-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .back-btn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:12px;padding:6px 14px;font-size:14.5px;font-weight:600;min-height:44px;
+  }
+  .quiz-meta{flex:1;text-align:center;font-weight:700;font-family:"Cairo",sans-serif;font-size:16px}
+  .score-pill{
+    background:var(--gold-soft);color:var(--gold);border-radius:999px;
+    padding:4px 14px;font-weight:800;font-family:"Cairo",sans-serif;font-size:15px;white-space:nowrap;
+  }
+  .progress{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--gold));border-radius:999px;transition:width .35s ease}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    padding:22px 18px;box-shadow:var(--shadow);
+  }
+  .q-section{
+    display:inline-block;background:var(--brand-soft);color:var(--brand);
+    border-radius:999px;padding:2px 14px;font-size:13.5px;font-weight:700;margin-bottom:14px;
+  }
+  .passage{
+    font-family:"Amiri",serif;font-size:19px;line-height:2.05;
+    background:var(--surface-2);border-radius:14px;padding:16px 18px;margin-bottom:16px;
+    max-height:300px;overflow-y:auto;
+  }
+  .q-text{font-size:19.5px;font-weight:600;line-height:1.9;margin:0 0 18px}
+  .options{display:grid;gap:10px}
+  .option{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:right;
+    background:var(--surface);border:2px solid var(--line);border-radius:16px;
+    padding:12px 14px;font-size:17.5px;color:var(--ink);line-height:1.7;
+  }
+  .option .letter{
+    flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--surface-2);
+    color:var(--brand);font-family:"Cairo",sans-serif;font-weight:800;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .option:not(:disabled):hover{border-color:var(--brand)}
+  .option:disabled{cursor:default;opacity:1}
+  .option.correct{border-color:var(--good);background:var(--good-soft)}
+  .option.correct .letter{background:var(--good);color:#fff}
+  .option.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .option.wrong .letter{background:var(--bad);color:#fff}
+  .option.dim{opacity:.55}
+  .feedback{
+    margin-top:16px;border-radius:16px;padding:14px 16px;font-size:16.5px;line-height:1.85;
+  }
+  .feedback.good{background:var(--good-soft)}
+  .feedback.bad{background:var(--bad-soft)}
+  .feedback b{font-family:"Cairo",sans-serif}
+  .next-btn{
+    display:block;width:100%;margin-top:16px;border:0;border-radius:16px;
+    background:var(--brand);color:#fff;font-family:"Cairo",sans-serif;
+    font-size:19px;font-weight:800;padding:13px 18px;
+  }
+  .next-btn:active{transform:translateY(1px)}
+
+  /* ---------- Result ---------- */
+  .result-head{text-align:center;padding:8px 0 4px}
+  .ring-wrap{position:relative;width:168px;height:168px;margin:10px auto 6px}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-bg{fill:none;stroke:var(--surface-2);stroke-width:14}
+  .ring-fg{fill:none;stroke:var(--brand);stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+  .ring-center{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+  }
+  .ring-center .pct{font-family:"Cairo",sans-serif;font-size:40px;font-weight:900;line-height:1.1}
+  .ring-center .of{color:var(--muted);font-size:14.5px}
+  .verdict{font-size:24px;font-weight:900}
+  .verdict-sub{color:var(--muted);margin:4px 0 0;font-size:16px}
+  .breakdown{display:grid;gap:12px;margin-top:22px}
+  .bd-row{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .bd-row .bd-top{display:flex;justify-content:space-between;gap:10px;font-size:15.5px}
+  .bd-row .bd-name{font-weight:700;font-family:"Cairo",sans-serif;line-height:1.55}
+  .bd-row .bd-score{font-weight:800;color:var(--brand);white-space:nowrap;font-family:"Cairo",sans-serif}
+  .bd-bar{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:8px}
+  .bd-bar i{display:block;height:100%;background:var(--brand);border-radius:999px}
+  .bd-bar i.low{background:var(--gold)}
+  .actions{display:grid;gap:10px;margin-top:24px}
+  .btn-primary,.btn-ghost{
+    display:block;width:100%;border-radius:16px;font-family:"Cairo",sans-serif;
+    font-size:18px;font-weight:800;padding:13px 18px;text-align:center;
+  }
+  .btn-primary{border:0;background:var(--brand);color:#fff}
+  .btn-gold{border:0;background:var(--gold);color:#241a02}
+  .btn-ghost{border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+  .btn-primary:active,.btn-gold:active,.btn-ghost:active{transform:translateY(1px)}
+
+  /* ---------- Review ---------- */
+  .review-item{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;margin-bottom:12px;
+  }
+  .review-item .q-section{margin-bottom:10px}
+  .review-item .q-text{font-size:17.5px;margin-bottom:10px}
+  .review-item .passage{font-size:17px;max-height:180px}
+  .ans-line{font-size:16px;margin:4px 0;line-height:1.8}
+  .ans-line .tag{font-weight:800;font-family:"Cairo",sans-serif}
+  .ans-line.mine .tag{color:var(--bad)}
+  .ans-line.right .tag{color:var(--good)}
+  .explain{color:var(--muted);font-size:15.5px;margin:8px 0 0;line-height:1.85}
+  .empty-box{
+    background:var(--good-soft);border-radius:var(--radius);padding:26px 18px;
+    text-align:center;font-size:18px;font-weight:700;font-family:"Cairo",sans-serif;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .progress i,.ring-fg{transition:none}
+  }
+  @media (max-width:480px){
+    .hero h1{font-size:26px}
+    .how{grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .how b{font-size:14.5px}
+    .how span{font-size:12.5px}
+    .q-text{font-size:18.5px}
+    .option{font-size:16.5px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ===== Home ===== -->
+  <section id="view-home">
+    <div class="hero">
+      <p class="kicker">تدريب الاختبارات المركزية</p>
+      <h1>لغتي الجميلة — الصف السادس</h1>
+      <p class="sub">تدرّب على نموذج الاختبار المركزي بنفس أسئلته، مع تصحيح فوري وشرح لكل إجابة، ومراجعة لأخطائك حتى تتقنها.</p>
+      <div class="chips">
+        <span class="chip gold">نموذج جدة 1446هـ</span>
+        <span class="chip">الفصل الثاني</span>
+        <span class="chip" id="chip-count"></span>
+        <span class="chip">تصحيح فوري وشرح</span>
+      </div>
+    </div>
+
+    <button class="start-btn" id="btn-start-all" type="button">ابدأ التدريب الكامل</button>
+
+    <div class="how">
+      <div><b>اختر إجابتك</b><span>اضغط على الخيار الذي تراه صحيحًا</span></div>
+      <div><b>تصحيح فوري</b><span>تعرف الصواب والشرح مباشرة</span></div>
+      <div><b>راجع أخطاءك</b><span>ثم تدرّب على الأخطاء فقط</span></div>
+    </div>
+
+    <h2 class="sec-title">أو تدرّب على قسم واحد</h2>
+    <div class="section-list" id="section-list"></div>
+
+    <p class="note" id="skip-note"></p>
+  </section>
+
+  <!-- ===== Quiz ===== -->
+  <section id="view-quiz" class="hidden">
+    <div class="quiz-top">
+      <button class="back-btn" id="btn-quit" type="button">العودة للبداية</button>
+      <div class="quiz-meta" id="quiz-meta"></div>
+      <div class="score-pill" id="score-pill"></div>
+    </div>
+    <div class="progress"><i id="progress-fill"></i></div>
+    <div class="card">
+      <span class="q-section" id="q-section"></span>
+      <div class="passage hidden" id="q-passage"></div>
+      <p class="q-text" id="q-text"></p>
+      <div class="options" id="q-options"></div>
+      <div class="feedback hidden" id="q-feedback"></div>
+      <button class="next-btn hidden" id="btn-next" type="button"></button>
+    </div>
+  </section>
+
+  <!-- ===== Result ===== -->
+  <section id="view-result" class="hidden">
+    <div class="result-head">
+      <h2 class="verdict" id="result-title"></h2>
+      <div class="ring-wrap">
+        <svg width="168" height="168" viewBox="0 0 168 168" aria-hidden="true">
+          <circle class="ring-bg" cx="84" cy="84" r="72"></circle>
+          <circle class="ring-fg" id="ring-fg" cx="84" cy="84" r="72"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="pct" id="result-pct"></div>
+          <div class="of" id="result-of"></div>
+        </div>
+      </div>
+      <p class="verdict-sub" id="result-sub"></p>
+    </div>
+
+    <h3 class="sec-title" id="breakdown-title">نتيجتك في كل قسم</h3>
+    <div class="breakdown" id="breakdown"></div>
+
+    <div class="actions">
+      <button class="btn-gold hidden" id="btn-train-mistakes" type="button"></button>
+      <button class="btn-primary hidden" id="btn-review" type="button"></button>
+      <button class="btn-ghost" id="btn-again" type="button">إعادة التدريب الكامل</button>
+      <button class="btn-ghost" id="btn-home" type="button">العودة للبداية</button>
+    </div>
+  </section>
+
+  <!-- ===== Review ===== -->
+  <section id="view-review" class="hidden">
+    <div class="quiz-top">
+      <button class="back-btn" id="btn-review-back" type="button">عودة للنتيجة</button>
+      <div class="quiz-meta" id="review-meta"></div>
+      <div style="width:1px"></div>
+    </div>
+    <div id="review-list"></div>
+    <div class="actions">
+      <button class="btn-gold hidden" id="btn-train-mistakes-2" type="button"></button>
+      <button class="btn-ghost" id="btn-review-home" type="button">العودة للبداية</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+var DATA = {"grade": 6, "subject": "لغتي الجميلة", "term": 2, "models": [{"region": "جدة 1446هـ", "questions": [{"section": "السؤال الأول: الفهم القرائي (قطار الرياض ولغة الخلود)", "q": "النص: «يُعدُّ مشروع قطار الرياض من أبرز المشاريع التنموية في المملكة العربية السعودية، والأكبر من نوعه في المنطقة، فهو نقلة نوعية في قطاع النقل العام، يهدف هذا المشروع الضخم إلى تحسين جودة الحياة؛ حيث يُسهم في تخفيف الازدحام المروري، وتقليل زمن الانتقال بين المناطق، وتحسين جودة الهواء، وتقليل الانبعاثات الكربونية. ويدعم هذا المشروع نشاط الحركة الاقتصادية بتوفير فرص عمل جديدة، وتطوير القطاع العقاري والسياحي، وتقديم خدمات متطورة كالإنترنت، وشاشات العرض ونظم الإعلان الذكية؛ مما يرفع مستوى الخدمات المقدمة لمستخدميه. ويتكوّن مشروع قطار الرياض من شبكة واسعة من الخطوط والمحطات التي تغطي معظم مناطق المدينة، هذه المحطات تتميّز بتصميمها الحديث وعناصرها الفنية التي تعكس هوية المدينة. كما تم تجهيزها بأحدث التقنيات؛ لتسهيل حركة المسافرين، مثل: الأبواب الأوتوماتيكية، وأنظمة التكييف المركزية، وأنظمة الإرشاد الصوتي. ويعمل قطار الرياض بنظام أوتوماتيكي بالكامل، دون الحاجة إلى سائقين، هذه التقنية تعتمد على أحدث أنظمة التحكم الآلي، وأجهزة الاستشعار، ونظم الاتصالات، كما يستخدم القطار أنظمة الطاقة الكهربائية المتجددة؛ مما يجعله صديقًا للبيئة». (يُسهم قطار الرياض في تخفيف الازدحام)، مرادف كلمة (يُسهم):", "options": ["يحلّل", "يتفرّد", "ينافس", "يساعد"], "answer": 3, "explain": "يُسهم بمعنى يساعد ويشارك."}, {"section": "السؤال الأول: الفهم القرائي (قطار الرياض ولغة الخلود)", "q": "يُعدّ قطار الرياض نقلة نوعية في قطاع ........", "options": ["النقل.", "الزراعة.", "التعليم.", "الإعلام."], "answer": 0, "explain": "ورد في النص: نقلة نوعية في قطاع النقل العام."}, {"section": "السؤال الأول: الفهم القرائي (قطار الرياض ولغة الخلود)", "q": "الميزة الأساسية لقطار الرياض:", "options": ["تصميمه التقليدي.", "عمله بنظام يدوي.", "تقنيته الحديثة المتطورة.", "ارتفاع أسعار تذاكره."], "answer": 2, "explain": "يعمل بنظام أوتوماتيكي بالكامل وبأحدث التقنيات."}, {"section": "السؤال الأول: الفهم القرائي (قطار الرياض ولغة الخلود)", "q": "الهدف الأسمى من مشروع قطار الرياض حسب ما ورد في النص:", "options": ["تقليل مواقف السيارات.", "تحسين جودة الحياة.", "زيادة الانبعاثات الكربونية.", "زيادة الرحلات الجوية."], "answer": 1, "explain": "يهدف المشروع إلى تحسين جودة الحياة."}, {"section": "السؤال الأول: الفهم القرائي (قطار الرياض ولغة الخلود)", "q": "(يدعم هذا المشروع نشاط الحركة الاقتصادية ......)، تمثّل العبارة:", "options": ["حقيقةً.", "استفهامًا.", "تعليلًا.", "رأيًا."], "answer": 0, "explain": "عبارة تخبر عن أمر واقع، فهي حقيقة."}, {"section": "السؤال الأول: الفهم القرائي (قطار الرياض ولغة الخلود)", "q": "فكرة واحدة مما يلي لم تُذكر في النص:", "options": ["اعتماد قطار الرياض على تقنيات فنية عالية.", "مطابقة قطار الرياض لمعايير الصحة البيئية.", "حرص المملكة على تطوير قطاع المواصلات.", "تحديد مراحل إنشاء المشروع ومدة تنفيذه."], "answer": 3, "explain": "لم يذكر النص مراحل إنشاء المشروع ولا مدة تنفيذه."}, {"section": "السؤال الأول: الفهم القرائي (قطار الرياض ولغة الخلود)", "q": "(يربط القطار بين مختلف الأحياء التابعة للرياض)، نستنتج من العبارة أن المشروع يهدف إلى:", "options": ["فصل أحياء المدينة.", "تسهيل التنقل بين الأحياء.", "الحد من التوسع العمراني.", "زيادة شراء السيارات."], "answer": 1, "explain": "الربط بين الأحياء يسهّل التنقل بينها."}, {"section": "السؤال الأول: الفهم القرائي (قطار الرياض ولغة الخلود)", "q": "ماذا لو تم تطبيق نظام مماثل لقطار الرياض في مدن أخرى؟", "options": ["تزيد نسبة تلوث الهواء.", "تقلّ فرص العمل.", "تقلّ نسبة تلوث الهواء.", "تزيد الحاجة للسائقين."], "answer": 2, "explain": "القطار صديق للبيئة ويقلل الانبعاثات الكربونية."}, {"section": "السؤال الأول: الفهم القرائي (قطار الرياض ولغة الخلود)", "q": "من النص الشعري (لغة الخلود): «ويا لغةَ الخلود وأنتِ روضٌ من الأسرار مكنتزُ الشعابِ»، علامَ يدلّ وصف الشاعر لغته بأنها (روضٌ مكنتزُ الشعاب)؟", "options": ["جمالها، وتنوع معانيها، وكثرة أساليبها.", "غرابتها، وصعوبة فهم مفرداتها.", "مقارنتها بلغات أخرى.", "انشغال الدارسين عنها."], "answer": 0, "explain": "تشبيهها بالروض المليء يدل على جمالها وغناها بالمعاني والأساليب."}, {"section": "السؤال الأول: الفهم القرائي (قطار الرياض ولغة الخلود)", "q": "من النص الشعري (لغة الخلود): «وأنتِ مدادُ آي الله تُتلى فيخبتُ نافرٌ ويتوبُ كابي»، كرّر الشاعر الضمير (أنتِ) في القصيدة لغرض:", "options": ["التشويق.", "التعجب.", "الإنكار.", "الفخر."], "answer": 0, "explain": "تكرار مخاطبة اللغة بـ(أنتِ) يجذب الانتباه ويشوّق المتلقي."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "(إنّ الجيل حريصٌ على القراءة والاطلاع في كلِّ وقتٍ)، الحرف الناسخ في الجملة:", "options": ["إنّ", "على", "في", "الواو"], "answer": 0, "explain": "إنّ حرف ناسخ ينصب الاسم ويرفع الخبر."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "الجملة التي وقعت فيها كلمة (السماء) اسمًا لحرفٍ ناسخٍ من الجمل الآتية:", "options": ["أمطرت السماء.", "السماء صافية.", "ليت السماءَ تمطر.", "نظرت إلى السماء."], "answer": 2, "explain": "السماءَ اسم ليت منصوب."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "(إنّ المكتبات بيوتُ علمٍ وثقافة)، خبر إنّ:", "options": ["المكتبات.", "بيوت.", "علم.", "ثقافة."], "answer": 1, "explain": "بيوت خبر إنّ مرفوع."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "(كأنّ الأمهات مشاعلُ نور)، (كأنّ) حرف ناسخ يفيد:", "options": ["التأكيد.", "التمني.", "الترجي.", "التشبيه."], "answer": 3, "explain": "كأنّ تفيد التشبيه."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "(ليتَ العاملين مدركون قيمة عملهم)، علامة نصب اسم ليتَ (العاملين):", "options": ["الألف.", "الياء.", "الفتحة.", "الكسرة."], "answer": 1, "explain": "جمع مذكر سالم يُنصب بالياء."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "(كأنّ الورقتين جناحان)، الحالة الإعرابية لخبر كأنّ (جناحان):", "options": ["النصب.", "الجزم.", "الرفع.", "الجر."], "answer": 2, "explain": "خبر كأنّ مرفوع، وعلامة رفعه الألف لأنه مثنى."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "اسم الآلة الجامد فيما يأتي:", "options": ["مِشْرط.", "سِكّين.", "مِحراث.", "نظّارة."], "answer": 1, "explain": "سكّين اسم آلة جامد لا يُشتق من فعل."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "اسم الآلة من الفعل (نشر):", "options": ["مِنْشار.", "ناشر.", "منشور.", "النشر."], "answer": 0, "explain": "منشار على وزن مِفعال."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "(يحرص المسلمون على صلاة الجماعة في المسجد)، اسم المكان في الجملة:", "options": ["المسلمون.", "صلاة.", "الجماعة.", "المسجد."], "answer": 3, "explain": "المسجد اسم مكان على وزن مفعِل."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "الجملة التي اشتملت على اسم زمان:", "options": ["مكتب المدير مفتوح.", "الصباحُ مَسْعى الناس.", "مدخل الدار بهيج.", "مجلس العلم روضة."], "answer": 1, "explain": "مسعى هنا تدل على زمان السعي وهو الصباح."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "اسم المكان الذي جاء من فعل ثلاثي صحيح الآخر مضارعه مكسور العين:", "options": ["ملعب الكرة فسيح.", "أُجريت التجربة في المعمل.", "منزل عمي قريب.", "النادي ملتقى الطلاب."], "answer": 2, "explain": "منزل من نزل ينزِل مكسور العين، فجاء على وزن مفعِل."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "(الصدقَ والأمانةَ، فإنهما خلق المؤمن)، نُسمّي الأسلوب اللغوي في الجملة:", "options": ["تحذير.", "إغراء.", "استفهام.", "ذم."], "answer": 1, "explain": "حثٌّ على أمر محمود فهو إغراء."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "الهمزة في كلمة (صَدَأ):", "options": ["ممدودة.", "وصل.", "متوسطة.", "متطرفة."], "answer": 3, "explain": "الهمزة في آخر الكلمة فهي متطرفة."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "الكلمة التي رُسمت همزتها رسمًا إملائيًّا صحيحًا:", "options": ["وَسائِل.", "باءِع.", "تفاءَل.", "مَرْؤُس."], "answer": 0, "explain": "وسائل همزتها متوسطة مكسورة فرُسمت على نبرة."}, {"section": "السؤال الثاني: الوظيفة النحوية والإملاء", "q": "(زارَ مصطفى صديقه ودعا له)، كلمة (مصطفى) في الجملة اسم:", "options": ["منقوص.", "ممدود.", "مقصور.", "مثنى."], "answer": 2, "explain": "مصطفى ينتهي بألف مقصورة فهو اسم مقصور."}, {"section": "السؤال الثالث: صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: (لعل الرحلة ممتعة). اسم لعل (ممتعة).", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 1, "explain": "اسم لعل هو (الرحلة)، وممتعة خبرها."}, {"section": "السؤال الثالث: صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: (التكبّرَ التكبّرَ؛ حتى لا يكرهك الناس)، نُسمّي الأسلوب اللغوي في الجملة (تحذير).", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 0, "explain": "تنبيه المخاطب ليحذر التكبر فهو أسلوب تحذير."}, {"section": "السؤال الثالث: صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: عند تنوين كلمة (ماء) تنوين فتح تُكتب (ماءً).", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 0, "explain": "الهمزة المتطرفة بعد ألف لا تُزاد بعدها ألف في تنوين الفتح."}, {"section": "السؤال الثالث: صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: رُسمت الهمزة المتوسطة في كلمة (مُؤْنِس) على الواو؛ لأنها ساكنة وما قبلها مضموم.", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 0, "explain": "الضمة أقوى من السكون، فناسبتها الواو."}, {"section": "السؤال الثالث: صح أم خطأ", "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: (إنّ أباك كريمُ الخلق). علامة نصب اسم إنّ (أباك) الفتحة.", "options": ["صحيحة", "خاطئة", "صحيحة جزئيًا فقط", "لا يمكن التحديد"], "answer": 1, "explain": "أباك من الأسماء الخمسة، يُنصب بالألف."}, {"section": "السؤال الرابع (حُوّل إلى اختيار من متعدد)", "q": "عبّر عن اسم الآلة من الفعل (غسل) في جملةٍ مفيدة. أيّ الجمل صحيحة؟", "options": ["غسلتُ الملابس بالماء.", "الغسّالةُ حديثةٌ وتوفّر الوقت.", "أغسل يديّ قبل الأكل.", "الغسيل نظيف اليوم."], "answer": 1, "explain": "الغسّالة اسم آلة من الفعل غسل."}, {"section": "السؤال الرابع (حُوّل إلى اختيار من متعدد)", "q": "حذّر أخاك من الوقوع في (الكذب) باستعمال أسلوب التحذير بـ(إيّاك):", "options": ["إيّاك والكذبَ.", "الكذبَ الكذبَ.", "لا تكذب أبدًا.", "احذر الكذب."], "answer": 0, "explain": "إيّاك والكذبَ أسلوب تحذير بإيّاك."}, {"section": "السؤال الرابع (حُوّل إلى اختيار من متعدد)", "q": "أعرب ما تحته خط في الجملة: (إنّ الكتابَ مفيدٌ). كلمة (الكتاب):", "options": ["خبر إنّ مرفوع بالضمة.", "اسم إنّ منصوب وعلامة نصبه الفتحة.", "مبتدأ مرفوع بالضمة.", "فاعل مرفوع بالضمة."], "answer": 1, "explain": "الكتابَ اسم إنّ منصوب بالفتحة الظاهرة."}, {"section": "السؤال الرابع (حُوّل إلى اختيار من متعدد)", "q": "صل حروف الكلمة واكتبها متصلة وفق ما درست: تَ طْ مَ ئِ ن", "options": ["تطمئنّ", "تطمان", "تطمئين", "تطمن"], "answer": 0, "explain": "وصل الحروف: تطمئنّ."}, {"section": "السؤال الرابع (حُوّل إلى اختيار من متعدد)", "q": "صل حروف الكلمة واكتبها متصلة وفق ما درست: يَ بْ دَ ؤُ", "options": ["يبدأ", "يبدؤ", "يبدء", "يبدو"], "answer": 1, "explain": "وصل الحروف: يبدؤ، والهمزة مضمومة بعد فتح فرُسمت على واو."}, {"section": "السؤال الرابع (حُوّل إلى اختيار من متعدد)", "q": "صوّب الخطأ في الكلمة التي بين القوسين: ترسو السفن على (مَرْفَئ) المدينة.", "options": ["مرفئ", "مرفأ", "مرفؤ", "مرفي"], "answer": 1, "explain": "الصواب: مرفأ، همزة متطرفة بعد فتح رُسمت على ألف."}, {"section": "السؤال الرابع (حُوّل إلى اختيار من متعدد)", "q": "صوّب الخطأ في الكلمة التي بين القوسين: سمعتُ (منادي) يدعو إلى الخير.", "options": ["مناديًا", "منادٍ", "مناديٌ", "مناديٍ"], "answer": 0, "explain": "مناديًا مفعول به منصوب، والاسم المنقوص تظهر ياؤه عند النصب."}]}], "skipped": ["السؤال الرابع (4): أعد كتابة الجملة وفق قواعد خط النسخ: «خيرُ جليسٍ في الزمان كتابُ» — سؤال خط لا يُحوَّل إلى اختيار من متعدد."]};
+var MODEL = DATA.models[0];
+var QUESTIONS = MODEL.questions;
+var LETTERS = ["أ","ب","ج","د","هـ","و"];
+
+var queue = [];        // indices into QUESTIONS for current run
+var pos = 0;           // position in queue
+var answers = {};      // question index -> picked option index (current run)
+var runLabel = "";
+var lastMistakes = []; // indices answered wrong in last finished run
+
+function $(id){ return document.getElementById(id); }
+function show(view){
+  ["view-home","view-quiz","view-result","view-review"].forEach(function(v){
+    $(v).classList.toggle("hidden", v !== view);
+  });
+  window.scrollTo(0,0);
+}
+function sectionsInOrder(){
+  var seen = [], map = {};
+  QUESTIONS.forEach(function(q,i){
+    if(!map[q.section]){ map[q.section] = []; seen.push(q.section); }
+    map[q.section].push(i);
+  });
+  return seen.map(function(name){ return { name:name, indices:map[name] }; });
+}
+function shortSection(name){
+  var parts = name.split(":");
+  return parts.length > 1 ? parts[0].trim() : name;
+}
+
+/* ---------- Home ---------- */
+function buildHome(){
+  $("chip-count").textContent = QUESTIONS.length + " سؤالًا";
+  var list = $("section-list");
+  list.innerHTML = "";
+  sectionsInOrder().forEach(function(sec, i){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "section-row";
+    var num = document.createElement("span"); num.className = "num"; num.textContent = i + 1;
+    var grow = document.createElement("span"); grow.className = "grow";
+    var name = document.createElement("span"); name.className = "name"; name.textContent = sec.name;
+    var count = document.createElement("span"); count.className = "count";
+    count.textContent = sec.indices.length + " أسئلة";
+    grow.appendChild(name); grow.appendChild(document.createElement("br")); grow.appendChild(count);
+    var go = document.createElement("span"); go.className = "go"; go.textContent = "تدرّب ←";
+    btn.appendChild(num); btn.appendChild(grow); btn.appendChild(go);
+    btn.addEventListener("click", function(){
+      startRun(sec.indices.slice(), shortSection(sec.name));
+    });
+    list.appendChild(btn);
+  });
+  if(DATA.skipped && DATA.skipped.length){
+    $("skip-note").textContent = "ملحوظة: " + DATA.skipped.join(" ");
+  }
+}
+
+/* ---------- Quiz ---------- */
+function startRun(indices, label){
+  queue = indices;
+  pos = 0;
+  answers = {};
+  runLabel = label || "";
+  show("view-quiz");
+  renderQuestion();
+}
+function correctSoFar(){
+  var n = 0;
+  queue.forEach(function(i){
+    if(answers[i] !== undefined && answers[i] === QUESTIONS[i].answer) n++;
+  });
+  return n;
+}
+function splitPassage(q){
+  // First reading question embeds the passage: النص: «...». then the question.
+  if(q.indexOf("النص:") === 0){
+    var cut = q.lastIndexOf("». ");
+    if(cut > 0){
+      return { passage: q.slice(0, cut + 2).replace(/^النص:\s*/, ""), rest: q.slice(cut + 3) };
+    }
+  }
+  return { passage: null, rest: q };
+}
+function renderQuestion(){
+  var idx = queue[pos];
+  var q = QUESTIONS[idx];
+  $("quiz-meta").textContent = (runLabel ? runLabel + " • " : "") + "السؤال " + (pos + 1) + " من " + queue.length;
+  $("score-pill").textContent = "✓ " + correctSoFar();
+  $("progress-fill").style.width = (pos / queue.length * 100) + "%";
+  $("q-section").textContent = q.section;
+
+  var parts = splitPassage(q.q);
+  var passageEl = $("q-passage");
+  if(parts.passage){
+    passageEl.textContent = parts.passage;
+    passageEl.classList.remove("hidden");
+    passageEl.scrollTop = 0;
+  } else {
+    passageEl.classList.add("hidden");
+  }
+  $("q-text").textContent = parts.rest;
+
+  var box = $("q-options");
+  box.innerHTML = "";
+  q.options.forEach(function(opt, oi){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option";
+    var letter = document.createElement("span");
+    letter.className = "letter"; letter.textContent = LETTERS[oi];
+    var text = document.createElement("span"); text.textContent = opt;
+    btn.appendChild(letter); btn.appendChild(text);
+    btn.addEventListener("click", function(){ pick(oi); });
+    box.appendChild(btn);
+  });
+
+  $("q-feedback").className = "feedback hidden";
+  $("q-feedback").innerHTML = "";
+  $("btn-next").classList.add("hidden");
+}
+function pick(oi){
+  var idx = queue[pos];
+  var q = QUESTIONS[idx];
+  if(answers[idx] !== undefined) return;
+  answers[idx] = oi;
+  var isRight = oi === q.answer;
+
+  var buttons = $("q-options").children;
+  for(var i = 0; i < buttons.length; i++){
+    buttons[i].disabled = true;
+    if(i === q.answer) buttons[i].classList.add("correct");
+    else if(i === oi) buttons[i].classList.add("wrong");
+    else buttons[i].classList.add("dim");
+  }
+  $("score-pill").textContent = "✓ " + correctSoFar();
+  $("progress-fill").style.width = ((pos + 1) / queue.length * 100) + "%";
+
+  var fb = $("q-feedback");
+  fb.className = "feedback " + (isRight ? "good" : "bad");
+  fb.innerHTML = "";
+  var head = document.createElement("b");
+  head.textContent = isRight ? "إجابة صحيحة، أحسنت! " : "إجابة غير صحيحة. الإجابة الصحيحة: " + LETTERS[q.answer] + " — " + q.options[q.answer] + ". ";
+  fb.appendChild(head);
+  fb.appendChild(document.createTextNode(q.explain));
+
+  var next = $("btn-next");
+  next.textContent = pos === queue.length - 1 ? "عرض النتيجة" : "السؤال التالي ←";
+  next.classList.remove("hidden");
+  next.focus();
+}
+
+/* ---------- Result ---------- */
+function finishRun(){
+  var total = queue.length;
+  var correct = correctSoFar();
+  var pct = total ? Math.round(correct / total * 100) : 0;
+  lastMistakes = queue.filter(function(i){ return answers[i] !== QUESTIONS[i].answer; });
+
+  var verdict, sub;
+  if(pct >= 90){ verdict = "ممتاز! أداء رائع"; sub = "أنت جاهز للاختبار المركزي، واصل على هذا المستوى."; }
+  else if(pct >= 75){ verdict = "جيد جدًا"; sub = "اقتربت من الإتقان، راجع أخطاءك القليلة لتصل إلى الكمال."; }
+  else if(pct >= 60){ verdict = "جيد"; sub = "أساسك طيب، وتدريب الأخطاء سيرفع نتيجتك بسرعة."; }
+  else { verdict = "واصل التدريب"; sub = "كل محاولة تقرّبك أكثر، راجع الأخطاء وتدرّب عليها ثم أعد المحاولة."; }
+
+  $("result-title").textContent = verdict;
+  $("result-pct").textContent = pct + "٪";
+  $("result-of").textContent = correct + " من " + total + " إجابة صحيحة";
+  $("result-sub").textContent = sub;
+
+  var C = 2 * Math.PI * 72;
+  var ring = $("ring-fg");
+  ring.style.strokeDasharray = C;
+  ring.style.strokeDashoffset = C;
+  requestAnimationFrame(function(){
+    ring.style.strokeDashoffset = C * (1 - pct / 100);
+  });
+
+  // Per-section breakdown for sections present in this run
+  var bd = $("breakdown");
+  bd.innerHTML = "";
+  var present = sectionsInOrder().filter(function(sec){
+    return sec.indices.some(function(i){ return queue.indexOf(i) !== -1; });
+  });
+  $("breakdown-title").classList.toggle("hidden", present.length < 2);
+  bd.classList.toggle("hidden", present.length < 2);
+  present.forEach(function(sec){
+    var inRun = sec.indices.filter(function(i){ return queue.indexOf(i) !== -1; });
+    var ok = inRun.filter(function(i){ return answers[i] === QUESTIONS[i].answer; }).length;
+    var row = document.createElement("div"); row.className = "bd-row";
+    var top = document.createElement("div"); top.className = "bd-top";
+    var name = document.createElement("span"); name.className = "bd-name"; name.textContent = sec.name;
+    var score = document.createElement("span"); score.className = "bd-score";
+    score.textContent = ok + " / " + inRun.length;
+    top.appendChild(name); top.appendChild(score);
+    var bar = document.createElement("div"); bar.className = "bd-bar";
+    var fill = document.createElement("i");
+    var ratio = inRun.length ? ok / inRun.length : 0;
+    fill.style.width = (ratio * 100) + "%";
+    if(ratio < 0.6) fill.className = "low";
+    bar.appendChild(fill);
+    row.appendChild(top); row.appendChild(bar);
+    bd.appendChild(row);
+  });
+
+  var trainBtn = $("btn-train-mistakes");
+  var reviewBtn = $("btn-review");
+  if(lastMistakes.length){
+    trainBtn.textContent = "تدرّب على أخطائك فقط (" + lastMistakes.length + ")";
+    trainBtn.classList.remove("hidden");
+    reviewBtn.textContent = "مراجعة الأخطاء (" + lastMistakes.length + ")";
+    reviewBtn.classList.remove("hidden");
+  } else {
+    trainBtn.classList.add("hidden");
+    reviewBtn.classList.add("hidden");
+    $("result-sub").textContent = "أجبت عن كل الأسئلة إجابة صحيحة، لا أخطاء لمراجعتها.";
+  }
+  show("view-result");
+}
+
+/* ---------- Review ---------- */
+function buildReview(){
+  $("review-meta").textContent = "مراجعة الأخطاء (" + lastMistakes.length + ")";
+  var list = $("review-list");
+  list.innerHTML = "";
+  if(!lastMistakes.length){
+    var empty = document.createElement("div");
+    empty.className = "empty-box";
+    empty.textContent = "لا توجد أخطاء، أحسنت!";
+    list.appendChild(empty);
+  }
+  lastMistakes.forEach(function(idx){
+    var q = QUESTIONS[idx];
+    var item = document.createElement("div"); item.className = "review-item";
+    var sec = document.createElement("span"); sec.className = "q-section"; sec.textContent = q.section;
+    item.appendChild(sec);
+    var parts = splitPassage(q.q);
+    if(parts.passage){
+      var p = document.createElement("div"); p.className = "passage"; p.textContent = parts.passage;
+      item.appendChild(p);
+    }
+    var qt = document.createElement("p"); qt.className = "q-text"; qt.textContent = parts.rest;
+    item.appendChild(qt);
+
+    var mine = document.createElement("p"); mine.className = "ans-line mine";
+    var mineTag = document.createElement("span"); mineTag.className = "tag"; mineTag.textContent = "إجابتك: ";
+    mine.appendChild(mineTag);
+    mine.appendChild(document.createTextNode(LETTERS[answers[idx]] + " — " + q.options[answers[idx]]));
+    item.appendChild(mine);
+
+    var right = document.createElement("p"); right.className = "ans-line right";
+    var rightTag = document.createElement("span"); rightTag.className = "tag"; rightTag.textContent = "الإجابة الصحيحة: ";
+    right.appendChild(rightTag);
+    right.appendChild(document.createTextNode(LETTERS[q.answer] + " — " + q.options[q.answer]));
+    item.appendChild(right);
+
+    var ex = document.createElement("p"); ex.className = "explain"; ex.textContent = q.explain;
+    item.appendChild(ex);
+    list.appendChild(item);
+  });
+  var train2 = $("btn-train-mistakes-2");
+  if(lastMistakes.length){
+    train2.textContent = "تدرّب على أخطائك فقط (" + lastMistakes.length + ")";
+    train2.classList.remove("hidden");
+  } else {
+    train2.classList.add("hidden");
+  }
+  show("view-review");
+}
+
+/* ---------- Wiring ---------- */
+$("btn-start-all").addEventListener("click", function(){
+  startRun(QUESTIONS.map(function(_, i){ return i; }), "التدريب الكامل");
+});
+$("btn-quit").addEventListener("click", function(){ show("view-home"); });
+$("btn-next").addEventListener("click", function(){
+  if(pos === queue.length - 1) finishRun();
+  else { pos++; renderQuestion(); window.scrollTo(0,0); }
+});
+$("btn-review").addEventListener("click", buildReview);
+$("btn-train-mistakes").addEventListener("click", function(){
+  startRun(lastMistakes.slice(), "تدريب الأخطاء");
+});
+$("btn-train-mistakes-2").addEventListener("click", function(){
+  startRun(lastMistakes.slice(), "تدريب الأخطاء");
+});
+$("btn-again").addEventListener("click", function(){
+  startRun(QUESTIONS.map(function(_, i){ return i; }), "التدريب الكامل");
+});
+$("btn-home").addEventListener("click", function(){ show("view-home"); });
+$("btn-review-back").addEventListener("click", function(){ show("view-result"); });
+$("btn-review-home").addEventListener("click", function(){ show("view-home"); });
+
+buildHome();
+</script>
+</body>
+</html>

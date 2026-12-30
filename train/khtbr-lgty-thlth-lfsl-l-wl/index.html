@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>اختبار لغتي ثالث الفصل الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6ee; --card:#ffffff; --ink:#17301f; --muted:#5c7263;
+  --green:#1e7d46; --green-dark:#145c32; --green-soft:#e2f2e5;
+  --gold:#d99a16; --gold-soft:#fdf3dc;
+  --red:#c0392b; --red-soft:#fdecea;
+  --line:#d7e6da; --shadow:0 10px 30px rgba(20,92,50,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1a12; --card:#17261b; --ink:#eaf5ec; --muted:#a7bfae;
+    --green:#3cb371; --green-dark:#2e9e5b; --green-soft:#1d3524;
+    --gold:#e8b33d; --gold-soft:#33290f;
+    --red:#ff8a7a; --red-soft:#3a1d18;
+    --line:#2a4030; --shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  font-size:17px; line-height:1.7;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3,.font-head{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;line-height:1.35}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 40px}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.hidden{display:none!important}
+
+/* header band */
+.band{
+  background:linear-gradient(135deg,var(--green-dark),var(--green));
+  color:#fff;border-radius:22px;padding:22px 20px 18px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.band::after{content:"🌿";position:absolute;inset-inline-end:8px;bottom:-14px;font-size:84px;opacity:.25;transform:rotate(-12deg)}
+.band .kicker{font-size:14px;font-weight:600;opacity:.92}
+.band h1{margin:2px 0 6px;font-size:30px;font-weight:800}
+.band p{margin:0;font-size:15.5px;opacity:.95;max-width:88%}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;
+  border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);padding:20px;margin-top:16px}
+.sections{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sections li{display:flex;align-items:center;gap:12px;background:var(--green-soft);
+  border-radius:14px;padding:10px 14px}
+.sections .ic{font-size:24px;line-height:1}
+.sections .nm{font-weight:700}
+.sections .ct{margin-inline-start:auto;color:var(--muted);font-weight:600;font-size:14.5px;white-space:nowrap}
+.note{color:var(--muted);font-size:14px;margin:14px 2px 0}
+.btn{
+  display:block;width:100%;border:0;border-radius:16px;padding:15px 18px;
+  font-size:19px;font-weight:800;font-family:"Baloo Bhaijaan 2",sans-serif;
+  background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(30,125,70,.35);
+  margin-top:18px;transition:transform .08s ease,background .15s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn.secondary{background:var(--card);color:var(--green-dark);border:2px solid var(--green);box-shadow:none}
+@media (prefers-color-scheme: dark){.btn.secondary{color:var(--green)}}
+.btn.gold{background:var(--gold);color:#2b1f02;box-shadow:0 6px 16px rgba(217,154,22,.35)}
+
+/* quiz */
+.topbar{display:flex;align-items:center;gap:10px;margin-top:4px}
+.chip{background:var(--green-soft);color:var(--green-dark);font-weight:700;font-size:14px;
+  border-radius:999px;padding:4px 14px}
+@media (prefers-color-scheme: dark){.chip{color:var(--green)}}
+.counter{margin-inline-start:auto;color:var(--muted);font-weight:600;font-size:14.5px}
+.score-live{font-weight:800;color:var(--gold)}
+.progress{height:12px;background:var(--green-soft);border-radius:999px;overflow:hidden;margin:12px 0 4px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));
+  border-radius:999px;transition:width .35s ease}
+.passage{background:var(--gold-soft);border:1.5px dashed var(--gold);border-radius:16px;
+  padding:14px 16px;margin-top:14px}
+.passage summary{cursor:pointer;font-weight:800;font-family:"Baloo Bhaijaan 2",sans-serif;
+  font-size:17px;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px;min-height:36px}
+.passage summary::-webkit-details-marker{display:none}
+.passage summary .chev{margin-inline-start:auto;transition:transform .2s;color:var(--gold);font-size:15px}
+.passage[open] summary .chev{transform:rotate(180deg)}
+.passage .txt{margin-top:8px;font-size:16.5px;line-height:1.95}
+.passage .txt b{color:var(--green-dark)}
+@media (prefers-color-scheme: dark){.passage .txt b{color:var(--green)}}
+.qtext{font-size:20px;font-weight:700;line-height:1.8;margin:16px 2px 4px}
+.qtext .quote,.review .quote{color:var(--green-dark);background:var(--green-soft);
+  border-radius:8px;padding:1px 8px}
+@media (prefers-color-scheme: dark){.qtext .quote,.review .quote{color:var(--green)}}
+.options{display:grid;gap:11px;margin-top:16px}
+.opt{
+  display:flex;align-items:center;gap:12px;text-align:right;width:100%;
+  background:var(--card);border:2px solid var(--line);border-radius:16px;
+  padding:13px 15px;font-size:17.5px;font-weight:600;color:var(--ink);line-height:1.6;
+  transition:border-color .12s,background .12s,transform .08s;
+}
+.opt:active{transform:scale(.99)}
+.opt .letter{
+  flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:var(--green-soft);color:var(--green-dark);font-weight:800;
+  font-family:"Baloo Bhaijaan 2",sans-serif;font-size:17px;
+}
+@media (prefers-color-scheme: dark){.opt .letter{color:var(--green)}}
+.opt .mark{margin-inline-start:auto;font-size:21px;font-weight:800;flex:0 0 auto}
+.opt.correct{border-color:var(--green);background:var(--green-soft)}
+.opt.correct .letter{background:var(--green);color:#fff}
+.opt.correct .mark{color:var(--green)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.wrong .letter{background:var(--red);color:#fff}
+.opt.wrong .mark{color:var(--red)}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.feedback{border-radius:16px;padding:14px 16px;margin-top:16px;font-size:16.5px}
+.feedback.good{background:var(--green-soft);border:1.5px solid var(--green)}
+.feedback.bad{background:var(--red-soft);border:1.5px solid var(--red)}
+.feedback .fh{font-weight:800;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:18px;margin-bottom:2px}
+.feedback.good .fh{color:var(--green-dark)}
+.feedback.bad .fh{color:var(--red)}
+@media (prefers-color-scheme: dark){.feedback.good .fh{color:var(--green)}}
+
+/* results */
+.result-hero{text-align:center;padding:8px 4px 2px}
+.stars{font-size:40px;letter-spacing:6px;line-height:1.2}
+.big-score{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:56px;font-weight:800;color:var(--green-dark);line-height:1.15}
+@media (prefers-color-scheme: dark){.big-score{color:var(--green)}}
+.big-score small{font-size:24px;color:var(--muted);font-weight:700}
+.pct{font-size:19px;font-weight:700;color:var(--gold)}
+.msg{font-size:18px;font-weight:600;margin-top:4px}
+.sec-row{margin-top:14px}
+.sec-row .lbl{display:flex;justify-content:space-between;font-weight:700;font-size:15.5px;gap:10px}
+.sec-row .lbl span:last-child{color:var(--muted);white-space:nowrap}
+.bar{height:11px;background:var(--green-soft);border-radius:999px;overflow:hidden;margin-top:5px}
+.bar>div{height:100%;background:var(--green);border-radius:999px;transition:width .5s ease}
+.review h3{margin:0 0 6px;font-size:20px}
+.review-item{border-top:1px solid var(--line);padding:14px 2px}
+.review-item:first-of-type{border-top:0}
+.review-item .rq{font-weight:700;font-size:16.5px}
+.review-item .ra{font-size:15.5px;margin-top:4px}
+.review-item .mine{color:var(--red);font-weight:700}
+.review-item .right{color:var(--green-dark);font-weight:700}
+@media (prefers-color-scheme: dark){.review-item .right{color:var(--green)}}
+.review-item .why{color:var(--muted);font-size:15px;margin-top:2px}
+.all-good{text-align:center;font-size:18px;font-weight:700;padding:10px 0}
+@media (max-width:420px){
+  .band h1{font-size:26px}
+  .qtext{font-size:18.5px}
+  .opt{font-size:16.5px}
+  .big-score{font-size:48px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- Start -->
+  <section id="screen-start">
+    <div class="band">
+      <div class="kicker">تدريب الاختبارات المركزية</div>
+      <h1>لغتي — الصف الثالث</h1>
+      <p>الفصل الدراسي الأول · نموذج منطقة تبوك 1447هـ، بأسئلة الاختبار نفسها مع تصحيح فوري وشرح لكل إجابة.</p>
+      <div class="badges">
+        <span class="badge">34 سؤالًا</span>
+        <span class="badge">اختيار من متعدد</span>
+        <span class="badge">تصحيح فوري</span>
+      </div>
+    </div>
+    <div class="card">
+      <ul class="sections">
+        <li><span class="ic">📖</span><span class="nm">الفهم والاستيعاب</span><span class="ct">13 سؤالًا</span></li>
+        <li><span class="ic">🧩</span><span class="nm">التراكيب اللغوية</span><span class="ct">13 سؤالًا</span></li>
+        <li><span class="ic">✍️</span><span class="nm">الخط والتعبير والإملاء</span><span class="ct">8 أسئلة</span></li>
+      </ul>
+      <p class="note">الأسئلة الـ34 كلها مضمَّنة، ومنها 8 من السؤال الثالث؛ أما رسم الخط والإملاء اليدوي في النموذج فلا يصلحان للاختيار من متعدد.</p>
+      <button class="btn" id="btn-start">ابدأ التدريب ▶</button>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="screen-quiz" class="hidden">
+    <div class="topbar">
+      <span class="chip" id="q-section"></span>
+      <span class="counter" id="q-counter"></span>
+      <span class="score-live" id="q-score" title="نتيجتك حتى الآن"></span>
+    </div>
+    <div class="progress"><div id="q-progress"></div></div>
+    <div class="card" style="margin-top:12px">
+      <details class="passage hidden" id="q-passage">
+        <summary>📖 اقرأ النص أولًا <span class="chev">▼</span></summary>
+        <div class="txt" id="q-passage-txt"></div>
+      </details>
+      <p class="qtext" id="q-text"></p>
+      <div class="options" id="q-options"></div>
+      <div class="feedback hidden" id="q-feedback"></div>
+      <button class="btn hidden" id="btn-next">السؤال التالي ←</button>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="screen-result" class="hidden">
+    <div class="card">
+      <div class="result-hero">
+        <div class="stars" id="r-stars"></div>
+        <div class="big-score"><span id="r-score"></span><small> / <span id="r-total"></span></small></div>
+        <div class="pct" id="r-pct"></div>
+        <div class="msg" id="r-msg"></div>
+      </div>
+      <div id="r-sections"></div>
+      <button class="btn gold hidden" id="btn-retry-wrong"></button>
+      <button class="btn" id="btn-restart">إعادة الاختبار كاملًا ↺</button>
+    </div>
+    <div class="card review" id="r-review-card">
+      <h3>مراجعة الأخطاء 🔍</h3>
+      <div id="r-review"></div>
+    </div>
+  </section>
+
+</main>
+<script>
+var QUESTIONS = [{"s": "السؤال الأول: الفهم والاستيعاب", "q": "ما اسم المشروع الوارد في النص؟", "p": "«السعودية الخضراء» يُعدّ مشروع السعودية الخضراء واحدًا من أهم المشاريع في المملكة العربية السعودية، ويهدف إلى جعل المستقبل أفضل، والحياة أنظف، وأكثر صحة للأجيال القادمة، كما يركّز المشروع على زراعة الأشجار، وتقليل التلوث في الهواء، وحماية الحيوانات والنباتات؛ ليصبح وطننا نموذجًا يُحتذى به عالميًا. ويستهدف المشروع زراعة مليارات الأشجار في مختلف المناطق؛ ليساهم في تحسين المناخ، ونقاء الهواء، وتقليل العواصف الرملية، وإحياء الأراضي المتعبة، كما يعمل على تنظيف البيئة، وتشجيع استخدام الطاقة النظيفة، بما يتوافق مع رؤية 2030 للمملكة العربية السعودية. ولا يقتصر المشروع على حماية الطبيعة فقط، بل يدعم الإنسان والاقتصاد أيضًا؛ فهو يوفّر فرص عمل جديدة، ويجعل المملكة مزدهرة وخضراء، ويساهم في الحفاظ على كوكب الأرض.", "o": ["السعودية الخضراء", "رؤية 2030", "الطاقة النظيفة", "حماية الحيوانات"], "a": 0, "e": "عنوان النص وبدايته يذكران مشروع السعودية الخضراء."}, {"s": "السؤال الأول: الفهم والاستيعاب", "q": "لماذا استهدف المشروع زراعة مليارات الأشجار في مختلف المناطق؟", "p": "«السعودية الخضراء» يُعدّ مشروع السعودية الخضراء واحدًا من أهم المشاريع في المملكة العربية السعودية، ويهدف إلى جعل المستقبل أفضل، والحياة أنظف، وأكثر صحة للأجيال القادمة، كما يركّز المشروع على زراعة الأشجار، وتقليل التلوث في الهواء، وحماية الحيوانات والنباتات؛ ليصبح وطننا نموذجًا يُحتذى به عالميًا. ويستهدف المشروع زراعة مليارات الأشجار في مختلف المناطق؛ ليساهم في تحسين المناخ، ونقاء الهواء، وتقليل العواصف الرملية، وإحياء الأراضي المتعبة، كما يعمل على تنظيف البيئة، وتشجيع استخدام الطاقة النظيفة، بما يتوافق مع رؤية 2030 للمملكة العربية السعودية. ولا يقتصر المشروع على حماية الطبيعة فقط، بل يدعم الإنسان والاقتصاد أيضًا؛ فهو يوفّر فرص عمل جديدة، ويجعل المملكة مزدهرة وخضراء، ويساهم في الحفاظ على كوكب الأرض.", "o": ["لزيادة التلوث والعواصف الرملية", "لتحسين المناخ ونقاء الهواء وتقليل العواصف الرملية وإحياء الأراضي المتعبة", "لبناء المصانع في كل منطقة", "لتقليل فرص العمل"], "a": 1, "e": "ذكر النص هذه الفوائد لزراعة مليارات الأشجار."}, {"s": "السؤال الأول: الفهم والاستيعاب", "q": "وردت كلمة (مزدهرة) في جملة: «ويجعل المملكة العربية السعودية مزدهرة وخضراء». ما معنى مزدهرة؟", "p": "«السعودية الخضراء» يُعدّ مشروع السعودية الخضراء واحدًا من أهم المشاريع في المملكة العربية السعودية، ويهدف إلى جعل المستقبل أفضل، والحياة أنظف، وأكثر صحة للأجيال القادمة، كما يركّز المشروع على زراعة الأشجار، وتقليل التلوث في الهواء، وحماية الحيوانات والنباتات؛ ليصبح وطننا نموذجًا يُحتذى به عالميًا. ويستهدف المشروع زراعة مليارات الأشجار في مختلف المناطق؛ ليساهم في تحسين المناخ، ونقاء الهواء، وتقليل العواصف الرملية، وإحياء الأراضي المتعبة، كما يعمل على تنظيف البيئة، وتشجيع استخدام الطاقة النظيفة، بما يتوافق مع رؤية 2030 للمملكة العربية السعودية. ولا يقتصر المشروع على حماية الطبيعة فقط، بل يدعم الإنسان والاقتصاد أيضًا؛ فهو يوفّر فرص عمل جديدة، ويجعل المملكة مزدهرة وخضراء، ويساهم في الحفاظ على كوكب الأرض.", "o": ["متعبة", "نامية ومتقدمة ومليئة بالخير", "خالية من الأشجار", "صحراوية"], "a": 1, "e": "المزدهرة هي النامية المتقدمة المليئة بالخير."}, {"s": "السؤال الأول: الفهم والاستيعاب", "q": "ماذا سيحدث لو لم نزرع الأشجار ولم نحافظ على نظافة البيئة؟", "p": "«السعودية الخضراء» يُعدّ مشروع السعودية الخضراء واحدًا من أهم المشاريع في المملكة العربية السعودية، ويهدف إلى جعل المستقبل أفضل، والحياة أنظف، وأكثر صحة للأجيال القادمة، كما يركّز المشروع على زراعة الأشجار، وتقليل التلوث في الهواء، وحماية الحيوانات والنباتات؛ ليصبح وطننا نموذجًا يُحتذى به عالميًا. ويستهدف المشروع زراعة مليارات الأشجار في مختلف المناطق؛ ليساهم في تحسين المناخ، ونقاء الهواء، وتقليل العواصف الرملية، وإحياء الأراضي المتعبة، كما يعمل على تنظيف البيئة، وتشجيع استخدام الطاقة النظيفة، بما يتوافق مع رؤية 2030 للمملكة العربية السعودية. ولا يقتصر المشروع على حماية الطبيعة فقط، بل يدعم الإنسان والاقتصاد أيضًا؛ فهو يوفّر فرص عمل جديدة، ويجعل المملكة مزدهرة وخضراء، ويساهم في الحفاظ على كوكب الأرض.", "o": ["يتحسن المناخ وينقى الهواء", "يزيد التلوث وتكثر العواصف الرملية وتتضرر صحة الإنسان والحيوان والنبات", "تكثر فرص العمل الخضراء", "تصبح المملكة أكثر خضرة"], "a": 1, "e": "الأشجار تنقي الهواء وتحمي البيئة، وغيابها يزيد التلوث والأضرار."}, {"s": "السؤال الأول: الفهم والاستيعاب", "q": "بعد قراءة نص (السعودية الخضراء)، لخّصه: ما الفكرة العامة للنص؟", "p": "«السعودية الخضراء» يُعدّ مشروع السعودية الخضراء واحدًا من أهم المشاريع في المملكة العربية السعودية، ويهدف إلى جعل المستقبل أفضل، والحياة أنظف، وأكثر صحة للأجيال القادمة، كما يركّز المشروع على زراعة الأشجار، وتقليل التلوث في الهواء، وحماية الحيوانات والنباتات؛ ليصبح وطننا نموذجًا يُحتذى به عالميًا. ويستهدف المشروع زراعة مليارات الأشجار في مختلف المناطق؛ ليساهم في تحسين المناخ، ونقاء الهواء، وتقليل العواصف الرملية، وإحياء الأراضي المتعبة، كما يعمل على تنظيف البيئة، وتشجيع استخدام الطاقة النظيفة، بما يتوافق مع رؤية 2030 للمملكة العربية السعودية. ولا يقتصر المشروع على حماية الطبيعة فقط، بل يدعم الإنسان والاقتصاد أيضًا؛ فهو يوفّر فرص عمل جديدة، ويجعل المملكة مزدهرة وخضراء، ويساهم في الحفاظ على كوكب الأرض.", "o": ["مشروع وطني لزراعة الأشجار وحماية البيئة وجعل المملكة خضراء مزدهرة", "مشروع لبناء المدارس", "رحلة إلى الصحراء", "صناعة السيارات في المملكة"], "a": 0, "e": "النص كله يدور حول مشروع السعودية الخضراء وأهدافه."}, {"s": "السؤال الأول: الفهم والاستيعاب", "q": "ما القيمة المستفادة من النص؟", "p": "«السعودية الخضراء» يُعدّ مشروع السعودية الخضراء واحدًا من أهم المشاريع في المملكة العربية السعودية، ويهدف إلى جعل المستقبل أفضل، والحياة أنظف، وأكثر صحة للأجيال القادمة، كما يركّز المشروع على زراعة الأشجار، وتقليل التلوث في الهواء، وحماية الحيوانات والنباتات؛ ليصبح وطننا نموذجًا يُحتذى به عالميًا. ويستهدف المشروع زراعة مليارات الأشجار في مختلف المناطق؛ ليساهم في تحسين المناخ، ونقاء الهواء، وتقليل العواصف الرملية، وإحياء الأراضي المتعبة، كما يعمل على تنظيف البيئة، وتشجيع استخدام الطاقة النظيفة، بما يتوافق مع رؤية 2030 للمملكة العربية السعودية. ولا يقتصر المشروع على حماية الطبيعة فقط، بل يدعم الإنسان والاقتصاد أيضًا؛ فهو يوفّر فرص عمل جديدة، ويجعل المملكة مزدهرة وخضراء، ويساهم في الحفاظ على كوكب الأرض.", "o": ["إهمال البيئة", "الحفاظ على البيئة وزراعة الأشجار مسؤولية وطنية", "قطع الأشجار", "تلويث الهواء"], "a": 1, "e": "يدعو النص إلى حماية البيئة والعناية بها."}, {"s": "السؤال الأول: الفهم والاستيعاب", "q": "ما عنوان آخر مناسب للنص؟", "p": "«السعودية الخضراء» يُعدّ مشروع السعودية الخضراء واحدًا من أهم المشاريع في المملكة العربية السعودية، ويهدف إلى جعل المستقبل أفضل، والحياة أنظف، وأكثر صحة للأجيال القادمة، كما يركّز المشروع على زراعة الأشجار، وتقليل التلوث في الهواء، وحماية الحيوانات والنباتات؛ ليصبح وطننا نموذجًا يُحتذى به عالميًا. ويستهدف المشروع زراعة مليارات الأشجار في مختلف المناطق؛ ليساهم في تحسين المناخ، ونقاء الهواء، وتقليل العواصف الرملية، وإحياء الأراضي المتعبة، كما يعمل على تنظيف البيئة، وتشجيع استخدام الطاقة النظيفة، بما يتوافق مع رؤية 2030 للمملكة العربية السعودية. ولا يقتصر المشروع على حماية الطبيعة فقط، بل يدعم الإنسان والاقتصاد أيضًا؛ فهو يوفّر فرص عمل جديدة، ويجعل المملكة مزدهرة وخضراء، ويساهم في الحفاظ على كوكب الأرض.", "o": ["وطن أخضر لمستقبل أفضل", "ألعاب الأطفال", "رحلة بحرية", "مهن قديمة"], "a": 0, "e": "العنوان يعبّر عن هدف المشروع في جعل الوطن أخضر."}, {"s": "السؤال الأول: الفهم والاستيعاب", "q": "ما أثر المشروع على الإنسان والاقتصاد؟", "p": "«السعودية الخضراء» يُعدّ مشروع السعودية الخضراء واحدًا من أهم المشاريع في المملكة العربية السعودية، ويهدف إلى جعل المستقبل أفضل، والحياة أنظف، وأكثر صحة للأجيال القادمة، كما يركّز المشروع على زراعة الأشجار، وتقليل التلوث في الهواء، وحماية الحيوانات والنباتات؛ ليصبح وطننا نموذجًا يُحتذى به عالميًا. ويستهدف المشروع زراعة مليارات الأشجار في مختلف المناطق؛ ليساهم في تحسين المناخ، ونقاء الهواء، وتقليل العواصف الرملية، وإحياء الأراضي المتعبة، كما يعمل على تنظيف البيئة، وتشجيع استخدام الطاقة النظيفة، بما يتوافق مع رؤية 2030 للمملكة العربية السعودية. ولا يقتصر المشروع على حماية الطبيعة فقط، بل يدعم الإنسان والاقتصاد أيضًا؛ فهو يوفّر فرص عمل جديدة، ويجعل المملكة مزدهرة وخضراء، ويساهم في الحفاظ على كوكب الأرض.", "o": ["يقلل فرص العمل ويضر الصحة", "يوفّر فرص عمل جديدة ويدعم الاقتصاد ويجعل الحياة أكثر صحة", "لا أثر له", "يمنع استخدام الطاقة النظيفة"], "a": 1, "e": "ذكر النص أن المشروع يدعم الإنسان والاقتصاد ويوفّر فرص عمل."}, {"s": "السؤال الأول: الفهم والاستيعاب", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: حماية الحيوانات والنباتات وإحياء الأرض جزء من مشروع السعودية الخضراء.", "p": null, "o": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "a": 0, "e": "ورد ذلك صراحة في النص."}, {"s": "السؤال الأول: الفهم والاستيعاب", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: يتوافق المشروع مع رؤية 2030 للمملكة العربية السعودية.", "p": null, "o": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "a": 0, "e": "ذكر النص توافقه مع رؤية 2030."}, {"s": "السؤال الأول: الفهم والاستيعاب", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: يركّز المشروع على منطقة معينة في المملكة العربية السعودية.", "p": null, "o": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "a": 1, "e": "يستهدف المشروع مختلف المناطق لا منطقة واحدة."}, {"s": "السؤال الأول: الفهم والاستيعاب", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: ضد كلمة الحفاظ هو الاهتمام في جملة «ويساهم في الحفاظ على كوكب الأرض».", "p": null, "o": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "a": 1, "e": "ضد الحفاظ هو الإهمال، أما الاهتمام فهو قريب من معناه."}, {"s": "السؤال الأول: الفهم والاستيعاب", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: مرادف كلمة صحة هو عافية، في جملة «أكثر صحة للأجيال القادمة».", "p": null, "o": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "a": 0, "e": "الصحة والعافية بمعنى واحد."}, {"s": "السؤال الثاني: التراكيب اللغوية", "q": "العبارة: «المنصات التعليمية تساعد الطلاب على فهم الدروس بسهولةٍ». صنّف الكلمات حسب المطلوب: كلمة تنتهي بتاء مفتوحة هي:", "p": null, "o": ["التعليمية", "المنصات", "بسهولةٍ", "الدروس"], "a": 1, "e": "كلمة المنصات تنتهي بتاء مفتوحة (ت)."}, {"s": "السؤال الثاني: التراكيب اللغوية", "q": "العبارة: «المنصات التعليمية تساعد الطلاب على فهم الدروس بسهولةٍ». كلمة تحوي حرفًا مضعّفًا هي:", "p": null, "o": ["تساعد", "فهم", "الطلاب", "الدروس"], "a": 2, "e": "في كلمة الطلّاب حرف اللام مشدّد (مضعّف)."}, {"s": "السؤال الثاني: التراكيب اللغوية", "q": "العبارة: «المنصات التعليمية تساعد الطلاب على فهم الدروس بسهولةٍ». كلمة منوّنة تنوين كسر هي:", "p": null, "o": ["بسهولةٍ", "المنصات", "التعليمية", "فهم"], "a": 0, "e": "آخر كلمة بسهولةٍ تنوين كسر."}, {"s": "السؤال الثاني: التراكيب اللغوية", "q": "العبارة: «المنصات التعليمية تساعد الطلاب على فهم الدروس بسهولةٍ». كلمة مبدوءة بـ(ال) الشمسية هي:", "p": null, "o": ["المنصات", "التعليمية", "بسهولةٍ", "الدروس"], "a": 3, "e": "اللام في الدروس شمسية لا تُنطق وتُشدّد الدال بعدها."}, {"s": "السؤال الثاني: التراكيب اللغوية", "q": "العبارة: «المنصات التعليمية تساعد الطلاب على فهم الدروس بسهولةٍ». كلمة تحوي مدًّا بالياء هي:", "p": null, "o": ["المنصات", "التعليمية", "تساعد", "فهم"], "a": 1, "e": "في كلمة التعليمية مد بالياء بعد اللام."}, {"s": "السؤال الثاني: التراكيب اللغوية", "q": "حوّل الاسم النكرة (ساحةٌ) إلى معرفة بإضافة (ال):", "p": null, "o": ["ساحةٌ", "الساحة", "ساحات", "ساحتي"], "a": 1, "e": "بإضافة (ال) إلى ساحة تصبح الساحة معرفة."}, {"s": "السؤال الثاني: التراكيب اللغوية", "q": "حوّل الفعل الماضي (رتّبَ) إلى فعل مضارع وابدأ به الجملة:", "p": null, "o": ["رتّبَ الطالبُ كتبَه", "يرتّبُ الطالبُ كتبَه", "رتّبْ كتبَك", "ترتيبُ الكتبِ مفيدٌ"], "a": 1, "e": "مضارع رتّبَ هو يرتّبُ، وبدأنا به الجملة."}, {"s": "السؤال الثاني: التراكيب اللغوية", "q": "المدينة أكبر من القرية. الكلمة التي تدل على التفضيل في الجملة السابقة هي:", "p": null, "o": ["المدينة", "أكبر", "من", "القرية"], "a": 1, "e": "كلمة أكبر على وزن أفعل وتدل على التفضيل."}, {"s": "السؤال الثاني: التراكيب اللغوية", "q": "قرأت فاطمة القصة كاملة إلا الفصل الأخير. نوع الأسلوب اللغوي في الجملة السابقة هو:", "p": null, "o": ["أسلوب تفضيل", "أسلوب شرط", "أسلوب تعجب", "أسلوب استثناء"], "a": 3, "e": "وجود أداة الاستثناء (إلا) يجعله أسلوب استثناء."}, {"s": "السؤال الثاني: التراكيب اللغوية", "q": "لتحويل الفعل (كتبَ) إلى اسم فاعل فإننا نقول:", "p": null, "o": ["كاتب", "مكتوب", "كتابة", "كُتُب"], "a": 0, "e": "اسم الفاعل من كتبَ هو كاتب على وزن فاعل."}, {"s": "السؤال الثاني: التراكيب اللغوية", "q": "التحليل الصحيح لكلمة (علوم) إلى مقاطع وحروف هو:", "p": null, "o": ["(عُـ / لو / م)", "(عُـ / لُـ / و / م)", "(عُـ / لو / مْ)", "(عُـ / لُـ / وَ / م)"], "a": 2, "e": "تُحلّل علوم إلى: عُـ / لو / مْ، والواو حرف مد مع اللام."}, {"s": "السؤال الثاني: التراكيب اللغوية", "q": "يبدأ الطلاب الدراسة صباحًا بنشاط. اسم الزمان في الجملة السابقة هو:", "p": null, "o": ["يبدأ", "الطلاب", "الدراسة", "صباحًا"], "a": 3, "e": "كلمة صباحًا تدل على زمان بدء الدراسة."}, {"s": "السؤال الثاني: التراكيب اللغوية", "q": "يلتزم خالد بقوانين السلامة المرورية دائمًا. اسم العلم في الجملة السابقة هو:", "p": null, "o": ["يلتزم", "خالد", "بقوانين", "السلامة"], "a": 1, "e": "خالد اسم شخص معيّن فهو اسم علم."}, {"s": "السؤال الثالث: الخط والتعبير والإملاء", "q": "اربط الجمل الآتية بحروف العطف المناسبة (الواو، الفاء، ثم): دخل الملك عبد العزيز الرياض، □ وحّد البلاد، □ أسّس الدولة السعودية.", "p": null, "o": ["ثم، فـ", "فـ، ثم", "الواو، الواو", "ثم، ثم"], "a": 1, "e": "دخل الرياض فوحّد البلاد ثم أسّس الدولة، فالترتيب الزمني: الفاء ثم ثم."}, {"s": "السؤال الثالث: الخط والتعبير والإملاء", "q": "رتّب الكلمات الآتية لتكوّن جملة مفيدة: يشتهر / السياحية / بالكثير / الوطن / الأماكن / من", "p": null, "o": ["يشتهر الوطن بالكثير من الأماكن السياحية.", "الوطن الأماكن يشتهر السياحية من بالكثير.", "بالكثير السياحية من الوطن يشتهر الأماكن.", "الأماكن من يشتهر بالكثير الوطن السياحية."], "a": 0, "e": "هذا هو الترتيب الذي يعطي معنى تامًّا صحيحًا."}, {"s": "السؤال الثالث: الخط والتعبير والإملاء", "q": "رتّب الكلمات الآتية لتكوّن جملة مفيدة: أحسن / الآخرين / تكسب / مع / محبتهم / التعامل", "p": null, "o": ["التعامل محبتهم مع تكسب الآخرين أحسن.", "أحسن التعامل مع الآخرين تكسب محبتهم.", "مع الآخرين محبتهم أحسن تكسب التعامل.", "تكسب أحسن محبتهم التعامل مع الآخرين."], "a": 1, "e": "حسن التعامل مع الآخرين سبب لكسب محبتهم."}, {"s": "السؤال الثالث: الخط والتعبير والإملاء", "q": "صوّب الخطأ في الكلمة الآتية: يتاءمّل", "p": null, "o": ["يتأمّل", "يتاءمل", "يأمّل", "يتامل"], "a": 0, "e": "الصواب يتأمّل بهمزة على الألف بعد التاء."}, {"s": "السؤال الثالث: الخط والتعبير والإملاء", "q": "صوّب الخطأ في الكلمة الآتية: المصايف", "p": null, "o": ["المصايف", "المصائف", "المصايئف", "المصيفات"], "a": 1, "e": "الصواب المصائف بهمزة على نبرة."}, {"s": "السؤال الثالث: الخط والتعبير والإملاء", "q": "صوّب الخطأ في الكلمة الآتية: احمد", "p": null, "o": ["احمد", "أحمد", "إحمد", "آحمد"], "a": 1, "e": "همزة أحمد همزة قطع تُكتب فوق الألف."}, {"s": "السؤال الثالث: الخط والتعبير والإملاء", "q": "ضع علامة الترقيم المناسبة في نهاية الجملة الآتية: ما أجمل تنظيم الوقت □", "p": null, "o": [".", "؟", "!", "،"], "a": 2, "e": "الجملة أسلوب تعجب فتنتهي بعلامة التعجب (!)."}, {"s": "السؤال الثالث: الخط والتعبير والإملاء", "q": "ضع علامة الترقيم المناسبة في نهاية الجملة الآتية: هل تُقدَّم القهوة السعودية للضيوف □", "p": null, "o": [".", "؟", "!", "،"], "a": 1, "e": "الجملة سؤال بأداة الاستفهام هل فتنتهي بعلامة الاستفهام (؟)."}];
+var LETTERS = ["أ","ب","ج","د"];
+var queue = [], pos = 0, answers = {}, mode = "full";
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function rich(s){ return esc(s).replace(/«([^»]+)»/g,'<span class="quote">«$1»</span>'); }
+function show(id){
+  ["screen-start","screen-quiz","screen-result"].forEach(function(x){
+    $(x).classList.toggle("hidden", x !== id);
+  });
+  window.scrollTo(0,0);
+}
+function start(indices, m){
+  queue = indices.slice(); pos = 0; answers = {}; mode = m;
+  show("screen-quiz"); render();
+}
+function correctCount(){
+  return queue.filter(function(i){ return answers[i] === QUESTIONS[i].a; }).length;
+}
+function answeredCount(){
+  return queue.filter(function(i){ return i in answers; }).length;
+}
+function render(){
+  var qi = queue[pos], q = QUESTIONS[qi];
+  $("q-section").textContent = q.s + (mode === "wrong" ? " · تدريب الأخطاء" : "");
+  $("q-counter").textContent = "سؤال " + (pos+1) + " من " + queue.length;
+  $("q-score").textContent = "⭐ " + correctCount();
+  $("q-progress").style.width = (answeredCount()/queue.length*100) + "%";
+  var pass = $("q-passage");
+  if(q.p){
+    pass.classList.remove("hidden");
+    pass.open = (pos === 0 || !QUESTIONS[queue[pos-1]].p);
+    $("q-passage-txt").innerHTML = rich(q.p).replace(/«([^»]+)»/,"<b>«$1»</b>");
+  } else {
+    pass.classList.add("hidden");
+  }
+  $("q-text").innerHTML = rich(q.q);
+  var box = $("q-options"); box.innerHTML = "";
+  q.o.forEach(function(opt, oi){
+    var b = document.createElement("button");
+    b.className = "opt"; b.type = "button";
+    b.innerHTML = '<span class="letter">'+LETTERS[oi]+'</span><span>'+esc(opt)+'</span>';
+    b.addEventListener("click", function(){ pick(qi, oi); });
+    box.appendChild(b);
+  });
+  $("q-feedback").className = "feedback hidden";
+  $("q-feedback").innerHTML = "";
+  $("btn-next").classList.add("hidden");
+  $("btn-next").textContent = (pos === queue.length-1) ? "عرض النتيجة 🏁" : "السؤال التالي ←";
+}
+function pick(qi, oi){
+  if(qi in answers) return;
+  answers[qi] = oi;
+  var q = QUESTIONS[qi], right = (oi === q.a);
+  var opts = $("q-options").children;
+  for(var i=0;i<opts.length;i++){
+    opts[i].disabled = true;
+    var mark = document.createElement("span"); mark.className = "mark";
+    if(i === q.a){ opts[i].classList.add("correct"); mark.textContent = "✓"; }
+    else if(i === oi){ opts[i].classList.add("wrong"); mark.textContent = "✗"; }
+    else { opts[i].classList.add("dim"); }
+    if(mark.textContent) opts[i].appendChild(mark);
+  }
+  var fb = $("q-feedback");
+  fb.className = "feedback " + (right ? "good" : "bad");
+  fb.innerHTML = '<div class="fh">' + (right ? "أحسنت! إجابة صحيحة 🎉" : "ليست الإجابة الصحيحة، لا بأس! 💪") + '</div>' +
+    (right ? "" : 'الإجابة الصحيحة: <b>' + esc(q.o[q.a]) + '</b><br>') + esc(q.e);
+  $("q-score").textContent = "⭐ " + correctCount();
+  $("q-progress").style.width = (answeredCount()/queue.length*100) + "%";
+  $("btn-next").classList.remove("hidden");
+  $("btn-next").focus({preventScroll:true});
+}
+function finish(){
+  var total = queue.length, score = correctCount();
+  var pct = Math.round(score/total*100);
+  $("r-score").textContent = score;
+  $("r-total").textContent = total;
+  $("r-pct").textContent = pct + "٪";
+  var stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+  $("r-stars").textContent = "⭐".repeat(stars) + "☆".repeat(3-stars);
+  $("r-msg").textContent =
+    pct === 100 ? "مذهل! علامة كاملة، أنت بطل لغتي 🏆" :
+    pct >= 90 ? "رائع جدًا! قربت من العلامة الكاملة 🌟" :
+    pct >= 70 ? "أحسنت! وراجع أخطاءك لتصبح أفضل 👍" :
+    pct >= 50 ? "بداية طيبة، راجع الأخطاء وتدرّب عليها 🌱" :
+                "لا تستسلم! راجع الأخطاء وتدرّب عليها خطوة خطوة 💪";
+  // section breakdown over this run
+  var secs = {};
+  queue.forEach(function(i){
+    var s = QUESTIONS[i].s;
+    if(!secs[s]) secs[s] = {ok:0, all:0};
+    secs[s].all++;
+    if(answers[i] === QUESTIONS[i].a) secs[s].ok++;
+  });
+  var html = "";
+  Object.keys(secs).forEach(function(s){
+    var d = secs[s], p = Math.round(d.ok/d.all*100);
+    html += '<div class="sec-row"><div class="lbl"><span>'+esc(s)+'</span><span>'+d.ok+' / '+d.all+'</span></div>' +
+            '<div class="bar"><div style="width:'+p+'%"></div></div></div>';
+  });
+  $("r-sections").innerHTML = html;
+  // mistakes review
+  var wrong = queue.filter(function(i){ return answers[i] !== QUESTIONS[i].a; });
+  if(wrong.length){
+    $("r-review").innerHTML = wrong.map(function(i){
+      var q = QUESTIONS[i];
+      return '<div class="review-item"><div class="rq">'+rich(q.q)+'</div>' +
+        '<div class="ra">إجابتك: <span class="mine">'+esc(q.o[answers[i]])+' ✗</span></div>' +
+        '<div class="ra">الصواب: <span class="right">'+esc(q.o[q.a])+' ✓</span></div>' +
+        '<div class="why">'+esc(q.e)+'</div></div>';
+    }).join("");
+    var rb = $("btn-retry-wrong");
+    rb.textContent = "تدرّب على أخطائي (" + wrong.length + ") 🎯";
+    rb.classList.remove("hidden");
+    rb.onclick = function(){ start(wrong, "wrong"); };
+  } else {
+    $("r-review").innerHTML = '<div class="all-good">لا أخطاء! كل إجاباتك صحيحة 🎉</div>';
+    $("btn-retry-wrong").classList.add("hidden");
+  }
+  show("screen-result");
+}
+$("btn-start").addEventListener("click", function(){
+  start(QUESTIONS.map(function(_,i){ return i; }), "full");
+});
+$("btn-restart").addEventListener("click", function(){
+  start(QUESTIONS.map(function(_,i){ return i; }), "full");
+});
+$("btn-next").addEventListener("click", function(){
+  if(pos < queue.length-1){ pos++; render(); window.scrollTo(0,0); }
+  else finish();
+});
+</script>
+</body>
+</html>

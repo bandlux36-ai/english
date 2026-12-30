@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>اختبار لغتي رابع الفصل الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9f1ec; --surface:#ffffff; --surface2:#f2f7f4; --ink:#12312a; --muted:#5b7269;
+  --line:#d5e2da; --primary:#0b6e5d; --primary-dark:#085546; --on-primary:#ffffff;
+  --gold:#b45309; --gold-bg:#fdf3e3;
+  --ok:#137a3f; --ok-bg:#e2f5e8; --bad:#b42318; --bad-bg:#fdecea;
+  --shadow:0 10px 30px rgba(11,60,50,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1713; --surface:#15241e; --surface2:#1a2c24; --ink:#e8f3ee; --muted:#a7beb3;
+    --line:#2a4036; --primary:#1d9e83; --primary-dark:#27b596; --on-primary:#06231c;
+    --gold:#f0b35e; --gold-bg:#2c2413;
+    --ok:#4ade80; --ok-bg:#123524; --bad:#f87171; --bad-bg:#3a1a17;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  line-height:1.7;
+}
+.wrap{max-width:720px; margin:0 auto; padding:18px 16px 40px}
+button{font:inherit; cursor:pointer; min-height:48px}
+button:focus-visible, summary:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+[hidden]{display:none !important}
+
+/* ---- hero ---- */
+.hero{
+  background:var(--primary); color:#fff; border-radius:22px; padding:26px 22px 22px;
+  box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+@media (prefers-color-scheme: dark){ .hero{background:#0d4a3e; color:#eafff7} }
+.hero::after{
+  content:""; position:absolute; inset-inline-end:-46px; top:-46px; width:170px; height:170px;
+  border-radius:50%; border:26px solid rgba(255,255,255,.10);
+}
+.chip{
+  display:inline-block; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
+  padding:2px 14px; border-radius:999px; font-size:.9rem; font-weight:600;
+}
+.hero h1{margin:12px 0 4px; font-size:clamp(1.7rem,6vw,2.3rem); line-height:1.35; font-weight:700}
+.hero p{margin:0; opacity:.92; font-size:1.02rem}
+.stats{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; position:relative; z-index:1}
+.stat{background:rgba(255,255,255,.14); border-radius:14px; padding:8px 16px; text-align:center; min-width:96px; flex:1}
+.stat b{display:block; font-size:1.35rem; line-height:1.3}
+.stat span{font-size:.85rem; opacity:.9}
+
+.card{background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:20px; margin-top:16px}
+.card h2{margin:0 0 12px; font-size:1.2rem}
+.sec-row{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 2px; border-bottom:1px dashed var(--line)}
+.sec-row:last-child{border-bottom:none}
+.sec-row .n{background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:1px 12px; font-weight:700; white-space:nowrap}
+.note{color:var(--muted); font-size:.92rem; margin:14px 2px 0}
+.btn{
+  display:block; width:100%; border:none; border-radius:16px; padding:14px 20px;
+  font-size:1.12rem; font-weight:700; background:var(--primary); color:var(--on-primary);
+  box-shadow:var(--shadow); transition:transform .08s ease, background .15s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn.secondary{background:var(--surface); color:var(--primary); border:2px solid var(--primary); box-shadow:none}
+@media (prefers-color-scheme: dark){ .btn.secondary{color:var(--primary-dark)} }
+.btn.gold{background:var(--gold); color:#fff}
+@media (prefers-color-scheme: dark){ .btn.gold{color:#2c1c05} }
+.btn + .btn{margin-top:12px}
+.start-wrap{margin-top:16px}
+
+/* ---- quiz ---- */
+.topbar{display:flex; align-items:center; gap:12px; margin-bottom:12px}
+.topbar .count{font-weight:700; white-space:nowrap}
+.topbar .score{margin-inline-start:auto; background:var(--gold-bg); color:var(--gold); font-weight:700; border-radius:999px; padding:2px 14px; white-space:nowrap}
+.bar{height:12px; background:var(--surface2); border:1px solid var(--line); border-radius:999px; overflow:hidden}
+.bar > div{height:100%; width:0; background:var(--primary); border-radius:999px; transition:width .35s ease}
+.sec-chip{display:inline-block; background:var(--surface2); border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:1px 14px; font-size:.9rem; font-weight:600; margin-bottom:10px}
+.qtext{font-size:1.22rem; font-weight:600; line-height:1.85; margin:0 0 18px}
+details.passage{background:var(--gold-bg); border:1px solid var(--line); border-radius:16px; padding:6px 18px 12px; margin-bottom:18px}
+details.passage summary{cursor:pointer; font-weight:700; color:var(--gold); padding:8px 0; min-height:44px; display:flex; align-items:center}
+details.passage p{font-family:"Amiri", serif; font-size:1.22rem; line-height:2.05; margin:4px 0 8px}
+.options{display:grid; gap:12px}
+.opt{
+  display:flex; align-items:center; gap:14px; text-align:start; width:100%;
+  background:var(--surface); color:var(--ink); border:2px solid var(--line); border-radius:16px;
+  padding:14px 16px; font-size:1.08rem; line-height:1.65; min-height:60px;
+  transition:border-color .12s ease, background .12s ease;
+}
+.opt .letter{
+  flex:0 0 38px; width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+  background:var(--surface2); border:1px solid var(--line); font-weight:700;
+}
+.opt:not(:disabled):hover{border-color:var(--primary)}
+.opt:not(:disabled):active{background:var(--surface2)}
+.opt:disabled{cursor:default; opacity:1}
+.opt.correct{border-color:var(--ok); background:var(--ok-bg)}
+.opt.correct .letter{background:var(--ok); color:#fff; border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-bg)}
+.opt.wrong .letter{background:var(--bad); color:#fff; border-color:var(--bad)}
+.opt.dim{opacity:.55}
+.feedback{border-radius:16px; padding:16px 18px; margin-top:18px; border:1px solid var(--line)}
+.feedback.ok{background:var(--ok-bg)}
+.feedback.bad{background:var(--bad-bg)}
+.feedback .verdict{font-weight:700; font-size:1.15rem; margin:0 0 4px}
+.feedback.ok .verdict{color:var(--ok)}
+.feedback.bad .verdict{color:var(--bad)}
+.feedback p{margin:0}
+.next-wrap{margin-top:16px}
+.quit{
+  background:none; border:none; color:var(--muted); font-size:.95rem; padding:10px 6px;
+  text-decoration:underline; text-underline-offset:4px; display:block; margin:8px auto 0;
+}
+
+/* ---- result ---- */
+.result-hero{text-align:center; padding:28px 20px 22px}
+.ring{
+  width:150px; height:150px; margin:0 auto 10px; border-radius:50%;
+  display:grid; place-items:center; position:relative;
+  background:conic-gradient(var(--primary) calc(var(--p)*1%), var(--surface2) 0);
+}
+.ring::before{content:""; position:absolute; inset:12px; border-radius:50%; background:var(--surface)}
+.ring .inner{position:relative; text-align:center}
+.ring .pct{font-size:2rem; font-weight:700; line-height:1.2}
+.ring .frac{color:var(--muted); font-size:.95rem}
+.result-hero h2{margin:6px 0 2px; font-size:1.45rem}
+.result-hero p{margin:0; color:var(--muted)}
+.sec-score{margin:14px 0}
+.sec-score .row{display:flex; justify-content:space-between; gap:10px; font-weight:600}
+.sec-score .bar{margin-top:6px}
+.err-card{border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-top:14px; background:var(--surface)}
+.err-card .q{font-weight:600; font-size:1.05rem; margin:6px 0 10px; line-height:1.8}
+.err-card p{margin:4px 0}
+.err-card .yours{color:var(--bad)}
+.err-card .right{color:var(--ok); font-weight:600}
+.err-card .why{color:var(--muted)}
+.all-good{text-align:center; font-size:1.1rem; font-weight:600; color:var(--ok); padding:8px 0}
+@media (prefers-reduced-motion: reduce){
+  .bar > div, .btn, .opt{transition:none}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- Start -->
+  <section id="view-start">
+    <div class="hero">
+      <span class="chip">لغتي · الصف الرابع · الفصل الأول</span>
+      <h1>تدريب الاختبار المركزي</h1>
+      <p>نموذج عسير 1447 — أسئلة النموذج نفسها باختيار من متعدد، مع تصحيح فوري وشرح بعد كل سؤال.</p>
+      <div class="stats">
+        <div class="stat"><b>33</b><span>سؤالًا</span></div>
+        <div class="stat"><b>5</b><span>أقسام</span></div>
+        <div class="stat"><b>فوري</b><span>التصحيح والشرح</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>أقسام الاختبار</h2>
+      <div id="section-list"></div>
+      <p class="note">ملحوظة: سؤال كتابة عبارة بخط النسخ في النموذج مهارة خط يدوي، فلم يُحوَّل إلى اختيار من متعدد.</p>
+    </div>
+
+    <div class="start-wrap">
+      <button class="btn" id="btn-start" type="button">ابدأ التدريب</button>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="view-quiz" hidden>
+    <div class="topbar">
+      <span class="count" id="q-count"></span>
+      <span class="score" id="q-score"></span>
+    </div>
+    <div class="bar" aria-hidden="true"><div id="q-bar"></div></div>
+
+    <div class="card">
+      <span class="sec-chip" id="q-section"></span>
+      <details class="passage" id="q-passage" hidden>
+        <summary>النص القرائي — البيئة والصحة</summary>
+        <p id="q-passage-text"></p>
+      </details>
+      <p class="qtext" id="q-text"></p>
+      <div class="options" id="q-options"></div>
+      <div class="feedback" id="q-feedback" hidden aria-live="polite"></div>
+      <div class="next-wrap">
+        <button class="btn" id="btn-next" type="button" hidden></button>
+      </div>
+    </div>
+    <button class="quit" id="btn-quit" type="button">إنهاء التدريب والعودة للبداية</button>
+  </section>
+
+  <!-- Result -->
+  <section id="view-result" hidden>
+    <div class="card result-hero">
+      <div class="ring" id="r-ring"><div class="inner">
+        <div class="pct" id="r-pct"></div>
+        <div class="frac" id="r-frac"></div>
+      </div></div>
+      <h2 id="r-title"></h2>
+      <p id="r-msg"></p>
+    </div>
+
+    <div class="card">
+      <h2>درجات الأقسام</h2>
+      <div id="r-sections"></div>
+    </div>
+
+    <div class="card" id="r-errors-card">
+      <h2 id="r-errors-title">مراجعة الأخطاء</h2>
+      <div id="r-errors"></div>
+    </div>
+
+    <div class="start-wrap" id="r-actions"></div>
+  </section>
+
+</main>
+<script>
+var DATA = {"passage": "«البيئة والصحة مرتبطتان بشكل مباشر بصحتنا، فالتلوث البيئي يمكن أن يؤدي إلى مشكلات صحية خطيرة؛ مثل: أمراض التنفس والسرطانات. ومن ناحية أخرى، فإن الحفاظ على البيئة صحية يمكن أن يساهم في تحسين الصحة العامة. إن المناطق الخضراء والحدائق العامة توفر أماكن للرياضة والاسترخاء؛ مما يقلل من التوتر، ويحسن الصحة النفسية. لذلك فإن الحفاظ على البيئة ليس مسؤولية الحكومات والمنظمات فقط؛ بل هو أيضا مسؤولية فردية، ويمكننا جميعا أن نساهم في حماية البيئة من خلال استهلاك الطاقة، وتقليل النفايات، واستخدام وسائل النقل العام أو الدراجات الهوائية. ختاما فإن البيئة والصحة مرتبطان بشكل وثيق، والحفاظ على البيئة ضرورة لتحسين الصحة العامة والتمتع بحياة صحية ومستدامة.»", "questions": [{"answer": 3, "explain": "ورد في أول النص أن البيئة والصحة مرتبطتان بشكل مباشر بصحتنا.", "options": ["مستقبلنا", "مجتمعنا", "عقولنا", "صحتنا"], "q": "البيئة التي نعيش فيها تؤثر بشكل مباشر على:", "section": "الفهم القرائي"}, {"answer": 2, "explain": "ختم النص بأن الحفاظ على البيئة ضرورة لتحسين الصحة العامة.", "options": ["الغذاء", "التربة", "الصحة", "المناخ"], "q": "أكمل الفراغ بكلمة مناسبة من النص: الحفاظ على البيئة هو ضرورة لتحسين ........ العامة.", "section": "الفهم القرائي"}, {"answer": 2, "explain": "ذكر النص في ختامه أن البيئة والصحة مرتبطان بشكل وثيق.", "options": ["خاطئة", "غير مذكورة في النص", "صحيحة", "صحيحة جزئيا فقط"], "q": "«البيئة والصحة مرتبطان بشكل وثيق». هل العبارة السابقة صحيحة أو خاطئة؟", "section": "الفهم القرائي"}, {"answer": 3, "explain": "قال النص إنها ليست مسؤولية الحكومات والمنظمات فقط، بل مسؤولية فردية أيضا.", "options": ["على الحكومات فقط", "على المنظمات فقط", "على الأفراد فقط", "على الحكومات والمنظمات والأفراد"], "q": "على من تقع مسؤولية الحفاظ على البيئة؟", "section": "الفهم القرائي"}, {"answer": 1, "explain": "نساهم تعني نشارك، وقد وردت في النص: «يمكننا جميعا أن نساهم».", "options": ["نعيش", "نساهم", "نقلل", "نتجنب"], "q": "وردت في النص كلمة مرادفة لكلمة (نشارك) هي:", "section": "الفهم القرائي"}, {"answer": 0, "explain": "الهدوء عكس التوتر، والقلق قريب في معناه من التوتر.", "options": ["الهدوء", "السرعة", "القلق", "الغضب"], "q": "ضد كلمة (التوتر) هي:", "section": "الفهم القرائي"}, {"answer": 1, "explain": "علل النص ذلك بأن المناطق الخضراء توفر أماكن للرياضة والاسترخاء وتقلل التوتر.", "options": ["خاطئة؛ لأن البيئة لا علاقة لها بالصحة", "صحيحة؛ لأن المناطق الخضراء والحدائق العامة توفر أماكن للرياضة والاسترخاء", "خاطئة؛ لأن التلوث يحسن الصحة", "صحيحة؛ لأن الحدائق تزيد التوتر"], "q": "ما رأيك في عبارة: (الحفاظ على البيئة صحية يمكن أن يساهم في تحسين الصحة العامة)؟ اختر التعليل الصحيح:", "section": "الفهم القرائي"}, {"answer": 1, "explain": "جمع حديقة: حدائق، كما ورد في النص «الحدائق العامة».", "options": ["حدائقون", "حدائق", "أحاديق", "حديقات"], "q": "ما جمع كلمة (حديقة)؟", "section": "الفهم القرائي"}, {"answer": 1, "explain": "يدور النص كله حول علاقة البيئة بالصحة، ويقبل أيضا عنوان «البيئة صديقة الإنسان».", "options": ["رحلة إلى البحر", "البيئة والصحة", "أنواع السيارات", "فوائد النوم المبكر"], "q": "ضع عنوانا مناسبا للنص:", "section": "الفهم القرائي"}, {"answer": 0, "explain": "في الجملة أداة النفي «لا»، فهي جملة منفية.", "options": ["منفية", "مثبتة", "استفهامية", "تعجبية"], "q": "حدد الجملة المثبتة والجملة المنفية فيما يلي: «نعم الله لا تعد ولا تحصى».", "section": "الأسلوب اللغوي"}, {"answer": 3, "explain": "لا توجد أداة نفي في الجملة، فهي جملة مثبتة.", "options": ["استفهامية", "تعجبية", "منفية", "مثبتة"], "q": "حدد الجملة المثبتة والجملة المنفية فيما يلي: «التصحر مشكلة عالمية».", "section": "الأسلوب اللغوي"}, {"answer": 0, "explain": "«لم» أداة نفي، فالجملة منفية.", "options": ["منفية", "مثبتة", "استفهامية", "تعجبية"], "q": "حدد الجملة المثبتة والجملة المنفية فيما يلي: «لم تمطر السماء».", "section": "الأسلوب اللغوي"}, {"answer": 0, "explain": "«جزاك الله خيرا» دعاء للطالب بالخير.", "options": ["دعاء", "تعجب", "نداء", "استفهام"], "q": "ما نوع الأسلوب في الجملة التالية: (لا تتأخر عن الدرس جزاك الله خيرا)؟", "section": "الأسلوب اللغوي"}, {"answer": 2, "explain": "«أطال الله في عمرك» دعاء بإطالة العمر.", "options": ["يا أبي، عمرك طويل", "ما أطول عمرك يا أبي!", "أطال الله في عمرك يا أبي", "هل عمرك طويل يا أبي؟"], "q": "عبّر عن المطلوب بين القوسين بأسلوب دعاء: (إطالة العمر)", "section": "الأسلوب اللغوي"}, {"answer": 2, "explain": "الكلمة في العربية ثلاثة أنواع: اسم وفعل وحرف.", "options": ["مثبتة ومنفية", "مبتدأ وخبر", "اسم وفعل وحرف", "جار ومجرور"], "q": "اختر الإجابة الصحيحة فيما يلي: أنواع الكلمة:", "section": "الوظيفة النحوية - الصنف اللغوي"}, {"answer": 1, "explain": "«محمد» مبتدأ، و«مجتهد» خبر أخبرنا عنه.", "options": ["محمد", "مجتهد", "في", "دروسه"], "q": "(محمد مجتهد في دروسه) الخبر في الجملة السابقة هو:", "section": "الوظيفة النحوية - الصنف اللغوي"}, {"answer": 2, "explain": "«على» حرف جر، و«المدينة» اسم مجرور به.", "options": ["لم", "المطر", "على", "المدينة"], "q": "(لم ينزل المطر على المدينة) حرف الجر في الجملة السابقة هو:", "section": "الوظيفة النحوية - الصنف اللغوي"}, {"answer": 1, "explain": "«قال» فعل حدث وانتهى، فهو فعل ماض.", "options": ["مضارع", "ماض", "أمر", "مستقبل"], "q": "نوع الفعل (قال):", "section": "الوظيفة النحوية - الصنف اللغوي"}, {"answer": 2, "explain": "سألنا: ماذا باع التاجر؟ الجواب: القماش، فهو المفعول به.", "options": ["باع", "التاجر", "القماش", "قليل"], "q": "(باع التاجر القماش بثمن قليل) المفعول به في الجملة السابقة هو:", "section": "الوظيفة النحوية - الصنف اللغوي"}, {"answer": 1, "explain": "«الأسرة» هي التي قامت بالعودة، فهي فاعل مرفوع بالضمة.", "options": ["مبتدأ مرفوع وعلامة رفعه الضمة الظاهرة على آخره", "فاعل مرفوع وعلامة رفعه الضمة الظاهرة على آخره", "مفعول به منصوب وعلامة نصبه الفتحة الظاهرة على آخره", "اسم مجرور وعلامة جره الكسرة الظاهرة على آخره"], "q": "(عادت الأسرة إلى المنزل) أكمل الإعراب: الأسرة:", "section": "الوظيفة النحوية - الصنف اللغوي"}, {"answer": 0, "explain": "الجملة الفعلية تبدأ بفعل، فنقول: اجتهد الطالب.", "options": ["اجتهد الطالب", "الطالب المجتهد ناجح", "طالب مجتهد في دروسه", "المجتهد هو الطالب"], "q": "حوّل الجملة من اسمية إلى فعلية: «الطالب مجتهد».", "section": "الوظيفة النحوية - الصنف اللغوي"}, {"answer": 2, "explain": "الجملة الاسمية تبدأ باسم، فنقول: العصافير مغردة.", "options": ["غردت العصافير فوق الشجرة", "يغرد العصفور صباحا", "العصافير مغردة", "غرّد يا عصفور"], "q": "حوّل الجملة من فعلية إلى اسمية: «غردت العصافير».", "section": "الوظيفة النحوية - الصنف اللغوي"}, {"answer": 3, "explain": "«أحسن» فعل أمر يطلب به الإحسان إلى الفقراء.", "options": ["يحسن أخي إلى الفقراء", "أحسنَ أخي إلى الفقراء", "لا تحسن إلى الفقراء يا أخي", "أحسن يا أخي إلى الفقراء"], "q": "استخدم فعل الأمر لتطلب من أخيك الإحسان إلى الفقراء:", "section": "الوظيفة النحوية - الصنف اللغوي"}, {"answer": 1, "explain": "همزة أول الكلمة نوعان: همزة وصل وهمزة قطع.", "options": ["مد", "وصل", "استفهام", "نداء"], "q": "أكمل الفراغ التالي: الهمزة في أول الكلمة نوعان: ١- همزة ........", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 0, "explain": "النوع الثاني من همزة أول الكلمة هو همزة القطع.", "options": ["قطع", "مد", "استفهام", "نداء"], "q": "أكمل الفراغ التالي: الهمزة في أول الكلمة نوعان: ١- همزة وصل، ٢- همزة ........", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 2, "explain": "إذا كان ما قبل الهمزة المتطرفة مكسورا كتبت على نبرة، مثل: شاطئ.", "options": ["صواب", "خطأ؛ تكتب على ألف", "خطأ؛ تكتب على نبرة (ياء)", "خطأ؛ تكتب على السطر دائما"], "q": "ضع كلمة صواب أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة الخاطئة: «تكتب الهمزة المتطرفة على واو إذا كان ما قبلها مكسورا».", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 3, "explain": "الكلمات الثلاث تنتهي بتاء مربوطة (ة).", "options": ["بعضها فقط بتاء مربوطة", "ختمت بتاء مفتوحة", "خطأ", "صواب"], "q": "ضع كلمة صواب أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة الخاطئة: «(الحديقة - سيارة - كبيرة) الكلمات السابقة ختمت بتاء مربوطة».", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 1, "explain": "«الرحمن» حذفت الألف من وسطها في الكتابة.", "options": ["الكريم", "الرحمن", "القوي", "الخالق"], "q": "(الله هو ........ الرحيم) أكمل بكلمة حذفت الألف من وسطها:", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 1, "explain": "عند وصل الحروف تكتب الكلمة: جزء، وهمزتها متطرفة على السطر.", "options": ["جزأ", "جزء", "ج ز ء", "جزءا"], "q": "اكتب حروف هذه الكلمة متصلة (جـ ـز ء):", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 2, "explain": "الصواب «واسعة» بالتاء المربوطة لأنها صفة مؤنثة.", "options": ["واسعتن", "واسعته", "واسعة", "واسعت"], "q": "صحح ما بين الأقواس: حديقة المنزل (واسعت)", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 0, "explain": "هذه هي كتابة الجملة المملاة كما في نموذج الإجابة، ولاحظ همزة «إخلاصا» وتنوينها.", "options": ["يذهب المسلم إلى بيوت الله ليؤدي الصلاة في وقتها مع المسلمين إخلاصا لربه", "يذهب المسلم إلا بيوت الله ليؤدي الصلات في وقتها مع المسلمين إخلاصا لربه", "يذهب المسلم إلى بيوت الله ليؤدي الصلاة في وقتها مع المسلمين اخلاصا لربه", "يذهب المسلم إلى بيوت الله ليؤدي الصلاة في وقتها مع المسلمين إخلاصن لربه"], "q": "اكتب ما يملى عليك: اختر الكتابة الصحيحة للجملة المملاة:", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 1, "explain": "حرفا الباء والدال يكتبان مرتكزين على السطر في خط النسخ.", "options": ["خطأ", "صواب", "الباء فقط", "الدال فقط"], "q": "ضع كلمة صواب أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة الخاطئة: «في خط النسخ من الحروف التي تكتب مرتكزة على السطر الباء والدال».", "section": "الرسم الكتابي"}, {"answer": 1, "explain": "هذه الحروف لا تنزل عن السطر في خط النسخ، فالعبارة خاطئة.", "options": ["صواب", "خطأ", "الطاء فقط نازلة", "الكاف فقط نازلة"], "q": "ضع كلمة صواب أمام العبارة الصحيحة وكلمة (خطأ) أمام العبارة الخاطئة: «تكتب الحروف (ط - ف - ك) نازلة عن السطر».", "section": "الرسم الكتابي"}]};
+var QUESTIONS = DATA.questions;
+var PASSAGE = DATA.passage;
+var LETTERS = ['أ','ب','ج','د'];
+
+var queue = [];        // indices into QUESTIONS for the current run
+var pos = 0;           // position in queue
+var chosen = {};       // question index -> chosen option (current run)
+var mode = 'full';     // 'full' | 'retry'
+var answered = false;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+                  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function show(view){
+  ['view-start','view-quiz','view-result'].forEach(function(v){
+    $(v).hidden = (v !== view);
+  });
+  window.scrollTo(0,0);
+}
+function sectionCounts(indices){
+  var map = {}, order = [];
+  indices.forEach(function(i){
+    var s = QUESTIONS[i].section;
+    if(!map[s]){ map[s] = {total:0, correct:0}; order.push(s); }
+    map[s].total++;
+    if(chosen[i] === QUESTIONS[i].answer) map[s].correct++;
+  });
+  return order.map(function(s){ return {name:s, total:map[s].total, correct:map[s].correct}; });
+}
+
+/* start screen section list */
+(function(){
+  var counts = sectionCounts(QUESTIONS.map(function(_,i){ return i; }));
+  $('section-list').innerHTML = counts.map(function(s){
+    return '<div class="sec-row"><span>' + esc(s.name) + '</span>' +
+           '<span class="n">' + s.total + ' أسئلة</span></div>';
+  }).join('');
+})();
+
+function startRun(indices, runMode){
+  queue = indices.slice();
+  pos = 0;
+  chosen = {};
+  mode = runMode;
+  show('view-quiz');
+  renderQuestion();
+}
+
+function correctSoFar(){
+  return queue.filter(function(i){ return chosen[i] === QUESTIONS[i].answer; }).length;
+}
+
+function renderQuestion(){
+  answered = false;
+  var qi = queue[pos];
+  var q = QUESTIONS[qi];
+  $('q-count').textContent = 'السؤال ' + (pos+1) + ' من ' + queue.length +
+    (mode === 'retry' ? ' · تدريب الأخطاء' : '');
+  $('q-score').textContent = 'الصحيحة: ' + correctSoFar();
+  $('q-bar').style.width = (Object.keys(chosen).length / queue.length * 100) + '%';
+  $('q-section').textContent = q.section;
+
+  var isReading = q.section === 'الفهم القرائي';
+  $('q-passage').hidden = !isReading;
+  if(isReading){
+    $('q-passage-text').textContent = PASSAGE;
+    $('q-passage').open = (pos === 0);
+  }
+
+  $('q-text').textContent = q.q;
+  $('q-feedback').hidden = true;
+  $('btn-next').hidden = true;
+
+  var box = $('q-options');
+  box.innerHTML = '';
+  q.options.forEach(function(opt, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span>' + esc(opt) + '</span>';
+    b.addEventListener('click', function(){ choose(i); });
+    box.appendChild(b);
+  });
+}
+
+function choose(i){
+  if(answered) return;
+  answered = true;
+  var qi = queue[pos];
+  var q = QUESTIONS[qi];
+  chosen[qi] = i;
+  var isRight = i === q.answer;
+
+  var opts = $('q-options').children;
+  for(var k = 0; k < opts.length; k++){
+    opts[k].disabled = true;
+    if(k === q.answer) opts[k].classList.add('correct');
+    else if(k === i) opts[k].classList.add('wrong');
+    else opts[k].classList.add('dim');
+  }
+
+  var fb = $('q-feedback');
+  fb.hidden = false;
+  fb.className = 'feedback ' + (isRight ? 'ok' : 'bad');
+  fb.innerHTML =
+    '<p class="verdict">' + (isRight ? 'أحسنت! إجابة صحيحة ✓' : 'إجابة غير صحيحة ✗') + '</p>' +
+    (isRight ? '' : '<p>الإجابة الصحيحة: <b>' + esc(q.options[q.answer]) + '</b></p>') +
+    '<p>' + esc(q.explain) + '</p>';
+
+  $('q-score').textContent = 'الصحيحة: ' + correctSoFar();
+  $('q-bar').style.width = (Object.keys(chosen).length / queue.length * 100) + '%';
+
+  var next = $('btn-next');
+  next.hidden = false;
+  next.textContent = (pos === queue.length - 1) ? 'عرض النتيجة' : 'السؤال التالي';
+  next.focus({preventScroll:true});
+}
+
+function finish(){
+  var total = queue.length;
+  var correct = correctSoFar();
+  var pct = total ? Math.round(correct / total * 100) : 0;
+  var wrong = queue.filter(function(i){ return chosen[i] !== QUESTIONS[i].answer; });
+
+  $('r-ring').style.setProperty('--p', pct);
+  $('r-pct').textContent = pct + '٪';
+  $('r-frac').textContent = correct + ' من ' + total;
+  $('r-title').textContent = mode === 'retry' ? 'نتيجة تدريب الأخطاء' : 'نتيجتك في الاختبار';
+  $('r-msg').textContent =
+    pct === 100 ? 'ممتاز! أجبت عن كل الأسئلة إجابة صحيحة.' :
+    pct >= 85 ? 'رائع! مستواك قوي، راجع أخطاءك القليلة لتصل إلى الكمال.' :
+    pct >= 70 ? 'جيد! راجع أخطاءك بالأسفل ثم تدرّب عليها وحدها.' :
+    pct >= 50 ? 'بداية طيبة. راجع شرح كل خطأ، ثم أعد تدريب الأخطاء فقط.' :
+                'لا بأس، التدريب يصنع التفوق. راجع الأخطاء وشرحها ثم حاول من جديد.';
+
+  $('r-sections').innerHTML = sectionCounts(queue).map(function(s){
+    var p = Math.round(s.correct / s.total * 100);
+    return '<div class="sec-score"><div class="row"><span>' + esc(s.name) + '</span>' +
+           '<span>' + s.correct + ' من ' + s.total + '</span></div>' +
+           '<div class="bar"><div style="width:' + p + '%"></div></div></div>';
+  }).join('');
+
+  $('r-errors-title').textContent = wrong.length
+    ? 'مراجعة الأخطاء (' + wrong.length + ')'
+    : 'مراجعة الأخطاء';
+  $('r-errors').innerHTML = wrong.length ? wrong.map(function(i){
+    var q = QUESTIONS[i];
+    return '<div class="err-card">' +
+      '<span class="sec-chip">' + esc(q.section) + '</span>' +
+      '<p class="q">' + esc(q.q) + '</p>' +
+      '<p class="yours">إجابتك: ' + esc(q.options[chosen[i]]) + ' ✗</p>' +
+      '<p class="right">الإجابة الصحيحة: ' + esc(q.options[q.answer]) + ' ✓</p>' +
+      '<p class="why">' + esc(q.explain) + '</p></div>';
+  }).join('') : '<p class="all-good">لا توجد أخطاء — أحسنت! 🎉</p>';
+
+  var actions = $('r-actions');
+  actions.innerHTML = '';
+  if(wrong.length){
+    var b1 = document.createElement('button');
+    b1.type = 'button'; b1.className = 'btn gold';
+    b1.textContent = 'تدرّب على الأخطاء فقط (' + wrong.length + ')';
+    b1.addEventListener('click', function(){ startRun(wrong, 'retry'); });
+    actions.appendChild(b1);
+  }
+  var b2 = document.createElement('button');
+  b2.type = 'button'; b2.className = 'btn' + (wrong.length ? ' secondary' : '');
+  b2.textContent = 'إعادة الاختبار كاملًا (33 سؤالًا)';
+  b2.addEventListener('click', function(){
+    startRun(QUESTIONS.map(function(_,i){ return i; }), 'full');
+  });
+  actions.appendChild(b2);
+
+  show('view-result');
+}
+
+$('btn-start').addEventListener('click', function(){
+  startRun(QUESTIONS.map(function(_,i){ return i; }), 'full');
+});
+$('btn-next').addEventListener('click', function(){
+  if(pos === queue.length - 1) finish();
+  else { pos++; renderQuestion(); window.scrollTo(0,0); }
+});
+$('btn-quit').addEventListener('click', function(){ show('view-start'); });
+</script>
+</body>
+</html>

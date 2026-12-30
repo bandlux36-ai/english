@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>اختبار إنجليزي سادس الفصل الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  button,input{font:inherit}
+  button{min-height:2.75rem;cursor:pointer}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#e8f0ee; --sheet:#fffdf7; --ink:#17302e; --muted:#5c7370; --line:#d8e2de;
+    --teal:#0b6e63; --teal-d:#084f47; --teal-soft:#e0f0ec; --amber:#e8a020; --amber-soft:#fdf0d5;
+    --good:#178a4c; --good-bg:#e2f4e8; --bad:#c0392b; --bad-bg:#fbe7e3;
+    --opt:#ffffff; --opt-line:#c9d8d3; --shadow:0 10px 30px rgba(11,60,54,.14);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0d1716; --sheet:#16211f; --ink:#e8f2ef; --muted:#9db5af; --line:#2a3b37;
+      --teal:#2bb39e; --teal-d:#7fd8c6; --teal-soft:#1b322e; --amber:#f0b84a; --amber-soft:#332a14;
+      --good:#4cc983; --good-bg:#173325; --bad:#ff8a7a; --bad-bg:#3a1f1a;
+      --opt:#1c2a27; --opt-line:#33463f; --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Rubik",system-ui,sans-serif;line-height:1.65}
+  .en{font-family:"Rubik","IBM Plex Sans Arabic",sans-serif;direction:ltr;text-align:left}
+  .wrap{max-width:820px;margin:0 auto;padding:14px 14px 40px}
+  .sheet{background:var(--sheet);border:1.5px solid var(--ink);border-radius:14px;box-shadow:var(--shadow);
+    padding:18px 18px 26px;margin-top:10px}
+  @media(max-width:560px){.sheet{padding:14px 12px 22px}.wrap{padding:8px 8px 34px}}
+
+  /* exam header table, like the central-exam papers */
+  .exam-head{border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+  .exam-head table{width:100%;border-collapse:collapse;font-size:.92rem}
+  .exam-head td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+  .exam-head td.k{background:var(--teal-soft);font-weight:700;width:18%}
+  .exam-head .title-row td{background:var(--teal);color:#fff;font-weight:700;font-size:1.02rem;padding:9px 10px}
+  @media(prefers-color-scheme:dark){.exam-head .title-row td{color:#06231f}}
+
+  h1{font-size:1.45rem;margin:18px 0 4px;line-height:1.4}
+  .sub{color:var(--muted);margin:0 0 14px}
+  .how{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+  .how span{background:var(--amber-soft);border:1px solid var(--amber);border-radius:999px;
+    padding:4px 14px;font-size:.9rem;font-weight:600}
+  .name-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px}
+  .name-row label{font-weight:700}
+  .name-row input{flex:1;min-width:180px;padding:10px 14px;border:1.5px solid var(--opt-line);
+    border-radius:10px;background:var(--opt);color:var(--ink);font-size:1rem}
+  .models{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.models{grid-template-columns:1fr}}
+  .model-card{text-align:right;background:var(--opt);border:1.5px solid var(--opt-line);border-radius:14px;
+    padding:16px;color:var(--ink);display:block;width:100%}
+  .model-card:hover{border-color:var(--teal)}
+  .model-card .city{font-size:1.25rem;font-weight:700}
+  .model-card .city .en{font-size:.95rem;color:var(--teal);font-weight:600}
+  .model-card .meta{color:var(--muted);font-size:.9rem;margin-top:2px}
+  .model-card .go{display:inline-block;margin-top:10px;background:var(--teal);color:#fff;font-weight:700;
+    border-radius:999px;padding:6px 20px}
+  @media(prefers-color-scheme:dark){.model-card .go{color:#06231f}}
+  .sections-list{margin:18px 0 0;padding:0;list-style:none}
+  .sections-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 4px;border-bottom:1px dashed var(--line)}
+  .sections-list .en{font-weight:600}
+  .note{color:var(--muted);font-size:.92rem;margin-top:14px}
+
+  /* quiz */
+  .topbar{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+  .topbar .spacer{flex:1}
+  .icon-btn{background:var(--opt);border:1.5px solid var(--opt-line);border-radius:999px;
+    width:44px;height:44px;font-size:1.1rem;color:var(--ink);padding:0}
+  .quit{background:none;border:none;color:var(--muted);font-weight:600;padding:8px 6px}
+  .progress{height:12px;background:var(--teal-soft);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));
+    width:0;transition:width .35s ease}
+  .qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.92rem;margin:8px 2px 0;font-weight:600}
+  .sec-head{display:flex;align-items:stretch;gap:0;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin:16px 0 6px}
+  .sec-head .name{flex:1;padding:8px 14px;font-weight:700;font-size:1.08rem;background:var(--teal-soft)}
+  .sec-head .name small{display:block;font-weight:600;color:var(--muted);font-size:.85rem}
+  .sec-head .mark{width:86px;text-align:center;border-inline-start:1.5px solid var(--ink);padding:4px 2px;font-size:.8rem;color:var(--muted)}
+  .sec-head .mark b{display:block;font-size:1.15rem;color:var(--ink);border-top:1px solid var(--line)}
+  .instr{font-weight:600;margin:10px 2px 4px;direction:ltr;text-align:left}
+  .instr .en{display:inline}
+  .passage{background:var(--opt);border:1.5px solid var(--opt-line);border-radius:12px;padding:14px 16px;margin:12px 0}
+  .passage h3{margin:0 0 6px;font-size:1rem;color:var(--teal-d)}
+  .passage p{margin:0 0 8px}
+  .passage p:last-child{margin-bottom:0}
+  .pic{font-size:4.2rem;text-align:center;line-height:1.25;margin:14px 0 2px}
+  .prompt{font-size:1.22rem;font-weight:600;margin:16px 2px 14px;line-height:1.55}
+  .prompt .blank{color:var(--amber);letter-spacing:1px}
+  /* small faint Arabic helper translation under English text */
+  .tr{display:block;direction:rtl;text-align:left;font-family:"IBM Plex Sans Arabic",sans-serif;
+    font-size:.8rem;font-weight:500;color:var(--muted);opacity:.9;line-height:1.55;margin-top:3px}
+  .prompt .tr{font-size:.88rem;margin-top:5px}
+  .instr .tr{margin-top:1px}
+  .opt .opt-text{flex:1;min-width:0}
+  .opt .tr{font-size:.78rem;margin-top:1px}
+  .passage .tr-title{display:inline;font-size:.85rem;color:var(--muted);font-weight:600}
+  .passage .tr-para{direction:rtl;text-align:right;font-family:"IBM Plex Sans Arabic",sans-serif;
+    font-size:.86rem;color:var(--muted);line-height:1.7;margin:-2px 0 10px}
+  .passage .tr-para:last-child{margin-bottom:0}
+  .rev-item .tr{font-size:.8rem}
+  .feedback .tr{display:inline;font-size:.85rem;margin-top:0}
+  .opts{display:grid;gap:10px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  @media(max-width:520px){.opts.two{grid-template-columns:1fr}}
+  .opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--opt);
+    border:1.5px solid var(--opt-line);border-radius:12px;padding:12px 14px;color:var(--ink);
+    font-size:1.08rem;font-weight:500;width:100%}
+  .opt .letter{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--opt-line);
+    display:grid;place-items:center;font-weight:700;font-size:.95rem;color:var(--muted)}
+  .opt:hover:not(:disabled){border-color:var(--teal)}
+  .opt:disabled{cursor:default;opacity:.92}
+  .opt.correct{background:var(--good-bg);border-color:var(--good)}
+  .opt.correct .letter{background:var(--good);border-color:var(--good);color:#fff}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+  .opt.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+  .feedback{margin-top:16px;border-radius:12px;padding:13px 16px;font-weight:600;display:none}
+  .feedback.show{display:block}
+  .feedback.good{background:var(--good-bg);border:1.5px solid var(--good)}
+  .feedback.bad{background:var(--bad-bg);border:1.5px solid var(--bad)}
+  .feedback .why{font-weight:500;margin-top:2px}
+  #quiz{padding-bottom:86px}
+  .next-row{position:fixed;left:50%;transform:translateX(-50%);z-index:20;
+    width:min(788px,calc(100% - 28px));
+    bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:none}
+  .next-row.show{display:block}
+  .big-btn{width:100%;background:var(--teal);color:#fff;border:none;border-radius:14px;
+    padding:15px;font-size:1.12rem;font-weight:700;box-shadow:var(--shadow)}
+  @media(prefers-color-scheme:dark){.big-btn{color:#06231f}}
+  .big-btn.amber{background:var(--amber);color:#3a2703}
+  .big-btn.ghost{background:var(--opt);color:var(--ink);border:1.5px solid var(--opt-line);box-shadow:none}
+
+  /* result */
+  .result{text-align:center}
+  .score-ring{width:168px;height:168px;margin:18px auto 6px;border-radius:50%;
+    display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--teal-soft) 0)}
+  .score-ring .inner{width:132px;height:132px;border-radius:50%;background:var(--sheet);
+    display:grid;place-items:center;align-content:center}
+  .score-ring .num{font-size:2rem;font-weight:700;line-height:1.1}
+  .score-ring .of{color:var(--muted);font-weight:600}
+  .grade{font-size:1.3rem;font-weight:700;margin:8px 0 2px}
+  .result .meta{color:var(--muted)}
+  .breakdown{text-align:right;margin:22px 0 6px}
+  .breakdown h3{margin:0 0 10px}
+  .bd-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:8px 2px;border-bottom:1px dashed var(--line)}
+  .bd-row .bar{grid-column:1/-1;height:9px;background:var(--teal-soft);border-radius:99px;overflow:hidden}
+  .bd-row .bar i{display:block;height:100%;background:var(--teal)}
+  .bd-row .en{font-weight:600}
+  .review{text-align:right;margin-top:22px}
+  .review h3{margin:0 0 10px}
+  .rev-item{border:1.5px solid var(--opt-line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--opt)}
+  .rev-item .sec{color:var(--muted);font-size:.85rem;font-weight:700}
+  .rev-item .q{font-weight:600;margin:2px 0 6px}
+  .rev-item .yours{color:var(--bad);font-weight:600}
+  .rev-item .right{color:var(--good);font-weight:700}
+  .btns{display:grid;gap:10px;margin-top:22px}
+  .hidden{display:none!important}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sheet">
+
+    <!-- ══════════ HOME ══════════ -->
+    <section id="home">
+      <div class="exam-head">
+        <table>
+          <tr><td class="k">المادة</td><td>اللغة الإنجليزية</td><td class="k">الصف</td><td>السادس الابتدائي</td></tr>
+          <tr><td class="k">الفصل</td><td>الأول</td><td class="k">العام</td><td>1447هـ</td></tr>
+          <tr class="title-row"><td colspan="4">اختبار تدريبي بنفس نماذج الاختبارات المركزية — بدون أسئلة كتابية</td></tr>
+        </table>
+      </div>
+
+      <h1>تدرّب على الاختبار المركزي قبل يوم الاختبار</h1>
+      <p class="sub">اختر نموذجًا من النماذج المركزية الحقيقية (جدة، تبوك، عسير، القصيم)، وأجب باللمس فقط: اختيار من متعدد ومطابقة وصح / خطأ. لا توجد كتابة ولا قسم تعبير، وستظهر لك الإجابة الصحيحة فورًا بعد كل سؤال. وتحت كل سؤال وكل إجابة ترجمة عربية بخط صغير تساعدك على الفهم.</p>
+
+      <div class="how">
+        <span>باللمس فقط ✋</span><span>ترجمة عربية صغيرة تحت كل سؤال وإجابة</span><span>تصحيح فوري ✓</span><span>درجة في النهاية</span><span>مراجعة للأخطاء</span>
+      </div>
+
+      <div class="name-row">
+        <label for="studentName">اسم الطالب (اختياري):</label>
+        <input id="studentName" type="text" placeholder="اكتب اسمك هنا" autocomplete="off">
+      </div>
+
+      <div class="models" id="modelCards"></div>
+
+      <ul class="sections-list" aria-label="أقسام الاختبار">
+        <li><span class="en">Q1 · General Questions</span><span>أسئلة عامة ومطابقة</span></li>
+        <li><span class="en">Q2 · Reading Short Sentences</span><span>قراءة جمل قصيرة</span></li>
+        <li><span class="en">Q3 · Grammar</span><span>قواعد</span></li>
+        <li><span class="en">Q4 · Vocabulary</span><span>مفردات</span></li>
+        <li><span class="en">Q5 · Orthography</span><span>إملاء</span></li>
+      </ul>
+      <p class="note">الأسئلة مأخوذة من نماذج الاختبارات المركزية للفصل الأول 1447هـ نفسها، وحُذف منها قسم الكتابة (Guided Composition) وكل سؤال يحتاج كتابة، وحُوّلت بعض الأسئلة الكتابية القصيرة إلى اختيار من متعدد حتى تتدرب باللمس فقط.</p>
+    </section>
+
+    <!-- ══════════ QUIZ ══════════ -->
+    <section id="quiz" class="hidden">
+      <div class="topbar">
+        <button class="quit" id="quitBtn" type="button">✕ إنهاء والعودة</button>
+        <div class="spacer"></div>
+        <span id="timer" class="en" aria-label="الوقت">0:00</span>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="الصوت">🔊</button>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+      <div class="qmeta"><span id="qCount"></span><span id="qScore"></span></div>
+      <div id="qBody"></div>
+      <div class="next-row" id="nextRow">
+        <button class="big-btn" id="nextBtn" type="button">السؤال التالي ←</button>
+      </div>
+    </section>
+
+    <!-- ══════════ RESULT ══════════ -->
+    <section id="result" class="hidden"></section>
+
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ── helpers ─────────────────────────────────────────────── */
+const q = (t,o,a,w,x)=>Object.assign({t:t,o:o,a:a,w:w||""},x||{});
+const TF = ["True ✓","False ✗"];
+
+/* ── passages ────────────────────────────────────────────── */
+const P_LEEN = {title:"Leen and Her Grandmother", text:[
+ "Every Friday, Leen visits her grandmother after school. She loves these visits because her grandmother always cooks a special dish. It is a warm vegetable soup that Leen has loved since she was a little girl.",
+ "One Friday, Leen arrived feeling tired and sad after a <u>long</u> day at school. She forgot her lunch at home. Her grandmother noticed and gave her a big hug. “Don't worry, Leen,” she said. “I made your favorite soup today.” Leen sat at the kitchen table and watched her grandmother stir the pot. The smell of carrots, potatoes, and fresh spices filled the room making Leen feel better. When the soup was ready, her grandmother served it in a new blue bowl. The first spoonful was warm and delicious. After finishing the soup, Leen felt full, happy and calm. She told her grandmother about her day at school.",
+ "“Good food helps the body,” her grandmother said, “but love helps the heart.” Leen smiled, knowing her grandmother was right. From then on, whenever Leen felt tired, she remembered the taste of the warm soup and the love behind it."]};
+const P_RASHID = {title:"Rashid's Hobby", text:[
+ "Rashid is eight years old. He is in grade three. He lives in Abha. His favorite hobby is painting. He likes colors. His father always buys color notebooks for him. Every day, he paints after finishing his homework. Rashid is very happy when he paints. Sometimes, he gives his pictures to his friends. He sits in the garden and draws trees and flowers because nature makes him feel calm and gives him ideas."]};
+const P_AHMED = {title:"Visiting Grandmother", text:[
+ "Ahmed and his sister Nada visit their grandmother every Friday. They like eating breakfast with her in the morning. Ahmed helps her to tidy the house. Then, their grandmother goes to the kitchen to make lunch for them. She cooks delicious soup and chicken. Nada helps her in the kitchen."]};
+
+/* ── models ──────────────────────────────────────────────── */
+const JB = ["A photographer.","It is fruit.","A key.","At a youth center.","On a stage.","To stay healthy.","Jobs."];
+const TB = ["strong materials.","to eat a bit of everything.","smell and taste.","It is an art to make models with paper.","Hello everybody."];
+const AB = ["I am a pilot.","I'm going to move to Riyadh.","My birthday is in October.","I ate fruit.","I want to be a teacher.","The architects.","Yes, I do.","Oven and fridge."];
+const QB = ["I'll get the key.","noisy","photographer","enormous","Vegetables and Fruit.","an architect"];
+const PIC5 = ["🐕","🧘‍♀️","🎨","🍌","👟"];
+const TAB_VOC = ["wifi","umbrella","stadium","rainbow","oven"];
+const TAB_FILL = ["tower","crown","untidy","poor","key"];
+const QAS_PIC = ["origami","honey","ride","screen","phone","layout","stage"];
+
+const MODELS = [
+{ id:"jeddah", city:"جدة", en:"Jeddah", sections:[
+ {en:"Q1 · General Questions", ar:"أسئلة عامة", instr:"Match column A with the correct answer from column B.", qs:[
+   q("Which food group is an apple?", JB, 1, "التفاح من مجموعة الفاكهة: fruit."),
+   q("Why is breakfast important?", JB, 5, "الفطور مهم لنبقى بصحة جيدة: to stay healthy."),
+   q("Where do actors perform plays?", JB, 4, "الممثلون يؤدون المسرحيات على المسرح: on a stage."),
+   q("Who can take professional photos?", JB, 0, "المصور: a photographer."),
+   q("What do people need to unlock a door?", JB, 2, "نحتاج مفتاحًا: a key."),
+   q("Where can children have lots of fun after school?", JB, 3, "في مركز الشباب: at a youth center."),
+   q("What is a popular sport in Saudi Arabia?", ["Football","Cooking","Reading","Sleeping"], 0, "كرة القدم هي الرياضة المشهورة.")
+ ]},
+ {en:"Q2 · Reading Short Sentences", ar:"قراءة", instr:"Read the following text, then answer the questions below.", passages:[P_LEEN], qs:[
+   q("Grandmother's special food is ______.", ["fruit salad","cheese pizza","chicken pasta","vegetable soup"], 3, "في النص: warm vegetable soup.", {p:0}),
+   q("Leen's grandmother says that ______ helps the body.", ["sleeping late","good food","working hard","talking loudly"], 1, "قالت الجدة: Good food helps the body.", {p:0}),
+   q("After eating the soup, Leen felt ______.", ["happy and calm","tired and lazy","angry and bored","hungry and sad"], 0, "شعرت بالسعادة والهدوء بعد الشوربة.", {p:0}),
+   q("Leen ate her soup in a ______ bowl.", ["red","blue","yellow","white"], 1, "في النص: a new blue bowl.", {p:0}),
+   q("The opposite of the word (long) is ______.", ["large","tall","short","big"], 2, "عكس long هو short.", {p:0}),
+   q("True or False: On Wednesdays, Leen visits her grandmother.", TF, 1, "تزورها كل يوم جمعة: Every Friday.", {p:0}),
+   q("True or False: Leen told her grandmother about her day at school.", TF, 0, "نعم، أخبرتها عن يومها في المدرسة.", {p:0})
+ ]},
+ {en:"Q3 · Grammar", ar:"قواعد", instr:"Choose the correct answer.", qs:[
+   q("Ali ______ football on Saturdays.", ["plays","are playing","play","were playing"], 0, "عادة متكررة (on Saturdays) = مضارع بسيط، ومع Ali نضيف s."),
+   q("My friends ______ on a camping trip last week.", ["go","are going","went","goes"], 2, "last week = ماضٍ بسيط: go → went."),
+   q("Omar is a student, ______?", ["hasn't he","isn't he","hadn't he","wasn't he"], 1, "السؤال الذيلي: is → isn't he."),
+   q("My father ______ to Makkah tomorrow to perform Omra.", ["had traveled","was traveling","has traveled","is going to travel"], 3, "خطة مستقبلية (tomorrow): is going to travel."),
+   q("If you ______ red and blue, you get purple.", ["mix","has mixed","mixes","is mixing"], 0, "حقيقة عامة بعد If: مضارع بسيط mix."),
+   q("Rana should ______ on time for the meeting.", ["arrives","arrive","arrived","are arriving"], 1, "بعد should يأتي الفعل الأصلي: arrive."),
+   q("Ahmed ______ start his new job next month.", ["was","is","will","had"], 2, "next month = مستقبل: will start."),
+   q("You had better ______ your hands before eating.", ["has washed","washed","washes","wash"], 3, "بعد had better يأتي الفعل الأصلي: wash."),
+   q("Basma ______ the window right now.", ["clean","cleaned","is cleaning","are cleaning"], 2, "right now = مضارع مستمر: is cleaning."),
+   q("The room is empty. (Make the sentence negative.)", ["The room is not empty.","The room not is empty.","The room empty not.","Is the room empty?"], 0, "النفي بإضافة not بعد is."),
+   q("Order the words: might / tomorrow / rain / It", ["It might rain tomorrow.","Might it rain tomorrow.","Tomorrow rain might it.","Rain it might tomorrow."], 0, "الترتيب الصحيح: It might rain tomorrow.")
+ ]},
+ {en:"Q4 · Vocabulary", ar:"مفردات", instr:"Choose the correct answer.", qs:[
+   q("My brother is a ______. He fixes cars.", ["manager","waiter","mechanic","doctor"], 2, "من يصلح السيارات هو الميكانيكي: mechanic."),
+   q("The movie was shown on a big TV ______.", ["printer","screen","remote","scanner"], 1, "شاشة التلفاز: screen."),
+   q("My mother bakes the cake in a hot ______.", ["blender","fridge","oven","freezer"], 2, "نخبز الكيك في الفرن: oven."),
+   q("I need the ______ password, so I can use the internet.", ["Wi-Fi","radio","clock","heater"], 0, "كلمة مرور الواي فاي للإنترنت."),
+   q("The children had a ______ time at the game; it was really fun.", ["horrible","bad","wonderful","boring"], 2, "وقت رائع وممتع: wonderful."),
+   q("The businessman works in a tiny ______.", ["office","park","museum","forest"], 0, "رجل الأعمال يعمل في مكتب: office."),
+   q("Be quiet! You are too ______.", ["shy","calm","noisy","silent"], 2, "مزعج: noisy."),
+   q("Mr. Khaled is a ______. He reports the daily news on the radio.", ["journalist","dentist","cyclist","teacher"], 0, "من ينقل الأخبار هو الصحفي: journalist."),
+   q("Please ______ the tomatoes for the salad.", ["cut","roll","break","whip"], 0, "نقطّع الطماطم للسلطة: cut."),
+   q("I like my coffee with ______.", ["oil","salt","flour","honey"], 3, "القهوة مع العسل: honey."),
+   q("The stadium is ______. It can take up to 50,000 people.", ["small","bright","dark","enormous"], 3, "ملعب يتسع لخمسين ألفًا = ضخم: enormous."),
+   q("Sara put her toys on the top ______.", ["shelf","corner","wall","lamp"], 0, "الرف العلوي: shelf."),
+   q("Choose the correct sentence using the word (cookies):", ["I like cookies.","Cookies likes I.","I cookies like sweet.","Like I cookies."], 0, "الجملة الصحيحة: I like cookies.")
+ ]},
+ {en:"Q5 · Orthography", ar:"إملاء", instr:"Choose the correct spelling.", qs:[
+   q("Nada is making a ______ call.", ["foon","phone","phon","fone"], 1, "الهاتف: phone."),
+   q("My hair is ______. I need to brush it.", ["micy","mesy","messy","messi"], 2, "شعر غير مرتب: messy."),
+   q("The guest is waiting at the ______ door.", ["vront","front","fronte","froant"], 1, "الباب الأمامي: front door."),
+   q("We went for a ______ in the car.", ["ryde","ride","riyd","rayd"], 1, "نزهة بالسيارة: ride."),
+   q("The ______ melts in the pan.", ["butter","buttir","buter","putir"], 0, "الزبدة: butter."),
+   q("My uncle is a bus ______.", ["drifer","dryver","draiver","driver"], 3, "سائق: driver."),
+   q("Choose the missing letter: My neighbors are frien__ly.", ["d","b","p","s"], 0, "friendly = ودودون."),
+   q("Choose the missing letters: Fatmah has a rec__pe notebook.", ["a","i","o","u"], 1, "recipe = وصفة."),
+   q("Choose the missing letter: The pil__t flew the plane safely.", ["a","e","o","u"], 2, "pilot = طيار."),
+   q("Choose the missing letter: A banana is my favorite s__ack.", ["m","n","p","t"], 1, "snack = وجبة خفيفة.")
+ ]}
+]},
+{ id:"tabuk", city:"تبوك", en:"Tabuk", sections:[
+ {en:"Q1 · General Questions", ar:"أسئلة عامة", instr:"Answer the following questions, then match.", qs:[
+   q("What time do you wake up every morning?", ["6 a.m.","March","At school","By bus"], 0, "سؤال عن الوقت، والجواب وقت: 6 a.m."),
+   q("What is your birthday month?", ["March","Monday","Morning","Milk"], 0, "March شهر من شهور السنة."),
+   q("Two parts of a house are ______ and ______.", ["upstairs / downstairs","apple / banana","doctor / pilot","Monday / Friday"], 0, "الطابق العلوي والسفلي من أجزاء البيت."),
+   q("Balanced diet means ______", TB, 1, "الغذاء المتوازن: أن تأكل قليلًا من كل شيء."),
+   q("Two senses we use with food are ______", TB, 2, "حاستا الشم والتذوق: smell and taste."),
+   q("What is Origami?", TB, 3, "الأوريغامي فن صنع نماذج بالورق."),
+   q("To build houses we need ______", TB, 0, "لبناء البيوت نحتاج مواد قوية: strong materials.")
+ ]},
+ {en:"Q2 · Reading Short Sentences", ar:"قراءة", instr:"Choose the suitable sentence according to the picture, then match the sentences with the right pictures.", qs:[
+   q("Choose the suitable sentence according to the picture:", ["She goes to school by bus.","She falls asleep."], 0, "الصورة: فتاة تذهب للمدرسة بالحافلة.", {pic:"👧🚌"}),
+   q("Choose the suitable sentence according to the picture:", ["He is writing.","It is frightening."], 1, "الصورة: ولد خائف من عنكبوت = مخيف.", {pic:"😱🕷️"}),
+   q("Choose the suitable sentence according to the picture:", ["She eats pancakes.","She talks on the phone."], 0, "الصورة: فتاة تأكل الفطائر.", {pic:"👧🥞"}),
+   q("Match the sentence with the right picture: She cuts a banana.", PIC5, 3, "الموز المقطع 🍌."),
+   q("Match the sentence with the right picture: He paints the wall.", PIC5, 2, "دهان الجدار 🎨."),
+   q("Match the sentence with the right picture: Sara does an exercise.", PIC5, 1, "ممارسة الرياضة 🧘‍♀️."),
+   q("Match the sentence with the right picture: The dog corners him.", PIC5, 0, "الكلب يحاصره 🐕.")
+ ]},
+ {en:"Q3 · Grammar", ar:"قواعد", instr:"Choose the correct answer.", qs:[
+   q("How ______ was your vacation?", ["long","much","many"], 0, "السؤال عن المدة: How long."),
+   q("Ahmad ______ a computer game yesterday.", ["win","won","wins"], 1, "yesterday = ماضٍ: win → won."),
+   q("Who is the ______ teacher you know?", ["good","better","best"], 2, "الأفضل على الإطلاق: the best."),
+   q("Last week, my mom ______ kabsa.", ["cooked","cooks","cook"], 0, "last week = ماضٍ بسيط: cooked."),
+   q("You put on weight if you ______ too much.", ["eats","eat","eating"], 1, "بعد if مع you: eat."),
+   q("She is going to ______ her room this night.", ["cleaned","clean","cleaning"], 1, "بعد going to يأتي الفعل الأصلي: clean."),
+   q("Last night, they (are) at home. — Put the verb in the correct form:", ["are","were","is","was"], 1, "last night مع they: were."),
+   q("Will she draw a picture? Yes, ______.", ["she will","she does","she is","she did"], 0, "الجواب القصير عن Will: Yes, she will."),
+   q("It is not an office, ______?", ["is it","isn't it","does it","was it"], 0, "الجملة منفية، فالسؤال الذيلي مثبت: is it?"),
+   q("Rearrange the sentence: drink / You / water / had better", ["You had better drink water.","Drink you had better water.","Water had better you drink.","Had better drink you water."], 0, "You had better drink water.")
+ ]},
+ {en:"Q4 · Vocabulary", ar:"مفردات", instr:"Choose the correct word for the picture, then fill in the blanks.", qs:[
+   q("What is this picture?", TAB_VOC, 3, "قوس قزح: rainbow.", {pic:"🌈"}),
+   q("What is this picture?", TAB_VOC, 4, "الفرن: oven.", {pic:"🔥🍞"}),
+   q("What is this picture?", TAB_VOC, 0, "الواي فاي: wifi.", {pic:"📶"}),
+   q("What is this picture?", TAB_VOC, 2, "الملعب: stadium.", {pic:"🏟️"}),
+   q("Put (✓) or (✗): Honey", TF, 0, "الصورة عسل فعلًا: ✓.", {pic:"🍯🐝"}),
+   q("Put (✓) or (✗): calendar", TF, 1, "الصورة هاتف وليست تقويمًا: ✗.", {pic:"📱"}),
+   q("You need a ______ to open the door.", TAB_FILL, 4, "نحتاج مفتاحًا: key."),
+   q("My hair is ______, I need to brush it.", TAB_FILL, 2, "شعر غير مرتب: untidy."),
+   q("Jeddah ______ is more than 1,000 meters tall.", TAB_FILL, 0, "برج جدة: Jeddah Tower."),
+   q("The opposite of rich is ______.", TAB_FILL, 3, "عكس غني: فقير poor.")
+ ]},
+ {en:"Q5 · Orthography", ar:"إملاء", instr:"Choose the missing letter and the correct spelling.", qs:[
+   q("Choose the missing letter: ca__era", ["m","n","p","b"], 0, "camera = كاميرا.", {pic:"📷"}),
+   q("Choose the missing letter: carr__t", ["a","e","o","u"], 2, "carrot = جزر.", {pic:"🥕"}),
+   q("Choose the missing letter: ro__ot", ["b","d","p","q"], 0, "robot = روبوت.", {pic:"🤖"}),
+   q("Choose the missing letter: so__p", ["a","e","i","o"], 0, "soap = صابون.", {pic:"🧼"}),
+   q("Circle the correct letter: spo__t", ["e","r","j","m"], 1, "sport = رياضة."),
+   q("Circle the correct letter: butt__r", ["e","k","n","f"], 0, "butter = زبدة."),
+   q("Circle the correct letter: su__ar", ["h","a","g","w"], 2, "sugar = سكر."),
+   q("Circle the correct letter: she__f", ["l","t","b","h"], 0, "shelf = رف."),
+   q("Choose the correct spelling: (🔔)", ["lbel","bell","lleb"], 1, "الجرس: bell."),
+   q("Choose the correct spelling: (سجادة صغيرة)", ["mat","tam","atm"], 0, "سجادة صغيرة: mat.")
+ ]}
+]},
+{ id:"asir", city:"عسير", en:"Asir", sections:[
+ {en:"Q1 · General Questions", ar:"أسئلة عامة", instr:"Read, then choose the correct answer for each question.", qs:[
+   q("Do you have personal interest?", AB, 6, "الجواب: Yes, I do."),
+   q("What did you eat?", AB, 3, "أكلت فاكهة: I ate fruit."),
+   q("Who designs the kitchen?", AB, 5, "المهندسون المعماريون: The architects."),
+   q("What might you find in a kitchen?", AB, 7, "في المطبخ: فرن وثلاجة."),
+   q("What do you want to be when you grow up?", AB, 4, "أريد أن أصبح معلمًا."),
+   q("Where are you going to move?", AB, 1, "سأنتقل إلى الرياض."),
+   q("Which month is your birthday in?", AB, 2, "عيد ميلادي في أكتوبر.")
+ ]},
+ {en:"Q2 · Reading Short Sentences", ar:"قراءة", instr:"Read the passages to answer the questions.", passages:[P_RASHID,P_AHMED], qs:[
+   q("The best title of this passage is:", ["Rashid's Hobby","Rashid's School","Rashid's Brother","Rashid's Father"], 0, "النص عن هواية راشد: الرسم.", {p:0}),
+   q("Rashid's father always buys color ______ for him.", ["friends","car","notebooks","pen"], 2, "يشتري له دفاتر ملونة.", {p:0}),
+   q("Rashid is ______ years old.", ["six","eight","ten","five"], 1, "عمره ثماني سنوات.", {p:0}),
+   q("He sits in the garden to draw ______.", ["food and drink","animals","trees and flowers","people"], 2, "يرسم الأشجار والزهور.", {p:0}),
+   q("True or False: The best title of this passage is “Our Father”.", TF, 1, "النص عن زيارة الجدة، لا عن الأب.", {p:1}),
+   q("True or False: Ahmed and his sister Nada visit their grandfather every Sunday.", TF, 1, "يزوران جدتهما كل يوم جمعة.", {p:1}),
+   q("True or False: Ahmed helps his grandmother to tidy the house.", TF, 0, "نعم، يساعدها في ترتيب البيت.", {p:1})
+ ]},
+ {en:"Q3 · Grammar", ar:"قواعد", instr:"Choose the correct answer.", qs:[
+   q("He usually ______ pizza on Fridays.", ["eat","ate","eats","eating"], 2, "usually مع He: eats."),
+   q("I ______ go to school yesterday.", ["doesn't","am","don't","didn't"], 3, "yesterday = ماضٍ منفي: didn't."),
+   q("She is ______ come to my house.", ["will","won't","going to","might"], 2, "بعد is: going to."),
+   q("She doesn't like coffee, ______?", ["does she","doesn't she","don't she","do she"], 0, "الجملة منفية، فالسؤال الذيلي مثبت: does she?"),
+   q("Add sugar if you ______ a sweet snack.", ["want","wants","wanted","wanting"], 0, "بعد if مع you: want."),
+   q("He is ______ student.", ["the tallest","tallest","taller","taller than"], 0, "الأطول: the tallest."),
+   q("______ books do you have?", ["How many","How far","How much","How long"], 0, "books معدودة: How many.")
+ ]},
+ {en:"Q4 · Vocabulary", ar:"مفردات", instr:"Match the picture with its meaning, then choose the opposite.", qs:[
+   q("Match the picture with its meaning:", ["Camera","Parents","Balloons","Trash can"], 0, "كاميرا: camera.", {pic:"📷"}),
+   q("Match the picture with its meaning:", ["Parents","Trash can","Camera","Balloons"], 1, "سلة مهملات: trash can.", {pic:"🗑️"}),
+   q("Match the picture with its meaning:", ["Chicken","Pizza","Fish","Spider"], 1, "بيتزا: pizza.", {pic:"🍕"}),
+   q("Match the picture with its meaning:", ["Plane","Bike","Bus","Train"], 2, "حافلة: bus.", {pic:"🚌"}),
+   q("Choose the opposite of: Fun", ["Boring","Come","Leave","Go"], 0, "عكس ممتع: ممل boring."),
+   q("Choose the opposite of: Healthy", ["Come","Unhealthy","Boring","Finish"], 1, "عكس صحي: غير صحي unhealthy."),
+   q("Choose the opposite of: Slow", ["Fast","Go","Unhealthy","Leave"], 0, "عكس بطيء: سريع fast.")
+ ]},
+ {en:"Q5 · Orthography", ar:"إملاء", instr:"Which word is spelled correctly?", qs:[
+   q("Which word is spelled correctly?", ["strong","sotrng","setrong","stronge"], 0, "قوي: strong."),
+   q("Which word is spelled correctly?", ["parrot","barrot","parot","parwt"], 0, "ببغاء: parrot."),
+   q("Which word is spelled correctly?", ["rbbit","rabbit","raebbit","rabbt"], 1, "أرنب: rabbit."),
+   q("Which word is spelled correctly?", ["unknd","unkndi","unkind","onkind"], 2, "غير لطيف: unkind."),
+   q("Which word is spelled correctly?", ["itrview","intrvew","interview","intreviw"], 2, "مقابلة: interview.")
+ ]}
+]},
+{ id:"qassim", city:"القصيم", en:"Qassim", sections:[
+ {en:"Q1 · General Questions", ar:"أسئلة عامة", instr:"Choose the correct answer for each question.", qs:[
+   q("What's your favorite food?", ["My favorite food is pasta.","I am pasta.","Pasta is my name.","I live in pasta."], 0, "طعامي المفضل هو الباستا."),
+   q("Name two parts of a house.", ["basement – bedroom","apple – banana","Monday – Friday","doctor – pilot"], 0, "القبو وغرفة النوم من أجزاء البيت."),
+   q("Do you like to join an activity at the youth center?", ["Yes, I do.","Yes, I am.","Yes, it is.","Yes, he does."], 0, "الجواب القصير: Yes, I do."),
+   q("What's your dream job?", ["I like to be a doctor.","I am a dream.","My job is sleeping.","Doctor is a house."], 0, "وظيفة أحلامي أن أصبح طبيبًا."),
+   q("Do you exercise regularly?", ["Yes, I do.","Yes, I am.","Yes, it does.","Yes, she do."], 0, "الجواب القصير: Yes, I do."),
+   q("We have many senses that we use in cooking like ______ and ______.", ["smell / taste","see / run","eat / sleep","read / write"], 0, "حاستا الشم والتذوق في الطبخ."),
+   q("They're working in the airport: flight attendant and ______.", ["pilot","mechanic","waiter","journalist"], 0, "في المطار: مضيف طيران وطيار."),
+   q("Turn on the ______ next to the radio.", ["wi-fi","oven","shelf","key"], 0, "شغّل الواي فاي بجانب الراديو.")
+ ]},
+ {en:"Q2 · Reading Short Sentences", ar:"قراءة", instr:"Match, then rearrange the sentences.", qs:[
+   q("Match: takes professional photos →", QB, 2, "المصور يلتقط صورًا احترافية."),
+   q("Match: The most important food groups are →", QB, 4, "أهم مجموعات الغذاء: الخضار والفاكهة."),
+   q("Match: The gate is locked! →", QB, 0, "سأحضر المفتاح: I'll get the key."),
+   q("Match: He designs the houses →", QB, 5, "المهندس المعماري يصمم البيوت."),
+   q("Match: describe a loud place →", QB, 1, "مكان صاخب: noisy."),
+   q("Rearrange: sports / do you / What / ? / like", ["What sports do you like?","Do you what sports like?","Like what sports do you?","Sports what do you like?"], 0, "What sports do you like?"),
+   q("Rearrange: planes / . / may not / fly / He", ["He may not fly planes.","Planes may not fly he.","Fly he may not planes.","May not he planes fly."], 0, "He may not fly planes.")
+ ]},
+ {en:"Q3 · Grammar", ar:"قواعد", instr:"Choose the correct answer.", qs:[
+   q("We ______ a nice movie last week.", ["watch","watched","watching"], 1, "last week = ماضٍ بسيط: watched."),
+   q("______ books do you have?", ["How long","How many","How much"], 1, "books معدودة: How many."),
+   q("Don't worry, I ______ call for help.", ["would","couldn't","will"], 2, "سأتصل طلبًا للمساعدة: will."),
+   q("What ______ to do in the future?", ["are you going","may","might"], 0, "What are you going to do…?"),
+   q("They're students, ______?", ["isn't they","aren't you","aren't they"], 2, "السؤال الذيلي: aren't they?"),
+   q("You should ______ the cake in the oven.", ["baked","bake","baking"], 1, "بعد should يأتي الفعل الأصلي: bake."),
+   q("My team ______ last Saturday.", ["won","win","will win"], 0, "last Saturday = ماضٍ: won."),
+   q("You ______ eat fast food.", ["should","had better not","may"], 1, "الأفضل ألا تأكل وجبات سريعة: had better not."),
+   q("Ali is the (tall) student in the class. — Correct form:", ["tall","taller","tallest","more tall"], 2, "الأطول في الفصل: the tallest."),
+   q("Give the opposite of: Friendly", ["unfriendly","friendlier","friends","friendship"], 0, "عكس ودود: غير ودود unfriendly."),
+   q("Are they cooking dinner right now?", ["Yes, they are.","No, they is.","Yes, they do.","No, they doesn't."], 0, "الجواب القصير: Yes, they are.")
+ ]},
+ {en:"Q4 · Vocabulary", ar:"مفردات", instr:"Match the pictures with the correct words, then choose the right answer.", qs:[
+   q("Match the picture with the correct word:", QAS_PIC, 6, "المسرح: stage.", {pic:"🎭"}),
+   q("Match the picture with the correct word:", QAS_PIC, 4, "الهاتف: phone.", {pic:"📱"}),
+   q("Match the picture with the correct word:", QAS_PIC, 1, "العسل: honey.", {pic:"🍯"}),
+   q("Match the picture with the correct word:", QAS_PIC, 3, "الشاشة: screen.", {pic:"🖥️"}),
+   q("Match the picture with the correct word:", QAS_PIC, 0, "فن طي الورق: origami.", {pic:"🦢"}),
+   q("Match the picture with the correct word:", QAS_PIC, 2, "يركب الدراجة: ride.", {pic:"🚲"}),
+   q("My cake is too ______.", ["long","badly","sweet"], 2, "الكيك حلو جدًا: sweet."),
+   q("The book is on the top ______.", ["corner","shelf","front"], 1, "على الرف العلوي: shelf."),
+   q("Rock climbing is an ______ activity.", ["amazing","enjoy","happy"], 0, "تسلق الصخور نشاط مدهش: amazing."),
+   q("The horror movie is a ______ movie!", ["bored","tired","frightening"], 2, "فيلم الرعب مخيف: frightening.")
+ ]},
+ {en:"Q5 · Orthography", ar:"إملاء", instr:"Choose the correct spelling and the missing letter.", qs:[
+   q("Choose the correct spelling:", ["tiry","tidy","tify"], 1, "مرتب: tidy."),
+   q("Choose the correct spelling:", ["meeting","meeding","meebing"], 0, "اجتماع: meeting."),
+   q("Choose the correct spelling:", ["suder","suyer","sugar"], 2, "سكر: sugar."),
+   q("Choose the correct spelling:", ["horridle","horrible","horrifle"], 1, "فظيع: horrible."),
+   q("Choose the missing letter: mes_y", ["s","d","f","k"], 0, "messy = غير مرتب."),
+   q("Choose the missing letter: fri_ge", ["m","d","p","c"], 1, "fridge = ثلاجة."),
+   q("Choose the missing letter: of_ice", ["s","k","f","d"], 2, "office = مكتب."),
+   q("Choose the missing letter: em_ty", ["c","m","s","p"], 3, "empty = فارغ."),
+   q("Choose the missing letter: luc_y", ["d","k","f","p"], 1, "lucky = محظوظ."),
+   q("Choose the missing letter: rec_pe", ["a","i","o","u"], 1, "recipe = وصفة.")
+ ]}
+]}
+];
+
+/* ── Arabic helper translations (small text under each question & option) ── */
+const TR = {
+ "Match column A with the correct answer from column B.": "طابِق العمود (أ) مع الإجابة الصحيحة من العمود (ب).",
+ "Read the following text, then answer the questions below.": "اقرأ النص التالي، ثم أجب عن الأسئلة التي تحته.",
+ "Choose the correct answer.": "اختر الإجابة الصحيحة.",
+ "Choose the correct spelling.": "اختر الإملاء الصحيح.",
+ "Answer the following questions, then match.": "أجب عن الأسئلة التالية، ثم طابِق.",
+ "Choose the suitable sentence according to the picture, then match the sentences with the right pictures.": "اختر الجملة المناسبة للصورة، ثم طابِق الجمل مع الصور الصحيحة.",
+ "Choose the correct word for the picture, then fill in the blanks.": "اختر الكلمة الصحيحة للصورة، ثم أكمل الفراغات.",
+ "Choose the missing letter and the correct spelling.": "اختر الحرف الناقص والإملاء الصحيح.",
+ "Read, then choose the correct answer for each question.": "اقرأ، ثم اختر الإجابة الصحيحة لكل سؤال.",
+ "Read the passages to answer the questions.": "اقرأ النصين للإجابة عن الأسئلة.",
+ "Match the picture with its meaning, then choose the opposite.": "طابِق الصورة مع معناها، ثم اختر العكس.",
+ "Which word is spelled correctly?": "أي كلمة مكتوبة إملائيًا بشكل صحيح؟",
+ "Choose the correct answer for each question.": "اختر الإجابة الصحيحة لكل سؤال.",
+ "Match, then rearrange the sentences.": "طابِق، ثم رتّب الجمل.",
+ "Match the pictures with the correct words, then choose the right answer.": "طابِق الصور مع الكلمات الصحيحة، ثم اختر الإجابة الصحيحة.",
+ "Choose the correct spelling and the missing letter.": "اختر الإملاء الصحيح والحرف الناقص.",
+ "Which food group is an apple?": "التفاح إلى أي مجموعة غذائية ينتمي؟",
+ "Why is breakfast important?": "لماذا الفطور مهم؟",
+ "Where do actors perform plays?": "أين يؤدي الممثلون المسرحيات؟",
+ "Who can take professional photos?": "من يستطيع التقاط صور احترافية؟",
+ "What do people need to unlock a door?": "ماذا يحتاج الناس لفتح قفل الباب؟",
+ "Where can children have lots of fun after school?": "أين يستطيع الأطفال الاستمتاع كثيرًا بعد المدرسة؟",
+ "What is a popular sport in Saudi Arabia?": "ما الرياضة المشهورة في السعودية؟",
+ "Grandmother's special food is ______.": "طعام الجدة المميز هو ______.",
+ "Leen's grandmother says that ______ helps the body.": "تقول جدة لين إن ______ يساعد الجسم.",
+ "After eating the soup, Leen felt ______.": "بعد أكل الشوربة، شعرت لين بـ______.",
+ "Leen ate her soup in a ______ bowl.": "أكلت لين الشوربة في وعاء ______.",
+ "The opposite of the word (long) is ______.": "عكس كلمة (طويل) هو ______.",
+ "True or False: On Wednesdays, Leen visits her grandmother.": "صح أم خطأ: تزور لين جدتها أيام الأربعاء.",
+ "True or False: Leen told her grandmother about her day at school.": "صح أم خطأ: أخبرت لين جدتها عن يومها في المدرسة.",
+ "Ali ______ football on Saturdays.": "علي ______ كرة القدم أيام السبت.",
+ "My friends ______ on a camping trip last week.": "أصدقائي ______ في رحلة تخييم الأسبوع الماضي.",
+ "Omar is a student, ______?": "عمر طالب، ______؟ (سؤال ذيلي للتأكيد)",
+ "My father ______ to Makkah tomorrow to perform Omra.": "والدي ______ إلى مكة غدًا لأداء العمرة.",
+ "If you ______ red and blue, you get purple.": "إذا ______ الأحمر والأزرق، تحصل على اللون البنفسجي.",
+ "Rana should ______ on time for the meeting.": "يجب على رنا أن ______ في الوقت المحدد للاجتماع.",
+ "Ahmed ______ start his new job next month.": "أحمد ______ يبدأ وظيفته الجديدة الشهر القادم.",
+ "You had better ______ your hands before eating.": "من الأفضل أن ______ يديك قبل الأكل.",
+ "Basma ______ the window right now.": "بسمة ______ النافذة الآن.",
+ "The room is empty. (Make the sentence negative.)": "الغرفة فارغة. (اجعل الجملة منفية.)",
+ "Order the words: might / tomorrow / rain / It": "رتّب الكلمات لتكوين جملة معناها: قد تمطر غدًا.",
+ "My brother is a ______. He fixes cars.": "أخي ______. إنه يصلح السيارات.",
+ "The movie was shown on a big TV ______.": "عُرض الفيلم على ______ تلفاز كبيرة.",
+ "My mother bakes the cake in a hot ______.": "أمي تخبز الكيك في ______ ساخن.",
+ "I need the ______ password, so I can use the internet.": "أحتاج كلمة مرور ______ حتى أستطيع استخدام الإنترنت.",
+ "The children had a ______ time at the game; it was really fun.": "قضى الأطفال وقتًا ______ في اللعبة؛ كان ممتعًا حقًا.",
+ "The businessman works in a tiny ______.": "رجل الأعمال يعمل في ______ صغير.",
+ "Be quiet! You are too ______.": "اهدأ! أنت ______ جدًا.",
+ "Mr. Khaled is a ______. He reports the daily news on the radio.": "الأستاذ خالد ______. إنه ينقل الأخبار اليومية في الإذاعة.",
+ "Please ______ the tomatoes for the salad.": "من فضلك ______ الطماطم للسلطة.",
+ "I like my coffee with ______.": "أحب قهوتي مع ______.",
+ "The stadium is ______. It can take up to 50,000 people.": "الملعب ______. يتسع لما يصل إلى 50,000 شخص.",
+ "Sara put her toys on the top ______.": "وضعت سارة ألعابها على ______ العلوي.",
+ "Choose the correct sentence using the word (cookies):": "اختر الجملة الصحيحة باستخدام كلمة (البسكويت):",
+ "Nada is making a ______ call.": "ندى تجري مكالمة ______.",
+ "My hair is ______. I need to brush it.": "شعري ______. أحتاج إلى تمشيطه.",
+ "The guest is waiting at the ______ door.": "الضيف ينتظر عند الباب ______.",
+ "We went for a ______ in the car.": "ذهبنا في ______ بالسيارة.",
+ "The ______ melts in the pan.": "______ يذوب في المقلاة.",
+ "My uncle is a bus ______.": "عمي ______ حافلة.",
+ "Choose the missing letter: My neighbors are frien__ly.": "اختر الحرف الناقص: جيراني ودودون (frien__ly).",
+ "Choose the missing letters: Fatmah has a rec__pe notebook.": "اختر الحرف الناقص: لدى فاطمة دفتر وصفات (rec__pe).",
+ "Choose the missing letter: The pil__t flew the plane safely.": "اختر الحرف الناقص: الطيار (pil__t) قاد الطائرة بأمان.",
+ "Choose the missing letter: A banana is my favorite s__ack.": "اختر الحرف الناقص: الموز وجبتي الخفيفة المفضلة (s__ack).",
+ "What time do you wake up every morning?": "في أي وقت تستيقظ كل صباح؟",
+ "What is your birthday month?": "ما شهر عيد ميلادك؟",
+ "Two parts of a house are ______ and ______.": "جزآن من البيت هما ______ و______.",
+ "Balanced diet means ______": "الغذاء المتوازن يعني ______",
+ "Two senses we use with food are ______": "حاستان نستخدمهما مع الطعام هما ______",
+ "What is Origami?": "ما الأوريغامي؟",
+ "To build houses we need ______": "لبناء البيوت نحتاج إلى ______",
+ "Choose the suitable sentence according to the picture:": "اختر الجملة المناسبة للصورة:",
+ "Match the sentence with the right picture: She cuts a banana.": "طابِق الجملة مع الصورة الصحيحة: هي تقطّع موزة.",
+ "Match the sentence with the right picture: He paints the wall.": "طابِق الجملة مع الصورة الصحيحة: هو يدهن الجدار.",
+ "Match the sentence with the right picture: Sara does an exercise.": "طابِق الجملة مع الصورة الصحيحة: سارة تمارس تمرينًا رياضيًا.",
+ "Match the sentence with the right picture: The dog corners him.": "طابِق الجملة مع الصورة الصحيحة: الكلب يحاصره في زاوية.",
+ "How ______ was your vacation?": "كم كانت ______ إجازتك؟",
+ "Ahmad ______ a computer game yesterday.": "أحمد ______ في لعبة كمبيوتر أمس.",
+ "Who is the ______ teacher you know?": "من هو المعلم ______ الذي تعرفه؟",
+ "Last week, my mom ______ kabsa.": "الأسبوع الماضي، أمي ______ كبسة.",
+ "You put on weight if you ______ too much.": "يزيد وزنك إذا ______ كثيرًا.",
+ "She is going to ______ her room this night.": "هي سوف ______ غرفتها الليلة.",
+ "Last night, they (are) at home. — Put the verb in the correct form:": "الليلة الماضية، هم (are) في البيت. — ضع الفعل في الصيغة الصحيحة:",
+ "Will she draw a picture? Yes, ______.": "هل سترسم صورة؟ نعم، ______.",
+ "It is not an office, ______?": "إنه ليس مكتبًا، ______؟ (سؤال ذيلي)",
+ "Rearrange the sentence: drink / You / water / had better": "رتّب الجملة لتكوين معنى: من الأفضل أن تشرب الماء.",
+ "What is this picture?": "ما هذه الصورة؟",
+ "Put (✓) or (✗): Honey": "ضع (✓) أو (✗): عسل",
+ "Put (✓) or (✗): calendar": "ضع (✓) أو (✗): تقويم",
+ "You need a ______ to open the door.": "تحتاج إلى ______ لفتح الباب.",
+ "My hair is ______, I need to brush it.": "شعري ______، أحتاج إلى تمشيطه.",
+ "Jeddah ______ is more than 1,000 meters tall.": "______ جدة ارتفاعه أكثر من 1,000 متر.",
+ "The opposite of rich is ______.": "عكس (غني) هو ______.",
+ "Choose the missing letter: ca__era": "اختر الحرف الناقص: كاميرا (ca__era)",
+ "Choose the missing letter: carr__t": "اختر الحرف الناقص: جزر (carr__t)",
+ "Choose the missing letter: ro__ot": "اختر الحرف الناقص: روبوت (ro__ot)",
+ "Choose the missing letter: so__p": "اختر الحرف الناقص: صابون (so__p)",
+ "Circle the correct letter: spo__t": "ضع دائرة حول الحرف الصحيح: رياضة (spo__t)",
+ "Circle the correct letter: butt__r": "ضع دائرة حول الحرف الصحيح: زبدة (butt__r)",
+ "Circle the correct letter: su__ar": "ضع دائرة حول الحرف الصحيح: سكر (su__ar)",
+ "Circle the correct letter: she__f": "ضع دائرة حول الحرف الصحيح: رف (she__f)",
+ "Choose the correct spelling: (🔔)": "اختر الإملاء الصحيح: (جرس 🔔)",
+ "Choose the correct spelling: (سجادة صغيرة)": "اختر الإملاء الصحيح: (سجادة صغيرة)",
+ "Do you have personal interest?": "هل لديك اهتمام أو هواية شخصية؟",
+ "What did you eat?": "ماذا أكلت؟",
+ "Who designs the kitchen?": "من يصمّم المطبخ؟",
+ "What might you find in a kitchen?": "ما الذي قد تجده في المطبخ؟",
+ "What do you want to be when you grow up?": "ماذا تريد أن تصبح عندما تكبر؟",
+ "Where are you going to move?": "إلى أين ستنتقل؟",
+ "Which month is your birthday in?": "في أي شهر عيد ميلادك؟",
+ "The best title of this passage is:": "أفضل عنوان لهذا النص هو:",
+ "Rashid's father always buys color ______ for him.": "والد راشد يشتري له دائمًا ______ ملوّنة.",
+ "Rashid is ______ years old.": "عمر راشد ______ سنوات.",
+ "He sits in the garden to draw ______.": "يجلس في الحديقة ليرسم ______.",
+ "True or False: The best title of this passage is “Our Father”.": "صح أم خطأ: أفضل عنوان لهذا النص هو «والدنا».",
+ "True or False: Ahmed and his sister Nada visit their grandfather every Sunday.": "صح أم خطأ: أحمد وأخته ندى يزوران جدهما كل يوم أحد.",
+ "True or False: Ahmed helps his grandmother to tidy the house.": "صح أم خطأ: أحمد يساعد جدته في ترتيب البيت.",
+ "He usually ______ pizza on Fridays.": "هو عادة ______ البيتزا أيام الجمعة.",
+ "I ______ go to school yesterday.": "أنا ______ أذهب إلى المدرسة أمس.",
+ "She is ______ come to my house.": "هي ______ تأتي إلى بيتي.",
+ "She doesn't like coffee, ______?": "هي لا تحب القهوة، ______؟ (سؤال ذيلي)",
+ "Add sugar if you ______ a sweet snack.": "أضف السكر إذا ______ وجبة خفيفة حلوة.",
+ "He is ______ student.": "هو الطالب ______.",
+ "______ books do you have?": "______ كتابًا لديك؟",
+ "Match the picture with its meaning:": "طابِق الصورة مع معناها:",
+ "Choose the opposite of: Fun": "اختر عكس: ممتع",
+ "Choose the opposite of: Healthy": "اختر عكس: صحي",
+ "Choose the opposite of: Slow": "اختر عكس: بطيء",
+ "What's your favorite food?": "ما طعامك المفضل؟",
+ "Name two parts of a house.": "اذكر جزأين من البيت.",
+ "Do you like to join an activity at the youth center?": "هل تحب الانضمام إلى نشاط في مركز الشباب؟",
+ "What's your dream job?": "ما وظيفة أحلامك؟",
+ "Do you exercise regularly?": "هل تمارس الرياضة بانتظام؟",
+ "We have many senses that we use in cooking like ______ and ______.": "لدينا حواس كثيرة نستخدمها في الطبخ مثل ______ و______.",
+ "They're working in the airport: flight attendant and ______.": "هما يعملان في المطار: مضيف طيران و______.",
+ "Turn on the ______ next to the radio.": "شغّل ______ بجانب الراديو.",
+ "Match: takes professional photos →": "طابِق: يلتقط صورًا احترافية ←",
+ "Match: The most important food groups are →": "طابِق: أهم المجموعات الغذائية هي ←",
+ "Match: The gate is locked! →": "طابِق: البوابة مقفلة! ←",
+ "Match: He designs the houses →": "طابِق: هو يصمّم البيوت ←",
+ "Match: describe a loud place →": "طابِق: صِف مكانًا صاخبًا ←",
+ "Rearrange: sports / do you / What / ? / like": "رتّب الكلمات لتكوين سؤال معناه: ما الرياضات التي تحبها؟",
+ "Rearrange: planes / . / may not / fly / He": "رتّب الكلمات لتكوين جملة معناها: قد لا يقود الطائرات.",
+ "We ______ a nice movie last week.": "نحن ______ فيلمًا جميلًا الأسبوع الماضي.",
+ "Don't worry, I ______ call for help.": "لا تقلق، أنا ______ لطلب المساعدة.",
+ "What ______ to do in the future?": "ماذا ______ أن تفعل في المستقبل؟",
+ "They're students, ______?": "إنهم طلاب، ______؟ (سؤال ذيلي)",
+ "You should ______ the cake in the oven.": "يجب عليك أن ______ الكيك في الفرن.",
+ "My team ______ last Saturday.": "فريقي ______ يوم السبت الماضي.",
+ "You ______ eat fast food.": "أنت ______ تأكل الوجبات السريعة.",
+ "Ali is the (tall) student in the class. — Correct form:": "علي هو الطالب (طويل) في الفصل. — اختر الصيغة الصحيحة:",
+ "Give the opposite of: Friendly": "أعطِ عكس: ودود",
+ "Are they cooking dinner right now?": "هل هم يطبخون العشاء الآن؟",
+ "Match the picture with the correct word:": "طابِق الصورة مع الكلمة الصحيحة:",
+ "My cake is too ______.": "الكيك الذي صنعته ______ جدًا.",
+ "The book is on the top ______.": "الكتاب على ______ العلوي.",
+ "Rock climbing is an ______ activity.": "تسلّق الصخور نشاط ______.",
+ "The horror movie is a ______ movie!": "فيلم الرعب فيلم ______!",
+ "Choose the correct spelling:": "اختر الإملاء الصحيح:",
+ "Choose the missing letter: mes_y": "اختر الحرف الناقص: غير مرتّب (mes_y)",
+ "Choose the missing letter: fri_ge": "اختر الحرف الناقص: ثلاجة (fri_ge)",
+ "Choose the missing letter: of_ice": "اختر الحرف الناقص: مكتب (of_ice)",
+ "Choose the missing letter: em_ty": "اختر الحرف الناقص: فارغ (em_ty)",
+ "Choose the missing letter: luc_y": "اختر الحرف الناقص: محظوظ (luc_y)",
+ "Choose the missing letter: rec_pe": "اختر الحرف الناقص: وصفة (rec_pe)",
+ "A photographer.": "مصوّر.",
+ "It is fruit.": "إنها فاكهة.",
+ "A key.": "مفتاح.",
+ "At a youth center.": "في مركز الشباب.",
+ "On a stage.": "على مسرح.",
+ "To stay healthy.": "للبقاء بصحة جيدة.",
+ "Jobs.": "وظائف.",
+ "Football": "كرة القدم",
+ "Cooking": "الطبخ",
+ "Reading": "القراءة",
+ "Sleeping": "النوم",
+ "fruit salad": "سلطة فواكه",
+ "cheese pizza": "بيتزا بالجبن",
+ "chicken pasta": "باستا بالدجاج",
+ "vegetable soup": "شوربة خضار",
+ "sleeping late": "النوم متأخرًا",
+ "good food": "الطعام الجيد",
+ "working hard": "العمل بجد",
+ "talking loudly": "التحدث بصوت عالٍ",
+ "happy and calm": "سعيدة وهادئة",
+ "tired and lazy": "متعبة وكسولة",
+ "angry and bored": "غاضبة وملولة",
+ "hungry and sad": "جائعة وحزينة",
+ "red": "أحمر",
+ "blue": "أزرق",
+ "yellow": "أصفر",
+ "white": "أبيض",
+ "large": "كبير الحجم",
+ "tall": "طويل (للطول/الارتفاع)",
+ "short": "قصير",
+ "big": "كبير",
+ "True ✓": "صح ✓",
+ "False ✗": "خطأ ✗",
+ "plays": "يلعب (عادةً، مع مفرد)",
+ "are playing": "يلعبون الآن",
+ "play": "يلعب / العب",
+ "were playing": "كانوا يلعبون",
+ "go": "يذهب / اذهب",
+ "are going": "يذهبون الآن",
+ "went": "ذهب",
+ "goes": "يذهب (مع مفرد)",
+ "hasn't he": "ألم يفعل؟ (سؤال ذيلي)",
+ "isn't he": "أليس هو؟ (سؤال ذيلي)",
+ "hadn't he": "ألم يكن قد فعل؟ (سؤال ذيلي)",
+ "wasn't he": "ألم يكن؟ (سؤال ذيلي)",
+ "had traveled": "كان قد سافر",
+ "was traveling": "كان يسافر",
+ "has traveled": "سافر (حتى الآن)",
+ "is going to travel": "سوف يسافر",
+ "mix": "يخلط / اخلط",
+ "has mixed": "خلط (حتى الآن)",
+ "mixes": "يخلط (مع مفرد)",
+ "is mixing": "يخلط الآن",
+ "arrives": "يصل (مع مفرد)",
+ "arrive": "يصل / صِل",
+ "arrived": "وصل",
+ "are arriving": "يصلون الآن",
+ "was": "كان",
+ "is": "يكون / هو",
+ "will": "سوف",
+ "had": "كان لديه / امتلك",
+ "has washed": "غسل (حتى الآن)",
+ "washed": "غسل",
+ "washes": "يغسل (مع مفرد)",
+ "wash": "يغسل / اغسل",
+ "clean": "ينظّف / نظّف",
+ "cleaned": "نظّف",
+ "is cleaning": "ينظّف الآن",
+ "are cleaning": "ينظّفون الآن",
+ "The room is not empty.": "الغرفة ليست فارغة.",
+ "The room not is empty.": "الغرفة ليست فارغة.",
+ "The room empty not.": "الغرفة ليست فارغة.",
+ "Is the room empty?": "هل الغرفة فارغة؟",
+ "It might rain tomorrow.": "قد تمطر غدًا.",
+ "Might it rain tomorrow.": "قد تمطر غدًا.",
+ "Tomorrow rain might it.": "قد تمطر غدًا.",
+ "Rain it might tomorrow.": "قد تمطر غدًا.",
+ "manager": "مدير",
+ "waiter": "نادل / عامل تقديم الطعام",
+ "mechanic": "ميكانيكي",
+ "doctor": "طبيب",
+ "printer": "طابعة",
+ "screen": "شاشة",
+ "remote": "جهاز تحكّم (ريموت)",
+ "scanner": "ماسح ضوئي",
+ "blender": "خلّاط",
+ "fridge": "ثلاجة",
+ "oven": "فرن",
+ "freezer": "مجمّد (فريزر)",
+ "Wi-Fi": "الواي فاي",
+ "radio": "راديو / مذياع",
+ "clock": "ساعة حائط",
+ "heater": "سخّان / مدفأة",
+ "horrible": "فظيع / سيئ جدًا",
+ "bad": "سيئ",
+ "wonderful": "رائع",
+ "boring": "ممل",
+ "office": "مكتب",
+ "park": "حديقة / منتزه",
+ "museum": "متحف",
+ "forest": "غابة",
+ "shy": "خجول",
+ "calm": "هادئ",
+ "noisy": "مزعج / صاخب",
+ "silent": "صامت / هادئ تمامًا",
+ "journalist": "صحفي",
+ "dentist": "طبيب أسنان",
+ "cyclist": "راكب دراجة",
+ "teacher": "معلّم",
+ "cut": "يقطّع / قطّع",
+ "roll": "يلفّ / لفّ",
+ "break": "يكسر / اكسر",
+ "whip": "يخفق / اخفق",
+ "oil": "زيت",
+ "salt": "ملح",
+ "flour": "دقيق / طحين",
+ "honey": "عسل",
+ "small": "صغير",
+ "bright": "مشرق / ساطع",
+ "dark": "مظلم",
+ "enormous": "ضخم جدًا",
+ "shelf": "رف",
+ "corner": "زاوية / ركن",
+ "wall": "جدار",
+ "lamp": "مصباح",
+ "I like cookies.": "أنا أحب البسكويت.",
+ "Cookies likes I.": "أنا أحب البسكويت.",
+ "I cookies like sweet.": "أنا أحب البسكويت الحلو.",
+ "Like I cookies.": "أنا أحب البسكويت.",
+ "foon": "هاتف",
+ "phone": "هاتف",
+ "phon": "هاتف",
+ "fone": "هاتف",
+ "micy": "غير مرتّب",
+ "mesy": "غير مرتّب",
+ "messy": "غير مرتّب",
+ "messi": "غير مرتّب",
+ "vront": "أمامي",
+ "front": "أمامي",
+ "fronte": "أمامي",
+ "froant": "أمامي",
+ "ryde": "مشوار / نزهة بالسيارة",
+ "ride": "مشوار / يركب",
+ "riyd": "مشوار / نزهة بالسيارة",
+ "rayd": "مشوار / نزهة بالسيارة",
+ "butter": "زبدة",
+ "buttir": "زبدة",
+ "buter": "زبدة",
+ "putir": "زبدة",
+ "drifer": "سائق",
+ "dryver": "سائق",
+ "draiver": "سائق",
+ "driver": "سائق",
+ "6 a.m.": "الساعة 6 صباحًا",
+ "March": "مارس (شهر)",
+ "At school": "في المدرسة",
+ "By bus": "بالحافلة",
+ "Monday": "الاثنين",
+ "Morning": "الصباح",
+ "Milk": "حليب",
+ "upstairs / downstairs": "الطابق العلوي / الطابق السفلي",
+ "apple / banana": "تفاح / موز",
+ "doctor / pilot": "طبيب / طيّار",
+ "Monday / Friday": "الاثنين / الجمعة",
+ "strong materials.": "مواد قوية.",
+ "to eat a bit of everything.": "أن تأكل قليلًا من كل شيء.",
+ "smell and taste.": "الشم والتذوق.",
+ "It is an art to make models with paper.": "إنه فن صنع نماذج بالورق.",
+ "Hello everybody.": "مرحبًا بالجميع.",
+ "She goes to school by bus.": "هي تذهب إلى المدرسة بالحافلة.",
+ "She falls asleep.": "هي تنام / يغلبها النوم.",
+ "He is writing.": "هو يكتب الآن.",
+ "It is frightening.": "إنه مخيف.",
+ "She eats pancakes.": "هي تأكل الفطائر (بان كيك).",
+ "She talks on the phone.": "هي تتحدث بالهاتف.",
+ "🐕": "كلب",
+ "🧘‍♀️": "ممارسة تمرين رياضي",
+ "🎨": "رسم / دهان",
+ "🍌": "موز",
+ "👟": "حذاء رياضي",
+ "long": "طويل / مدة طويلة",
+ "much": "كثير (لغير المعدود)",
+ "many": "كثير (للمعدود)",
+ "win": "يفوز / افُز",
+ "won": "فاز",
+ "wins": "يفوز (مع مفرد)",
+ "good": "جيد",
+ "better": "أفضل",
+ "best": "الأفضل",
+ "cooked": "طبخ",
+ "cooks": "يطبخ (مع مفرد)",
+ "cook": "يطبخ / اطبخ",
+ "eats": "يأكل (مع مفرد)",
+ "eat": "يأكل / كُل",
+ "eating": "يأكل الآن",
+ "cleaning": "ينظّف الآن",
+ "are": "يكونون / هم",
+ "were": "كانوا",
+ "she will": "هي سوف (تفعل)",
+ "she does": "هي تفعل",
+ "she is": "هي تكون",
+ "she did": "هي فعلت",
+ "is it": "أليس كذلك؟ (سؤال ذيلي مثبت)",
+ "isn't it": "أليس كذلك؟ (سؤال ذيلي منفي)",
+ "does it": "هل يفعل؟ (سؤال ذيلي)",
+ "was it": "هل كان؟ (سؤال ذيلي)",
+ "You had better drink water.": "من الأفضل أن تشرب الماء.",
+ "Drink you had better water.": "من الأفضل أن تشرب الماء.",
+ "Water had better you drink.": "من الأفضل أن تشرب الماء.",
+ "Had better drink you water.": "من الأفضل أن تشرب الماء.",
+ "wifi": "واي فاي",
+ "umbrella": "مظلة",
+ "stadium": "ملعب / استاد",
+ "rainbow": "قوس قزح",
+ "tower": "برج",
+ "crown": "تاج",
+ "untidy": "غير مرتّب",
+ "poor": "فقير",
+ "key": "مفتاح",
+ "lbel": "جرس",
+ "bell": "جرس",
+ "lleb": "جرس",
+ "mat": "سجادة صغيرة",
+ "tam": "سجادة صغيرة",
+ "atm": "سجادة صغيرة",
+ "I am a pilot.": "أنا طيّار.",
+ "I'm going to move to Riyadh.": "سأنتقل إلى الرياض.",
+ "My birthday is in October.": "عيد ميلادي في أكتوبر.",
+ "I ate fruit.": "أكلت فاكهة.",
+ "I want to be a teacher.": "أريد أن أصبح معلّمًا.",
+ "The architects.": "المهندسون المعماريون.",
+ "Yes, I do.": "نعم، أفعل.",
+ "Oven and fridge.": "فرن وثلاجة.",
+ "Rashid's Hobby": "هواية راشد",
+ "Rashid's School": "مدرسة راشد",
+ "Rashid's Brother": "أخو راشد",
+ "Rashid's Father": "والد راشد",
+ "friends": "أصدقاء",
+ "car": "سيارة",
+ "notebooks": "دفاتر",
+ "pen": "قلم",
+ "six": "ستة",
+ "eight": "ثمانية",
+ "ten": "عشرة",
+ "five": "خمسة",
+ "food and drink": "طعام وشراب",
+ "animals": "حيوانات",
+ "trees and flowers": "أشجار وزهور",
+ "people": "ناس / أشخاص",
+ "ate": "أكل",
+ "doesn't": "لا يفعل (مع مفرد)",
+ "am": "أكون / أنا",
+ "don't": "لا أفعل / لا يفعلون",
+ "didn't": "لم أفعل (في الماضي)",
+ "won't": "لن يفعل",
+ "going to": "سوف (خطة مستقبلية)",
+ "might": "قد / ربما",
+ "does she": "أليس كذلك؟ (سؤال ذيلي مثبت)",
+ "doesn't she": "أليس كذلك؟ (سؤال ذيلي منفي)",
+ "don't she": "أليس كذلك؟ (سؤال ذيلي)",
+ "do she": "أليس كذلك؟ (سؤال ذيلي)",
+ "want": "يريد / تريد",
+ "wants": "يريد (مع مفرد)",
+ "wanted": "أراد",
+ "wanting": "يريد الآن",
+ "the tallest": "الأطول",
+ "tallest": "الأطول (بدون أداة التعريف)",
+ "taller": "أطول من",
+ "taller than": "أطول من…",
+ "How many": "كم عدد…؟ (للمعدود)",
+ "How far": "كم المسافة…؟",
+ "How much": "كم الكمية / كم السعر…؟",
+ "How long": "كم المدة / كم الطول…؟",
+ "Camera": "كاميرا",
+ "Parents": "الوالدان",
+ "Balloons": "بالونات",
+ "Trash can": "سلة مهملات",
+ "Chicken": "دجاج",
+ "Pizza": "بيتزا",
+ "Fish": "سمك",
+ "Spider": "عنكبوت",
+ "Plane": "طائرة",
+ "Bike": "دراجة",
+ "Bus": "حافلة",
+ "Train": "قطار",
+ "Boring": "ممل",
+ "Come": "يأتي / تعال",
+ "Leave": "يغادر / اترك",
+ "Go": "يذهب / اذهب",
+ "Unhealthy": "غير صحي",
+ "Finish": "ينهي / أنهِ",
+ "Fast": "سريع",
+ "strong": "قوي",
+ "sotrng": "قوي",
+ "setrong": "قوي",
+ "stronge": "قوي",
+ "parrot": "ببغاء",
+ "barrot": "ببغاء",
+ "parot": "ببغاء",
+ "parwt": "ببغاء",
+ "rbbit": "أرنب",
+ "rabbit": "أرنب",
+ "raebbit": "أرنب",
+ "rabbt": "أرنب",
+ "unknd": "غير لطيف",
+ "unkndi": "غير لطيف",
+ "unkind": "غير لطيف",
+ "onkind": "غير لطيف",
+ "itrview": "مقابلة",
+ "intrvew": "مقابلة",
+ "interview": "مقابلة",
+ "intreviw": "مقابلة",
+ "My favorite food is pasta.": "طعامي المفضل هو الباستا.",
+ "I am pasta.": "أنا باستا.",
+ "Pasta is my name.": "الباستا هي اسمي.",
+ "I live in pasta.": "أنا أعيش في الباستا.",
+ "basement – bedroom": "قبو – غرفة نوم",
+ "apple – banana": "تفاح – موز",
+ "Monday – Friday": "الاثنين – الجمعة",
+ "doctor – pilot": "طبيب – طيّار",
+ "Yes, I am.": "نعم، أنا كذلك.",
+ "Yes, it is.": "نعم، إنه كذلك.",
+ "Yes, he does.": "نعم، هو يفعل.",
+ "I like to be a doctor.": "أحب أن أصبح طبيبًا.",
+ "I am a dream.": "أنا حلم.",
+ "My job is sleeping.": "وظيفتي هي النوم.",
+ "Doctor is a house.": "الطبيب بيت.",
+ "Yes, it does.": "نعم، إنه يفعل.",
+ "Yes, she do.": "نعم، هي تفعل.",
+ "smell / taste": "الشم / التذوق",
+ "see / run": "يرى / يركض",
+ "eat / sleep": "يأكل / ينام",
+ "read / write": "يقرأ / يكتب",
+ "pilot": "طيّار",
+ "wi-fi": "واي فاي",
+ "I'll get the key.": "سأحضر المفتاح.",
+ "photographer": "مصوّر",
+ "Vegetables and Fruit.": "الخضار والفاكهة.",
+ "an architect": "مهندس معماري",
+ "What sports do you like?": "ما الرياضات التي تحبها؟",
+ "Do you what sports like?": "ما الرياضات التي تحبها؟",
+ "Like what sports do you?": "ما الرياضات التي تحبها؟",
+ "Sports what do you like?": "ما الرياضات التي تحبها؟",
+ "He may not fly planes.": "قد لا يقود الطائرات.",
+ "Planes may not fly he.": "قد لا يقود الطائرات.",
+ "Fly he may not planes.": "قد لا يقود الطائرات.",
+ "May not he planes fly.": "قد لا يقود الطائرات.",
+ "watch": "يشاهد / شاهِد",
+ "watched": "شاهد",
+ "watching": "يشاهد الآن",
+ "would": "سوف / كان سي…",
+ "couldn't": "لم يستطع",
+ "are you going": "هل ستقوم بـ…؟",
+ "may": "قد / يمكن",
+ "isn't they": "أليسوا كذلك؟ (سؤال ذيلي)",
+ "aren't you": "ألست كذلك؟ (سؤال ذيلي)",
+ "aren't they": "أليسوا كذلك؟ (سؤال ذيلي)",
+ "baked": "خبز (في الماضي)",
+ "bake": "يخبز / اخبز",
+ "baking": "يخبز الآن",
+ "will win": "سوف يفوز",
+ "should": "يجب / ينبغي",
+ "had better not": "من الأفضل ألا…",
+ "more tall": "أطول (صيغة مقارنة)",
+ "unfriendly": "غير ودود",
+ "friendlier": "أكثر ودًّا",
+ "friendship": "صداقة",
+ "Yes, they are.": "نعم، هم كذلك.",
+ "No, they is.": "لا، هم ليسوا كذلك.",
+ "Yes, they do.": "نعم، هم يفعلون.",
+ "No, they doesn't.": "لا، هم لا يفعلون.",
+ "origami": "أوريغامي (فن طي الورق)",
+ "layout": "تخطيط / تصميم",
+ "stage": "مسرح",
+ "badly": "بشكل سيئ",
+ "sweet": "حلو",
+ "amazing": "مدهش / رائع",
+ "enjoy": "يستمتع",
+ "happy": "سعيد",
+ "bored": "يشعر بالملل",
+ "tired": "متعب",
+ "frightening": "مخيف",
+ "tiry": "مرتّب",
+ "tidy": "مرتّب",
+ "tify": "مرتّب",
+ "meeting": "اجتماع",
+ "meeding": "اجتماع",
+ "meebing": "اجتماع",
+ "suder": "سكر",
+ "suyer": "سكر",
+ "sugar": "سكر",
+ "horridle": "فظيع",
+ "horrifle": "فظيع",
+ "a": "حرف a",
+ "b": "حرف b",
+ "c": "حرف c",
+ "d": "حرف d",
+ "e": "حرف e",
+ "f": "حرف f",
+ "g": "حرف g",
+ "h": "حرف h",
+ "i": "حرف i",
+ "j": "حرف j",
+ "k": "حرف k",
+ "l": "حرف l",
+ "m": "حرف m",
+ "n": "حرف n",
+ "o": "حرف o",
+ "p": "حرف p",
+ "q": "حرف q",
+ "r": "حرف r",
+ "s": "حرف s",
+ "t": "حرف t",
+ "u": "حرف u",
+ "w": "حرف w"
+};
+const TR_PASSAGES = {
+ "Leen and Her Grandmother": {
+  "title": "لين وجدتها",
+  "paras": [
+   "كل يوم جمعة، تزور لين جدتها بعد المدرسة. تحب هذه الزيارات لأن جدتها تطبخ دائمًا طبقًا مميزًا، وهو شوربة خضار دافئة تحبها لين منذ كانت طفلة صغيرة.",
+   "في أحد أيام الجمعة، وصلت لين وهي متعبة وحزينة بعد يوم طويل في المدرسة، وقد نسيت غداءها في البيت. لاحظت جدتها ذلك واحتضنتها بقوة وقالت: «لا تقلقي يا لين، لقد صنعت شوربتك المفضلة اليوم». جلست لين عند طاولة المطبخ تشاهد جدتها تحرّك القدر، وملأت رائحة الجزر والبطاطس والبهارات الطازجة الغرفة فشعرت لين بتحسّن. وعندما جهزت الشوربة، قدّمتها جدتها في وعاء أزرق جديد، وكانت أول ملعقة دافئة ولذيذة. وبعد أن أنهت الشوربة شعرت لين بالشبع والسعادة والهدوء، وأخبرت جدتها عن يومها في المدرسة.",
+   "قالت جدتها: «الطعام الجيد يساعد الجسم، لكن الحب يساعد القلب». ابتسمت لين وهي تعلم أن جدتها على حق. ومنذ ذلك الحين، كلما شعرت لين بالتعب تذكّرت طعم الشوربة الدافئة والحب الذي وراءها."
+  ]
+ },
+ "Rashid's Hobby": {
+  "title": "هواية راشد",
+  "paras": [
+   "راشد عمره ثماني سنوات، وهو في الصف الثالث ويعيش في أبها. هوايته المفضلة هي الرسم، ويحب الألوان. يشتري له والده دائمًا دفاتر ملوّنة. وكل يوم يرسم بعد أن ينهي واجبه، ويكون سعيدًا جدًا عندما يرسم. وأحيانًا يعطي صوره لأصدقائه. يجلس في الحديقة ويرسم الأشجار والزهور لأن الطبيعة تجعله يشعر بالهدوء وتمنحه أفكارًا."
+  ]
+ },
+ "Visiting Grandmother": {
+  "title": "زيارة الجدة",
+  "paras": [
+   "أحمد وأخته ندى يزوران جدتهما كل يوم جمعة. يحبان تناول الفطور معها في الصباح. يساعدها أحمد في ترتيب البيت، ثم تذهب جدتهما إلى المطبخ لتصنع لهما الغداء، فتطبخ شوربة لذيذة ودجاجًا، وتساعدها ندى في المطبخ."
+  ]
+ }
+};
+
+/* ── state ───────────────────────────────────────────────── */
+const $ = id => document.getElementById(id);
+let flat = [], idx = 0, answers = [], model = null, startAt = 0, timerId = null, soundOn = true, retryMode = false;
+
+function modelCount(m){ return m.sections.reduce((n,s)=>n+s.qs.length,0); }
+
+/* home cards */
+$("modelCards").innerHTML = MODELS.map(m =>
+  '<button type="button" class="model-card" data-model="'+m.id+'">' +
+    '<span class="city">نموذج '+m.city+' <span class="en">'+m.en+' 1447</span></span>' +
+    '<span class="meta" style="display:block">'+modelCount(m)+' سؤالًا · 5 أقسام · بدون كتابة</span>' +
+    '<span class="go">ابدأ الاختبار ←</span>' +
+  '</button>').join("");
+document.querySelectorAll("[data-model]").forEach(b =>
+  b.addEventListener("click", ()=> start(MODELS.find(m=>m.id===b.dataset.model))));
+
+function start(m, onlyWrong){
+  model = m; retryMode = !!onlyWrong;
+  flat = [];
+  m.sections.forEach((s,si)=> s.qs.forEach(qq => flat.push({sec:s, si:si, q:qq})));
+  if(onlyWrong) flat = flat.filter((f,i)=> answers[i] !== undefined && answers[i] !== f.q.a);
+  idx = 0; answers = new Array(flat.length).fill(undefined);
+  startAt = Date.now();
+  $("home").classList.add("hidden"); $("result").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  clearInterval(timerId); timerId = setInterval(tick, 500); tick();
+  window.scrollTo(0,0);
+  renderQ();
+}
+function tick(){
+  const s = Math.floor((Date.now()-startAt)/1000);
+  $("timer").textContent = Math.floor(s/60) + ":" + String(s%60).padStart(2,"0");
+}
+$("quitBtn").addEventListener("click", ()=>{
+  clearInterval(timerId);
+  $("quiz").classList.add("hidden"); $("result").classList.add("hidden"); $("home").classList.remove("hidden");
+  window.scrollTo(0,0);
+});
+$("soundBtn").addEventListener("click", ()=>{
+  soundOn = !soundOn; $("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+});
+
+let audioCtx = null;
+function beep(good){
+  if(!soundOn) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    const t = audioCtx.currentTime;
+    (good ? [660,880] : [300,210]).forEach((f,i)=>{
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type="sine"; o.frequency.value=f;
+      g.gain.setValueAtTime(.12, t+i*.13); g.gain.exponentialRampToValueAtTime(.001, t+i*.13+.18);
+      o.connect(g).connect(audioCtx.destination); o.start(t+i*.13); o.stop(t+i*.13+.2);
+    });
+  }catch(e){}
+}
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function promptHtml(t){ return esc(t).replace(/_{2,}/g,'<span class="blank">______</span>'); }
+function trHtml(t){ return TR[t] ? '<span class="tr" dir="rtl">'+esc(TR[t])+'</span>' : ""; }
+
+function renderQ(){
+  const f = flat[idx], s = f.sec, qq = f.q;
+  const done = answers.filter(a=>a!==undefined).length;
+  const correct = answers.filter((a,i)=>a===flat[i].q.a).length;
+  $("progressBar").style.width = (done/flat.length*100) + "%";
+  $("qCount").textContent = "السؤال " + (idx+1) + " من " + flat.length + (retryMode ? " · تدريب على الأخطاء" : " · نموذج " + model.city);
+  $("qScore").textContent = "✓ " + correct + " صحيحة";
+
+  let h = '<div class="sec-head"><div class="name"><span class="en">'+s.en+'</span>' +
+          '<small>'+s.ar+' · '+s.qs.length+' أسئلة</small></div>' +
+          '<div class="mark">درجة القسم<b>'+s.qs.length+'</b></div></div>';
+  h += '<p class="instr"><span class="en">'+esc(s.instr)+'</span>'+trHtml(s.instr)+'</p>';
+  if(s.passages && qq.p !== undefined){
+    const p = s.passages[qq.p];
+    const pa = TR_PASSAGES[p.title];
+    h += '<div class="passage en"><h3>'+esc(p.title)+
+         (pa ? ' <span class="tr-title" dir="rtl">('+esc(pa.title)+')</span>' : "") + '</h3>' +
+         p.text.map((t,i)=>"<p>"+t+"</p>" +
+           (pa && pa.paras[i] ? '<p class="tr-para" dir="rtl">'+esc(pa.paras[i])+'</p>' : "")).join("") + '</div>';
+  }
+  if(qq.pic) h += '<div class="pic" aria-hidden="true">'+qq.pic+'</div>';
+  h += '<div class="prompt en">'+promptHtml(qq.t)+trHtml(qq.t)+'</div>';
+  const two = qq.o.length===2 || qq.o.every(o=>o.length<=14);
+  h += '<div class="opts'+(two?" two":"")+'">' + qq.o.map((o,i)=>
+    '<button type="button" class="opt en" data-i="'+i+'"><span class="letter">'+"abcdefgh"[i]+'</span>' +
+    '<span class="opt-text">'+esc(o)+trHtml(o)+'</span></button>'
+  ).join("") + '</div>';
+  h += '<div class="feedback" id="feedback" role="status"></div>';
+  $("qBody").innerHTML = h;
+  $("nextRow").classList.remove("show");
+  $("nextBtn").textContent = idx === flat.length-1 ? "عرض النتيجة 🏁" : "السؤال التالي ←";
+  document.querySelectorAll(".opt").forEach(b => b.addEventListener("click", ()=> answer(+b.dataset.i)));
+}
+function answer(i){
+  if(answers[idx] !== undefined) return;
+  answers[idx] = i;
+  const qq = flat[idx].q, good = i === qq.a;
+  document.querySelectorAll(".opt").forEach((b,j)=>{
+    b.disabled = true;
+    if(j === qq.a) b.classList.add("correct");
+    else if(j === i) b.classList.add("wrong");
+  });
+  const fb = $("feedback");
+  fb.className = "feedback show " + (good ? "good" : "bad");
+  fb.innerHTML = (good ? "✓ أحسنت! إجابة صحيحة." :
+      '✗ إجابة غير صحيحة. الصحيحة: <span class="en" style="display:inline">'+esc(qq.o[qq.a])+'</span>' +
+      (TR[qq.o[qq.a]] ? ' <span class="tr" dir="rtl">('+esc(TR[qq.o[qq.a]])+')</span>' : "")) +
+    (qq.w ? '<div class="why">'+esc(qq.w)+'</div>' : "");
+  beep(good);
+  const done = answers.filter(a=>a!==undefined).length;
+  const correct = answers.filter((a,j)=>a===flat[j].q.a).length;
+  $("progressBar").style.width = (done/flat.length*100) + "%";
+  $("qScore").textContent = "✓ " + correct + " صحيحة";
+  $("nextRow").classList.add("show");
+  $("nextBtn").focus({preventScroll:true});
+  const r = fb.getBoundingClientRect();
+  if(r.bottom > window.innerHeight - 84) fb.scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("nextBtn").addEventListener("click", ()=>{
+  if(idx < flat.length-1){ idx++; renderQ(); window.scrollTo({top:0,behavior:"smooth"}); }
+  else showResult();
+});
+document.addEventListener("keydown", e=>{
+  if($("quiz").classList.contains("hidden")) return;
+  const map = {"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"a":0,"b":1,"c":2,"d":3};
+  if(answers[idx] === undefined && map[e.key.toLowerCase()] !== undefined && map[e.key.toLowerCase()] < flat[idx].q.o.length)
+    answer(map[e.key.toLowerCase()]);
+  else if(answers[idx] !== undefined && e.key === "Enter") $("nextBtn").click();
+});
+
+function showResult(){
+  clearInterval(timerId);
+  const total = flat.length;
+  const correct = answers.filter((a,i)=>a===flat[i].q.a).length;
+  const pct = Math.round(correct/total*100);
+  const secs = Math.floor((Date.now()-startAt)/1000);
+  const time = Math.floor(secs/60) + " دقيقة و" + (secs%60) + " ثانية";
+  const name = $("studentName").value.trim();
+  const grade = pct>=90 ? "ممتاز 🌟" : pct>=80 ? "جيد جدًا 👏" : pct>=70 ? "جيد 👍" :
+                pct>=60 ? "مقبول، واصل التدريب 💪" : "تحتاج مزيدًا من التدريب، لا تستسلم 🌱";
+
+  let bd = "";
+  model.sections.forEach((s,si)=>{
+    const items = flat.map((f,i)=>({f:f,i:i})).filter(x=>x.f.si===si);
+    if(!items.length) return;
+    const c = items.filter(x=>answers[x.i]===x.f.q.a).length;
+    bd += '<div class="bd-row"><span class="en">'+s.en+'</span><span dir="ltr">'+c+' / '+items.length+'</span>' +
+          '<span class="bar"><i style="width:'+(c/items.length*100)+'%"></i></span></div>';
+  });
+
+  const wrong = flat.map((f,i)=>({f:f,i:i})).filter(x=>answers[x.i]!==x.f.q.a);
+  let rev = "";
+  if(wrong.length){
+    rev = '<div class="review"><h3>مراجعة الأخطاء ('+wrong.length+')</h3>' + wrong.map(x =>
+      '<div class="rev-item"><div class="sec">'+x.f.sec.ar+' · <span class="en" style="display:inline">'+x.f.sec.en+'</span></div>' +
+      (x.f.q.pic ? '<div style="font-size:1.8rem">'+x.f.q.pic+'</div>' : "") +
+      '<div class="q en">'+promptHtml(x.f.q.t)+trHtml(x.f.q.t)+'</div>' +
+      '<div class="yours">إجابتك: <span class="en" style="display:inline">'+esc(x.f.q.o[answers[x.i]])+'</span>' +
+        (TR[x.f.q.o[answers[x.i]]] ? ' <span dir="rtl" style="font-size:.85rem;font-weight:500">('+esc(TR[x.f.q.o[answers[x.i]]])+')</span>' : "") + '</div>' +
+      '<div class="right">الصحيحة: <span class="en" style="display:inline">'+esc(x.f.q.o[x.f.q.a])+'</span>' +
+        (TR[x.f.q.o[x.f.q.a]] ? ' <span dir="rtl" style="font-size:.85rem;font-weight:500">('+esc(TR[x.f.q.o[x.f.q.a]])+')</span>' : "") + '</div>' +
+      (x.f.q.w ? '<div>'+esc(x.f.q.w)+'</div>' : "") + '</div>').join("") + '</div>';
+  } else {
+    rev = '<p class="grade">درجة كاملة! لا توجد أخطاء 🎉</p>';
+  }
+
+  $("quiz").classList.add("hidden");
+  const r = $("result");
+  r.classList.remove("hidden");
+  r.innerHTML =
+    '<div class="result">' +
+      '<h1 style="margin-top:6px">نتيجة '+(name ? esc(name) : "الطالب")+' — نموذج '+model.city+'</h1>' +
+      '<div class="score-ring" style="--p:'+pct+'"><div class="inner">' +
+        '<div class="num">'+correct+'</div><div class="of">من <span dir="ltr">'+total+'</span> · <span dir="ltr">'+pct+'%</span></div>' +
+      '</div></div>' +
+      '<div class="grade">'+grade+'</div>' +
+      '<div class="meta">الوقت المستغرق: '+time+'</div>' +
+    '</div>' +
+    '<div class="breakdown"><h3>درجات الأقسام</h3>'+bd+'</div>' + rev +
+    '<div class="btns">' +
+      (wrong.length && !retryMode ? '<button type="button" class="big-btn amber" id="retryWrong">تدرّب على أخطائي فقط ('+wrong.length+')</button>' : "") +
+      '<button type="button" class="big-btn" id="againBtn">إعادة نموذج '+model.city+' من جديد</button>' +
+      '<button type="button" class="big-btn ghost" id="homeBtn">اختيار نموذج آخر</button>' +
+    '</div>';
+  window.scrollTo(0,0);
+  const savedAnswers = answers.slice(), savedFlat = flat;
+  if($("retryWrong")) $("retryWrong").addEventListener("click", ()=>{
+    answers = savedAnswers; flat = savedFlat; start(model, true);
+  });
+  $("againBtn").addEventListener("click", ()=> start(model));
+  $("homeBtn").addEventListener("click", ()=>{
+    r.classList.add("hidden"); $("home").classList.remove("hidden"); window.scrollTo(0,0);
+  });
+  if(pct >= 80) beep(true);
+}
+</script>
+</body>
+</html>

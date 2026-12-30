@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>اختبار علوم خامس — الفصل الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6f3; --card:#ffffff; --ink:#122b26; --muted:#5b7269;
+  --teal:#0b6e5d; --teal-dark:#084c40; --teal-soft:#dcf0e9;
+  --amber:#e8a020; --amber-soft:#fdf0d7;
+  --good:#12805c; --good-bg:#e2f4ec; --bad:#c0392b; --bad-bg:#fbe9e7;
+  --line:#d5e5de; --shadow:0 10px 30px rgba(8,76,64,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1a17; --card:#14261f; --ink:#e7f2ed; --muted:#9db8ad;
+    --teal:#2bb795; --teal-dark:#7fd8c0; --teal-soft:#173a30;
+    --amber:#f0b84a; --amber-soft:#3a2e12;
+    --good:#3ecf9b; --good-bg:#123528; --bad:#ff8a7a; --bad-bg:#3d1a15;
+    --line:#24443a; --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  background:var(--bg); color:var(--ink);
+  min-height:100dvh;
+}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+h1,h2,h3{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;margin:0}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+
+/* ---------- home ---------- */
+.hero{
+  background:linear-gradient(150deg,var(--teal-dark),var(--teal) 70%);
+  color:#fff;border-radius:24px;padding:26px 22px 22px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+@media (prefers-color-scheme: dark){ .hero{background:linear-gradient(150deg,#0a3d33,#0e6b57 70%)} }
+.hero::after{
+  content:"";position:absolute;inset-inline-end:-46px;top:-46px;width:170px;height:170px;
+  border-radius:50%;background:rgba(255,255,255,.10);
+}
+.hero::before{
+  content:"";position:absolute;inset-inline-end:34px;bottom:-64px;width:120px;height:120px;
+  border-radius:50%;border:22px solid rgba(232,160,32,.35);
+}
+.hero .badge{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;position:relative;z-index:1;
+}
+.hero h1{font-size:30px;font-weight:900;line-height:1.35;margin-top:12px;position:relative;z-index:1}
+.hero p{margin:8px 0 0;font-size:15.5px;line-height:1.8;color:rgba(255,255,255,.92);position:relative;z-index:1}
+.hero .facts{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1;flex-wrap:wrap}
+.fact{background:rgba(255,255,255,.14);border-radius:14px;padding:9px 14px;text-align:center;min-width:88px}
+.fact b{display:block;font-family:"Cairo";font-size:21px;line-height:1.2}
+.fact span{font-size:12.5px;color:rgba(255,255,255,.85)}
+
+.start-btn{
+  width:100%;margin-top:18px;border:0;border-radius:16px;padding:17px;
+  background:var(--amber);color:#2b1d02;font-family:"Cairo";font-weight:800;font-size:19px;
+  box-shadow:0 8px 20px rgba(232,160,32,.35);min-height:56px;
+}
+.start-btn:active{transform:scale(.985)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px;box-shadow:var(--shadow)}
+.card h2{font-size:19px;font-weight:800;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 14px}
+.sec-row{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:start;
+  background:var(--bg);border:1.5px solid var(--line);border-radius:14px;
+  padding:13px 14px;margin-top:9px;color:var(--ink);min-height:52px;
+}
+.sec-row:active{border-color:var(--teal)}
+.sec-row .n{
+  flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--teal-soft);
+  color:var(--teal-dark);font-family:"Cairo";font-weight:800;display:grid;place-items:center;font-size:15px;
+}
+.sec-row .t{flex:1;font-size:15px;font-weight:600;line-height:1.55}
+.sec-row .c{flex:0 0 auto;color:var(--muted);font-size:13px;font-weight:600}
+.how{display:grid;gap:10px}
+.how div{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.75}
+.how .dot{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--amber-soft);color:var(--amber);
+  display:grid;place-items:center;font-family:"Cairo";font-weight:800;font-size:14px;margin-top:2px}
+@media (prefers-color-scheme: dark){ .how .dot{color:var(--amber)} }
+
+/* ---------- quiz ---------- */
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.quit{
+  border:1.5px solid var(--line);background:var(--card);color:var(--muted);
+  border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600;min-height:40px;
+}
+.topbar .mode{flex:1;text-align:center;font-weight:700;font-size:15px;color:var(--teal-dark)}
+.score-pill{background:var(--amber-soft);color:#8a5c00;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;min-height:36px;display:grid;place-items:center}
+@media (prefers-color-scheme: dark){ .score-pill{color:var(--amber)} }
+.progress{height:10px;background:var(--teal-soft);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:999px;transition:width .35s ease}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 0;color:var(--muted);font-size:13.5px;font-weight:600}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;margin-top:10px;box-shadow:var(--shadow)}
+.qsec{display:inline-block;background:var(--teal-soft);color:var(--teal-dark);font-size:13px;font-weight:700;
+  padding:5px 12px;border-radius:999px;line-height:1.6}
+.qtext{font-size:20px;font-weight:700;line-height:1.85;margin:14px 0 4px;white-space:pre-line}
+.opts{display:grid;gap:11px;margin-top:16px}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:start;
+  background:var(--bg);border:2px solid var(--line);border-radius:15px;
+  padding:14px;color:var(--ink);font-size:16.5px;font-weight:600;line-height:1.65;min-height:56px;
+  transition:border-color .15s,background .15s;
+}
+.opt .letter{
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--card);
+  border:2px solid var(--line);display:grid;place-items:center;
+  font-family:"Cairo";font-weight:800;font-size:15px;color:var(--muted);
+}
+.opt:not(:disabled):active{border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.correct{background:var(--good-bg);border-color:var(--good)}
+.opt.correct .letter{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.feedback{margin-top:16px;border-radius:15px;padding:15px 16px;line-height:1.85;font-size:15.5px}
+.feedback.good{background:var(--good-bg)}
+.feedback.bad{background:var(--bad-bg)}
+.feedback b{font-family:"Cairo";font-size:16.5px}
+.feedback .explain{margin-top:6px;color:var(--ink)}
+.next-btn{
+  width:100%;margin-top:16px;border:0;border-radius:16px;padding:16px;min-height:56px;
+  background:var(--teal);color:#fff;font-family:"Cairo";font-weight:800;font-size:18px;
+}
+.next-btn:active{transform:scale(.985)}
+@media (prefers-color-scheme: dark){ .next-btn{color:#06231c} }
+
+/* ---------- result ---------- */
+.result-hero{text-align:center;padding:28px 20px 22px}
+.ring{width:150px;height:150px;margin:6px auto 4px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .val b{font-family:"Cairo";font-size:36px;font-weight:900;line-height:1.1}
+.ring .val span{color:var(--muted);font-size:13px;font-weight:600}
+.result-hero h2{font-size:24px;font-weight:900}
+.result-hero p{color:var(--muted);margin:6px 0 0;line-height:1.8;font-size:15px}
+.bar-row{margin-top:13px}
+.bar-row .lbl{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;line-height:1.6}
+.bar-row .lbl span:last-child{color:var(--muted);flex:0 0 auto}
+.bar{height:9px;background:var(--teal-soft);border-radius:999px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.bar i.low{background:var(--amber)}
+.review-item{border-top:1px solid var(--line);padding:16px 0 4px;margin-top:16px}
+.review-item:first-of-type{border-top:0;margin-top:6px;padding-top:6px}
+.review-item .rq{font-weight:700;font-size:16px;line-height:1.8}
+.review-item .rsec{color:var(--muted);font-size:12.5px;font-weight:600}
+.ans-line{font-size:14.5px;line-height:1.8;margin-top:6px;padding:9px 12px;border-radius:11px}
+.ans-line.yours{background:var(--bad-bg)}
+.ans-line.right{background:var(--good-bg)}
+.ans-line.expl{background:var(--bg);color:var(--ink)}
+.actions{display:grid;gap:11px;margin-top:18px}
+.btn{border:0;border-radius:16px;padding:16px;min-height:56px;font-family:"Cairo";font-weight:800;font-size:17px;width:100%}
+.btn.primary{background:var(--amber);color:#2b1d02}
+.btn.teal{background:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){ .btn.teal{color:#06231c} }
+.btn.ghost{background:var(--card);color:var(--teal-dark);border:2px solid var(--line)}
+.btn:active{transform:scale(.985)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px;line-height:1.8}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ======= HOME ======= -->
+  <section id="home">
+    <div class="hero">
+      <span class="badge">اختبار مركزي · نموذج الحدود الشمالية 1447هـ</span>
+      <h1>علوم الصف الخامس<br>الفصل الدراسي الأول</h1>
+      <p>تدريب تفاعلي على أسئلة النموذج الرسمي: اختر الإجابة، وستظهر لك النتيجة والشرح فورًا بعد كل سؤال.</p>
+      <div class="facts">
+        <div class="fact"><b id="factQ">39</b><span>سؤالًا</span></div>
+        <div class="fact"><b id="factS">8</b><span>أقسام</span></div>
+        <div class="fact"><b>فوري</b><span>تصحيح وشرح</span></div>
+      </div>
+    </div>
+
+    <button class="start-btn" id="startAll">ابدأ الاختبار كاملًا</button>
+
+    <div class="card">
+      <h2>تدرّب على قسم واحد</h2>
+      <p class="sub">اختر قسمًا من أقسام النموذج للتدرب على أسئلته فقط.</p>
+      <div id="sectionList"></div>
+    </div>
+
+    <div class="card">
+      <h2>كيف يعمل التدريب؟</h2>
+      <div class="how" style="margin-top:12px">
+        <div><span class="dot">1</span><span>اختر إجابة واحدة من أربعة خيارات لكل سؤال.</span></div>
+        <div><span class="dot">2</span><span>يُصحَّح جوابك فورًا مع شرح مبسّط لسبب الإجابة الصحيحة.</span></div>
+        <div><span class="dot">3</span><span>في النهاية ترى نتيجتك، وأداءك في كل قسم، ومراجعة لأخطائك مع إمكانية إعادة التدرب عليها فقط.</span></div>
+      </div>
+    </div>
+    <footer>أسئلة مأخوذة من نموذج الاختبار المركزي لمنطقة الحدود الشمالية 1447هـ، محوّلة إلى اختيار من متعدد للتدريب.</footer>
+  </section>
+
+  <!-- ======= QUIZ ======= -->
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="quit" id="quitBtn">إنهاء</button>
+      <div class="mode" id="modeLabel"></div>
+      <div class="score-pill" id="scorePill">✓ 0</div>
+    </div>
+    <div class="progress"><i id="progFill"></i></div>
+    <div class="qmeta"><span id="qCounter"></span><span id="qLeft"></span></div>
+    <div class="qcard">
+      <span class="qsec" id="qSection"></span>
+      <p class="qtext" id="qText"></p>
+      <div class="opts" id="opts"></div>
+      <div class="feedback hidden" id="feedback"></div>
+      <button class="next-btn hidden" id="nextBtn"></button>
+    </div>
+  </section>
+
+  <!-- ======= RESULT ======= -->
+  <section id="result" class="hidden">
+    <div class="card result-hero" style="margin-top:0">
+      <h2 id="resultTitle"></h2>
+      <div class="ring">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="64" fill="none" stroke="var(--teal-soft)" stroke-width="13"/>
+          <circle id="ringArc" cx="75" cy="75" r="64" fill="none" stroke="var(--teal)" stroke-width="13"
+                  stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
+        </svg>
+        <div class="val"><b id="ringPct">0%</b><span id="ringScore"></span></div>
+      </div>
+      <p id="resultMsg"></p>
+    </div>
+
+    <div class="card" id="breakdownCard">
+      <h2>أداؤك في كل قسم</h2>
+      <div id="breakdown"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary hidden" id="retryMistakes"></button>
+      <button class="btn teal" id="restartBtn">إعادة الاختبار كاملًا</button>
+      <button class="btn ghost" id="homeBtn">العودة للبداية</button>
+    </div>
+
+    <div class="card" id="reviewCard">
+      <h2 id="reviewTitle">مراجعة الأخطاء</h2>
+      <p class="sub" id="reviewSub"></p>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+</div>
+<script>
+var DATA = {"region": "الحدود الشمالية 1447", "questions": [{"section": "السؤال الأول: اختر الإجابة الصحيحة من بين الإجابات التالية", "q": "تنسلخ الحشرات من هيكلها الصلب بسبب وجود", "options": ["هيكلها الداخلي", "هيكلها الخارجي", "الأجنحة القصيرة", "البطن المنتفخة"], "answer": 1, "explain": "للحشرات هيكل خارجي صلب لا ينمو معها، فتنسلخ منه لتنمو."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة من بين الإجابات التالية", "q": "عندما تحمل النحلة حبوب اللقاح من متك الزهرة إلى ميسم زهرة أخرى على نبات آخر من نفس النوع يحدث", "options": ["التلقيح الذاتي", "التلقيح الخلطي", "التكاثر اللاجنسي", "الإخصاب الخارجي"], "answer": 1, "explain": "انتقال حبوب اللقاح بين زهرتين على نباتين مختلفين من النوع نفسه تلقيح خلطي."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة من بين الإجابات التالية", "q": "أي أنواع من الجذور الآتية يمكن أن تكون لنبات صحراوي؟", "options": ["وتدية", "ليفية", "هوائية", "عرضية"], "answer": 0, "explain": "الجذر الوتدي يمتد عميقًا في التربة ليصل إلى الماء في البيئة الصحراوية."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة من بين الإجابات التالية", "q": "أي مما يلي يسبب مرض الإنفلونزا؟", "options": ["البكتيريا", "الفيروسات", "الطلائعيات", "الفطريات"], "answer": 1, "explain": "الإنفلونزا مرض فيروسي."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة من بين الإجابات التالية", "q": "خلية ناتجة عن اندماج مشيج مذكر مع مشيج مؤنث", "options": ["الكروموسوم", "الخلية الجسمية", "اللاقحة", "الجين"], "answer": 2, "explain": "اندماج المشيجين يكوّن اللاقحة (الزيجوت)."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة من بين الإجابات التالية", "q": "السيقان الخشبية لا تحتوي على", "options": ["القشرة", "اللحاء", "الكامبيوم", "البلاستيدات الخضراء"], "answer": 3, "explain": "الساق الخشبية تحتوي القشرة واللحاء والكامبيوم، ولا تحتوي بلاستيدات خضراء."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة من بين الإجابات التالية", "q": "أي المخلوقات الحية الآتية له القدرة على التكاثر لا جنسيًا بالانقسام؟", "options": ["الفئران", "البكتيريا", "الهيدرا", "نبات النعناع"], "answer": 1, "explain": "البكتيريا تتكاثر لا جنسيًا بالانقسام الثنائي، والهيدرا بالتبرعم."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة من بين الإجابات التالية", "q": "توجد داخل الزهرة أعضاء تناسلية أنثوية وذكرية، ما الاسم الذي يطلق على العضو التناسلي الأنثوي؟", "options": ["السداة", "المتك", "الكربلة", "البتلات"], "answer": 2, "explain": "الكربلة هي العضو التناسلي الأنثوي، والسداة هي العضو الذكري."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة من بين الإجابات التالية", "q": "أي العبارات التالية لا ينطبق على التسلسل الصحيح للتصنيف؟", "options": ["المملكة مرتبة أعلى من الشعبة", "الطائفة تشمل عددًا من الرتب", "النوع يشمل عددًا من الفصائل", "الفصيلة مرتبة أقل من الطائفة"], "answer": 2, "explain": "النوع أصغر مرتبة ولا يشمل فصائل؛ الفصيلة تشمل أجناسًا وأنواعًا."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة من بين الإجابات التالية", "q": "تتنافس المخلوقات الحية فيما بينها وتفاعلها مع الأشياء غير الحية يشكل", "options": ["النظام الكوني", "النظام البيئي", "النظام الذري", "الإطار البيئي"], "answer": 1, "explain": "تفاعل المخلوقات الحية مع بعضها ومع الأشياء غير الحية يكوّن النظام البيئي."}, {"section": "السؤال الثاني (أ): أكمل الفراغات التالية بما يناسبها", "q": "العلاقة بين الدودة الشريطية وأمعاء الإنسان هي علاقة ............", "options": ["تكافل", "تطفل", "تنافس", "افتراس"], "answer": 1, "explain": "الدودة الشريطية تعيش في أمعاء الإنسان وتستفيد وتضرّه، فهي علاقة تطفل."}, {"section": "السؤال الثاني (أ): أكمل الفراغات التالية بما يناسبها", "q": "تلجأ الحيوانات للتسلل ومباغتة فريستها، مثال على تكيف سلوكي يسمى ............", "options": ["الهجرة", "البيات الشتوي", "التخفي", "السبات"], "answer": 2, "explain": "التسلل ومباغتة الفريسة دون أن تشعر تكيف سلوكي هو التخفي."}, {"section": "السؤال الثاني (أ): أكمل الفراغات التالية بما يناسبها", "q": "الوظيفة الأساسية للسداة داخل الزهرة ............", "options": ["إنتاج البويضات", "إنتاج حبوب اللقاح", "جذب الحشرات", "حماية البذور"], "answer": 1, "explain": "السداة هي العضو الذكري وتنتج حبوب اللقاح في المتك."}, {"section": "السؤال الثاني (أ): أكمل الفراغات التالية بما يناسبها", "q": "هي أمواج قوية تحدث بسبب الزلازل تسمى ............", "options": ["أمواج تسونامي", "المد والجزر", "التيارات البحرية", "الأمواج الصوتية"], "answer": 0, "explain": "الزلازل تحت المحيط تولّد أمواج تسونامي القوية."}, {"section": "السؤال الثاني (ب): أجب عما يلي", "q": "أمامك رسم توضيحي لجذر نبات، ماذا يحدث إذا أُزيل الجزء المشار إليه في الرسم أو لم يكن موجودًا؟", "options": ["ينمو النبات أسرع", "يضعف النبات وقد يموت لعدم قدرته على امتصاص الماء والأملاح وتثبيت نفسه", "تزداد أوراق النبات", "لا يتأثر النبات"], "answer": 1, "explain": "الجذر يمتص الماء والأملاح المعدنية ويثبّت النبات، فإزالته تضعفه وقد تميته."}, {"section": "السؤال الثاني (ب): أجب عما يلي", "q": "يوضح الشكل المقابل أشكالًا مختلفة من البكتيريا (١ كروية متجمعة، ٢ عصوية، ٣ حلزونية)، الشكل (٢) يمثل أي نوع من أنواع البكتيريا؟", "options": ["الكروية", "العصوية", "الحلزونية", "الخيطية"], "answer": 1, "explain": "الشكل (٢) على هيئة عصا، فهو بكتيريا عصوية."}, {"section": "السؤال الثاني (ج)", "q": "من خلال الشكل المقابل (دورة الماء)، ما الترتيب الصحيح للعمليات التي تشكل دورة الماء في الطبيعة؟", "options": ["الهطول ثم التبخر ثم التكاثف ثم التجمع", "التبخر ثم التكاثف ثم الهطول ثم التجمع والجريان", "التكاثف ثم الهطول ثم التبخر ثم التجمع", "التجمع ثم الهطول ثم التكاثف ثم التبخر"], "answer": 1, "explain": "يتبخر الماء، ثم يتكاثف مكوّنًا السحب، ثم يهطل، ثم يتجمع ويجري، وتتكرر الدورة."}, {"section": "السؤال الثالث (أ): صوّب ما تحته خط", "q": "«التجوية هي عملية نقل التربة وفتات الصخور من مكان إلى آخر» — صوّب كلمة (التجوية)", "options": ["التعرية", "الترسيب", "التجوية الكيميائية", "الزلزال"], "answer": 0, "explain": "نقل التربة وفتات الصخور من مكان إلى آخر هو التعرية، أما التجوية فتفتيت الصخور في مكانها."}, {"section": "السؤال الثالث (أ): صوّب ما تحته خط", "q": "«الزلزال فتحة في القشرة الأرضية تخرج منها الصهارة والغازات والرماد» — صوّب كلمة (الزلزال)", "options": ["البركان", "الصدع", "الجبل", "الوادي"], "answer": 0, "explain": "الفتحة التي تخرج منها الصهارة والغازات والرماد هي البركان."}, {"section": "السؤال الثالث (أ): صوّب ما تحته خط", "q": "«الرياح من أمثلة الطاقة غير المتجددة» — صوّب عبارة (غير المتجددة)", "options": ["المتجددة", "الأحفورية", "النووية", "الكيميائية"], "answer": 0, "explain": "الرياح مصدر طاقة متجدد لا ينفد."}, {"section": "السؤال الثالث (أ): صوّب ما تحته خط", "q": "«الشعبة هي أصغر مستوى في التصنيف ويحتوي على المخلوقات المتشابهة جدًا» — صوّب كلمة (الشعبة)", "options": ["المملكة", "الطائفة", "النوع", "الفصيلة"], "answer": 2, "explain": "النوع هو أصغر مستوى تصنيفي ويضم مخلوقات متشابهة جدًا."}, {"section": "السؤال الثالث (أ): صوّب ما تحته خط", "q": "«تحدث عملية الإخصاب في النباتات الزهرية في المتك» — صوّب كلمة (المتك)", "options": ["الميسم", "المبيض", "البتلة", "الساق"], "answer": 1, "explain": "الإخصاب يحدث داخل المبيض حيث توجد البويضات."}, {"section": "السؤال الثالث (أ): صوّب ما تحته خط", "q": "«التصنيف هو تقسيم الكائنات الحية إلى مجموعات ذات خصائص مختلفة» — صوّب كلمة (مختلفة)", "options": ["متشابهة", "نادرة", "صغيرة", "كبيرة"], "answer": 0, "explain": "التصنيف يجمع الكائنات في مجموعات بناءً على خصائص متشابهة."}, {"section": "السؤال الثالث (أ): صوّب ما تحته خط", "q": "«مخلوقات مهددة بالانقراض سبق لها العيش في النظام البيئي ومات جميع أفرادها» — صوّب عبارة (مهددة بالانقراض)", "options": ["منقرضة", "نادرة", "مهاجرة", "مفترسة"], "answer": 0, "explain": "إذا مات جميع أفراد النوع فهو مخلوق منقرض."}, {"section": "السؤال الثالث (أ): صوّب ما تحته خط", "q": "«التعاقب الثانوي بداية تكون مجتمع جديد في نظام بيئي يخلو من المجتمعات الأخرى» — صوّب عبارة (التعاقب الثانوي)", "options": ["التعاقب الأولي", "الانقراض", "التكيف", "التنافس"], "answer": 0, "explain": "بدء مجتمع جديد في مكان لم توجد فيه حياة من قبل هو التعاقب الأولي."}, {"section": "السؤال الثالث (ب): قارن بين التكاثر الجنسي واللاجنسي", "q": "من جدول المقارنة بين التكاثر الجنسي واللاجنسي: عدد الآباء", "options": ["الجنسي: أبوان، اللاجنسي: أب واحد", "الجنسي: أب واحد، اللاجنسي: أبوان", "كلاهما أبوان", "كلاهما أب واحد"], "answer": 0, "explain": "التكاثر الجنسي يحتاج أبوين، واللاجنسي أبًا واحدًا."}, {"section": "السؤال الثالث (ب): قارن بين التكاثر الجنسي واللاجنسي", "q": "من جدول المقارنة بين التكاثر الجنسي واللاجنسي: الخلايا الجنسية", "options": ["الجنسي: لا توجد، اللاجنسي: توجد", "الجنسي: توجد، اللاجنسي: لا توجد", "توجد في كليهما", "لا توجد في أي منهما"], "answer": 1, "explain": "في التكاثر الجنسي تتحد خلايا جنسية، وفي اللاجنسي لا توجد خلايا جنسية."}, {"section": "السؤال الثالث (ب): قارن بين التكاثر الجنسي واللاجنسي", "q": "من جدول المقارنة بين التكاثر الجنسي واللاجنسي: الأبناء", "options": ["الجنسي: مطابقون للأب، اللاجنسي: مختلفون", "الجنسي: مختلفون عن الأبوين، اللاجنسي: مطابقون للأب", "مطابقون في كليهما", "مختلفون في كليهما"], "answer": 1, "explain": "أبناء التكاثر الجنسي يختلفون عن أبويهم، وأبناء اللاجنسي نسخ مطابقة للأب."}, {"section": "السؤال الثالث (ب): قارن بين التكاثر الجنسي واللاجنسي", "q": "من جدول المقارنة بين التكاثر الجنسي واللاجنسي: هل يوجد خلط للصفات؟", "options": ["الجنسي: نعم، اللاجنسي: لا", "الجنسي: لا، اللاجنسي: نعم", "يوجد في كليهما", "لا يوجد في أي منهما"], "answer": 0, "explain": "خلط الصفات يحدث في التكاثر الجنسي فقط لاتحاد صفات الأبوين."}, {"section": "السؤال الرابع (أ): اكتب المصطلح العلمي المناسب", "q": "بقايا أو آثار مخلوق حي عاش في الماضي محفوظة في الصخور الرسوبية", "options": ["الأحافير", "المعادن", "التربة", "الرواسب"], "answer": 0, "explain": "هذا تعريف الأحافير."}, {"section": "السؤال الرابع (أ): اكتب المصطلح العلمي المناسب", "q": "استقرار الفتات الصخري والمواد الذائبة التي تنتقل بعمليات التعرية", "options": ["التجوية", "الترسيب", "التعرية", "الانصهار"], "answer": 1, "explain": "استقرار الفتات المنقول هو الترسيب."}, {"section": "السؤال الرابع (أ): اكتب المصطلح العلمي المناسب", "q": "تحول المادة من الحالة السائلة إلى الحالة الغازية", "options": ["التكاثف", "التجمد", "التبخر", "الانصهار"], "answer": 2, "explain": "تحول السائل إلى غاز هو التبخر."}, {"section": "السؤال الرابع (أ): اكتب المصطلح العلمي المناسب", "q": "نسيج ينتقل خلاله الماء والأملاح المعدنية إلى أعلى في النبات", "options": ["اللحاء", "الخشب", "القشرة", "الكامبيوم"], "answer": 1, "explain": "الخشب ينقل الماء والأملاح من الجذور إلى الأعلى."}, {"section": "السؤال الرابع (أ): اكتب المصطلح العلمي المناسب", "q": "فقدان الماء من خلال أوراق النبات يسمى", "options": ["النتح", "البناء الضوئي", "التنفس", "الامتصاص"], "answer": 0, "explain": "خروج الماء من الأوراق هو النتح."}, {"section": "السؤال الرابع (أ): اكتب المصطلح العلمي المناسب", "q": "هي المعالم الطبيعية لسطح الأرض", "options": ["المناخ", "التضاريس", "الغلاف الجوي", "التربة"], "answer": 1, "explain": "المعالم الطبيعية لسطح الأرض هي التضاريس."}, {"section": "السؤال الرابع (ب): اختر الرقم المناسب من العمود الأول", "q": "من النباتات الوعائية البذرية مغطاة البذور", "options": ["اللحاء", "الأوراق", "الصنوبر", "البامية"], "answer": 3, "explain": "البامية نبات مغطى البذور لأن بذوره داخل ثمرة."}, {"section": "السؤال الرابع (ب): اختر الرقم المناسب من العمود الأول", "q": "من النباتات الوعائية البذرية معرّاة البذور", "options": ["اللحاء", "الأوراق", "الصنوبر", "البامية"], "answer": 2, "explain": "الصنوبر من معرّاة البذور، بذوره على حراشف المخاريط."}, {"section": "السؤال الرابع (ب): اختر الرقم المناسب من العمود الأول", "q": "ينقل السكر الذي يُصنع في الأوراق إلى أجزاء النبات الأخرى", "options": ["اللحاء", "الأوراق", "الصنوبر", "الجذور"], "answer": 0, "explain": "اللحاء ينقل الغذاء (السكر) من الأوراق إلى بقية أجزاء النبات."}, {"section": "السؤال الرابع (ب): اختر الرقم المناسب من العمود الأول", "q": "تقوم بعملية البناء الضوئي", "options": ["اللحاء", "الأوراق", "الجذور", "البامية"], "answer": 1, "explain": "الأوراق هي موقع عملية البناء الضوئي لاحتوائها البلاستيدات الخضراء."}]};
+var ALL = DATA.questions;
+var LETTERS = ["أ","ب","ج","د"];
+
+function sectionsOf(list){
+  var seen=[], map={};
+  list.forEach(function(q){
+    if(!map[q.section]){ map[q.section]=[]; seen.push(q.section); }
+    map[q.section].push(q);
+  });
+  return seen.map(function(s){ return {name:s, qs:map[s]}; });
+}
+var SECTIONS = sectionsOf(ALL);
+
+function el(id){ return document.getElementById(id); }
+function show(id){
+  ["home","quiz","result"].forEach(function(s){ el(s).classList.toggle("hidden", s!==id); });
+  window.scrollTo(0,0);
+}
+
+/* home */
+el("factQ").textContent = ALL.length;
+el("factS").textContent = SECTIONS.length;
+var sl = el("sectionList");
+SECTIONS.forEach(function(sec,i){
+  var b=document.createElement("button");
+  b.className="sec-row";
+  var cnt = sec.qs.length===1 ? "سؤال واحد" : sec.qs.length===2 ? "سؤالان" : sec.qs.length+" أسئلة";
+  b.innerHTML='<span class="n">'+(i+1)+'</span><span class="t"></span><span class="c">'+cnt+'</span>';
+  b.querySelector(".t").textContent=sec.name;
+  b.addEventListener("click",function(){ start(sec.qs.slice(), "قسم: "+sec.name); });
+  sl.appendChild(b);
+});
+el("startAll").addEventListener("click",function(){ start(ALL.slice(),"الاختبار كاملًا"); });
+
+/* quiz state */
+var queue=[], idx=0, answers=[], modeName="";
+function start(qs,label){
+  queue=qs; idx=0; answers=[]; modeName=label;
+  el("modeLabel").textContent=label;
+  show("quiz");
+  renderQ();
+}
+function renderQ(){
+  var q=queue[idx];
+  el("progFill").style.width=(idx/queue.length*100)+"%";
+  el("qCounter").textContent="السؤال "+(idx+1)+" من "+queue.length;
+  el("qLeft").textContent="المتبقي: "+(queue.length-idx-1);
+  el("scorePill").textContent="✓ "+answers.filter(function(a){return a.ok;}).length;
+  el("qSection").textContent=q.section;
+  el("qText").textContent=q.q;
+  el("feedback").classList.add("hidden");
+  el("nextBtn").classList.add("hidden");
+  var box=el("opts"); box.innerHTML="";
+  q.options.forEach(function(opt,i){
+    var b=document.createElement("button");
+    b.className="opt";
+    b.innerHTML='<span class="letter">'+LETTERS[i]+'</span><span class="ot"></span>';
+    b.querySelector(".ot").textContent=opt;
+    b.addEventListener("click",function(){ pick(i); });
+    box.appendChild(b);
+  });
+}
+function pick(i){
+  var q=queue[idx], ok=(i===q.answer);
+  answers.push({q:q, picked:i, ok:ok});
+  var btns=el("opts").children;
+  for(var j=0;j<btns.length;j++){
+    btns[j].disabled=true;
+    if(j===q.answer) btns[j].classList.add("correct");
+    else if(j===i) btns[j].classList.add("wrong");
+    else btns[j].classList.add("dim");
+  }
+  el("scorePill").textContent="✓ "+answers.filter(function(a){return a.ok;}).length;
+  el("progFill").style.width=((idx+1)/queue.length*100)+"%";
+  var fb=el("feedback");
+  fb.className="feedback "+(ok?"good":"bad");
+  fb.innerHTML="<b>"+(ok?"أحسنت! إجابة صحيحة ✓":"إجابة غير صحيحة ✗")+"</b>"+
+    (ok?"":'<div>الإجابة الصحيحة: <b>'+LETTERS[q.answer]+" — "+escapeHtml(q.options[q.answer])+"</b></div>")+
+    '<div class="explain">'+escapeHtml(q.explain)+"</div>";
+  var nb=el("nextBtn");
+  nb.textContent = idx===queue.length-1 ? "عرض النتيجة" : "السؤال التالي ←";
+  nb.classList.remove("hidden");
+  nb.focus({preventScroll:true});
+}
+el("nextBtn").addEventListener("click",function(){
+  if(idx<queue.length-1){ idx++; renderQ(); }
+  else finish();
+});
+el("quitBtn").addEventListener("click",function(){
+  if(answers.length===0){ show("home"); return; }
+  queue=queue.slice(0,answers.length);
+  finish();
+});
+function escapeHtml(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+/* result */
+function finish(){
+  var total=answers.length;
+  var right=answers.filter(function(a){return a.ok;}).length;
+  var wrong=answers.filter(function(a){return !a.ok;});
+  var pct=total?Math.round(right/total*100):0;
+  el("resultTitle").textContent = modeName==="الاختبار كاملًا" ? "نتيجتك في الاختبار" : "نتيجتك في التدريب";
+  el("ringPct").textContent=pct+"%";
+  el("ringScore").textContent=right+" من "+total+" إجابة صحيحة";
+  el("ringArc").style.strokeDashoffset = 402-(402*pct/100);
+  el("ringArc").style.stroke = pct>=70 ? "var(--teal)" : (pct>=50 ? "var(--amber)" : "var(--bad)");
+  el("resultMsg").textContent =
+    pct===100 ? "ممتاز! أجبت عن كل الأسئلة إجابة صحيحة. أنت جاهز للاختبار بإذن الله." :
+    pct>=85 ? "رائع! مستواك قوي جدًا، راجع الأخطاء القليلة لتصل إلى العلامة الكاملة." :
+    pct>=70 ? "جيد جدًا! راجع أخطاءك وتدرّب عليها لتثبيت المعلومة." :
+    pct>=50 ? "بداية طيبة. راجع الشروحات في الأسفل ثم أعد التدرب على الأخطاء." :
+              "لا بأس، التدريب هو الطريق. راجع كل خطأ وشرحه ثم حاول مرة أخرى.";
+
+  /* per-section breakdown */
+  var secs=sectionsOf(answers.map(function(a){return a.q;}));
+  var bd=el("breakdown"); bd.innerHTML="";
+  secs.forEach(function(sec){
+    var inSec=answers.filter(function(a){return a.q.section===sec.name;});
+    var okN=inSec.filter(function(a){return a.ok;}).length;
+    var p=Math.round(okN/inSec.length*100);
+    var row=document.createElement("div");
+    row.className="bar-row";
+    row.innerHTML='<div class="lbl"><span class="ln"></span><span>'+okN+" / "+inSec.length+"</span></div>"+
+      '<div class="bar"><i class="'+(p<70?"low":"")+'" style="width:'+p+'%"></i></div>';
+    row.querySelector(".ln").textContent=sec.name;
+    bd.appendChild(row);
+  });
+  el("breakdownCard").classList.toggle("hidden", secs.length<2);
+
+  /* mistakes review */
+  var rm=el("retryMistakes");
+  if(wrong.length){
+    rm.textContent="تدرّب على أخطائك فقط ("+wrong.length+")";
+    rm.classList.remove("hidden");
+    rm.onclick=function(){
+      start(wrong.map(function(a){return a.q;}), "تدريب الأخطاء");
+    };
+  } else rm.classList.add("hidden");
+
+  el("reviewTitle").textContent = wrong.length ? "مراجعة الأخطاء ("+wrong.length+")" : "مراجعة الأخطاء";
+  el("reviewSub").textContent = wrong.length
+    ? "هذه الأسئلة التي أخطأت فيها، مع الإجابة الصحيحة وشرحها."
+    : "لا توجد أخطاء في هذه المحاولة. أحسنت!";
+  var rl=el("reviewList"); rl.innerHTML="";
+  wrong.forEach(function(a,n){
+    var d=document.createElement("div");
+    d.className="review-item";
+    d.innerHTML='<div class="rsec"></div><div class="rq"></div>'+
+      '<div class="ans-line yours">إجابتك: '+LETTERS[a.picked]+" — "+escapeHtml(a.q.options[a.picked])+"</div>"+
+      '<div class="ans-line right">الإجابة الصحيحة: '+LETTERS[a.q.answer]+" — "+escapeHtml(a.q.options[a.q.answer])+"</div>"+
+      '<div class="ans-line expl">'+escapeHtml(a.q.explain)+"</div>";
+    d.querySelector(".rsec").textContent=a.q.section;
+    d.querySelector(".rq").textContent=(n+1)+". "+a.q.q;
+    rl.appendChild(d);
+  });
+
+  show("result");
+}
+el("restartBtn").addEventListener("click",function(){ start(ALL.slice(),"الاختبار كاملًا"); });
+el("homeBtn").addEventListener("click",function(){ show("home"); });
+</script>
+</body>
+</html>

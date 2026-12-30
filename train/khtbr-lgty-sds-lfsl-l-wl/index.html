@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>اختبار لغتي سادس الفصل الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1e8; --card:#fffdf7; --ink:#1c2b26; --muted:#5d6f66;
+  --teal:#0d6e5f; --teal-dark:#084f43; --gold:#c79a2e; --gold-soft:#f3e5bd;
+  --line:#e2dbc8; --ok:#177245; --ok-bg:#e2f4e8; --bad:#b3261e; --bad-bg:#fbe7e4;
+  --opt:#ffffff; --opt-line:#ddd5bd; --shadow:0 10px 30px rgba(28,43,38,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101714; --card:#1a2420; --ink:#eef3ee; --muted:#a7b8ad;
+    --teal:#2fbfa5; --teal-dark:#7fe0cd; --gold:#e3bc55; --gold-soft:#3a331e;
+    --line:#2c3a33; --ok:#5fd68f; --ok-bg:#173325; --bad:#ff9a92; --bad-bg:#3d1f1c;
+    --opt:#212e28; --opt-line:#37463d; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  background:var(--bg); color:var(--ink);
+  min-height:100dvh;
+}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+header.top{text-align:center;padding:14px 0 6px}
+.badge{display:inline-block;background:var(--gold-soft);color:var(--teal-dark);border:1px solid var(--gold);
+  border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600}
+h1{font-size:clamp(28px,7vw,40px);margin:12px 0 4px;font-weight:700;line-height:1.25}
+.sub{color:var(--muted);font-size:16px;margin:0}
+.orn{color:var(--gold);font-size:20px;letter-spacing:8px;margin:10px 0 2px}
+h2{font-size:20px;margin:26px 0 12px}
+.models{display:grid;gap:14px}
+@media(min-width:560px){.models{grid-template-columns:1fr 1fr}}
+.model{
+  text-align:right;font:inherit;cursor:pointer;width:100%;
+  background:var(--card);border:1.5px solid var(--line);border-radius:18px;
+  padding:20px;box-shadow:var(--shadow);color:var(--ink);
+  transition:border-color .15s, transform .15s;
+}
+.model:active{transform:scale(.985)}
+.model:hover{border-color:var(--teal)}
+.model .region{font-size:22px;font-weight:700;color:var(--teal-dark)}
+.model .meta{color:var(--muted);margin-top:6px;font-size:14.5px;line-height:1.7}
+.model .go{margin-top:14px;display:inline-block;background:var(--teal);color:#fff;
+  padding:9px 20px;border-radius:999px;font-weight:600;font-size:15px}
+@media (prefers-color-scheme: dark){.model .go{color:#0b1713}}
+.how{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:22px}
+.how p{margin:0;line-height:1.9;color:var(--muted);font-size:15px}
+.how b{color:var(--ink)}
+.hidden{display:none!important}
+.qhead{display:flex;align-items:center;gap:10px;margin:8px 0 14px;flex-wrap:wrap}
+.back{font:inherit;cursor:pointer;background:none;border:1.5px solid var(--line);color:var(--ink);
+  border-radius:999px;padding:8px 16px;font-weight:600;min-height:40px}
+.qmodel{font-weight:700;color:var(--teal-dark)}
+.score-live{margin-inline-start:auto;background:var(--gold-soft);border:1px solid var(--gold);
+  border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:8px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));
+  border-radius:999px;transition:width .35s ease}
+.qcount{color:var(--muted);font-size:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:22px 20px;box-shadow:var(--shadow)}
+.chip{display:inline-block;background:var(--gold-soft);color:var(--teal-dark);
+  border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+.passage-toggle{font:inherit;cursor:pointer;width:100%;text-align:right;background:none;
+  border:1.5px dashed var(--gold);color:var(--teal-dark);border-radius:14px;
+  padding:11px 16px;font-weight:700;font-size:15px;margin-bottom:14px;min-height:44px}
+.passage{font-family:"Amiri",serif;font-size:19px;line-height:2.05;
+  background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;
+  padding:16px 18px;margin-bottom:16px;max-height:240px;overflow-y:auto}
+.qtext{font-size:20px;font-weight:600;line-height:1.85;margin:0 0 18px}
+.opts{display:grid;gap:11px}
+.opt{font:inherit;cursor:pointer;text-align:right;width:100%;
+  background:var(--opt);border:1.5px solid var(--opt-line);border-radius:15px;
+  padding:14px 16px;font-size:17.5px;line-height:1.7;color:var(--ink);
+  display:flex;gap:12px;align-items:flex-start;min-height:54px;
+  transition:border-color .12s, background .12s}
+.opt .letter{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+  border:1.5px solid var(--gold);color:var(--teal-dark);font-weight:700;
+  display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:2px}
+.opt:not(:disabled):hover{border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:.92}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok)}
+.opt.correct .letter{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+.feedback{margin-top:18px;border-radius:15px;padding:16px 18px;line-height:1.85;font-size:16px}
+.feedback.ok{background:var(--ok-bg);border:1px solid var(--ok)}
+.feedback.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.feedback .verdict{font-weight:700;font-size:17.5px;margin-bottom:4px}
+.feedback.ok .verdict{color:var(--ok)}
+.feedback.bad .verdict{color:var(--bad)}
+.next{font:inherit;cursor:pointer;width:100%;margin-top:18px;border:none;
+  background:var(--teal);color:#fff;font-size:18px;font-weight:700;
+  padding:15px;border-radius:15px;min-height:56px}
+@media (prefers-color-scheme: dark){.next{color:#0b1713}}
+.next:active{transform:scale(.99)}
+.result{text-align:center}
+.ring{width:150px;height:150px;margin:10px auto 6px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center}
+.ring .pct b{font-size:38px;line-height:1}
+.ring .pct span{color:var(--muted);font-size:13.5px;margin-top:4px}
+.verdict-big{font-size:23px;font-weight:700;margin:8px 0 2px}
+.frac{color:var(--muted);margin:0 0 6px}
+.sections{text-align:right;margin-top:20px}
+.sec-row{margin-bottom:14px}
+.sec-row .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:5px;gap:10px}
+.sec-row .lbl b{font-weight:600}
+.sec-bar{height:9px;background:var(--line);border-radius:999px;overflow:hidden}
+.sec-bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.actions{display:grid;gap:11px;margin-top:24px}
+.btn{font:inherit;cursor:pointer;border-radius:15px;padding:15px;font-size:17px;font-weight:700;min-height:56px}
+.btn.primary{background:var(--teal);color:#fff;border:none}
+@media (prefers-color-scheme: dark){.btn.primary{color:#0b1713}}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.mistake{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:18px;margin-bottom:13px;text-align:right}
+.mistake .mq{font-weight:600;line-height:1.8;margin:0 0 10px;font-size:16.5px}
+.mistake .line{line-height:1.8;font-size:15.5px;margin:3px 0}
+.mistake .yours{color:var(--bad)}
+.mistake .right{color:var(--ok);font-weight:600}
+.mistake .why{color:var(--muted)}
+.perfect{text-align:center;color:var(--ok);font-weight:700;font-size:18px;padding:14px}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:30px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="home">
+    <header class="top">
+      <span class="badge">تدريب الاختبارات المركزية</span>
+      <h1>لغتي الجميلة</h1>
+      <p class="sub">الصف السادس الابتدائي — الفصل الدراسي الأول</p>
+      <div class="orn">✦ ✦ ✦</div>
+    </header>
+    <h2>اختر النموذج وابدأ التدريب</h2>
+    <div class="models" id="models"></div>
+    <div class="how">
+      <p><b>كيف تتدرب؟</b> أجب عن كل سؤال باللمس، وستظهر لك الإجابة الصحيحة فورًا مع شرح مبسط. في النهاية سترى نتيجتك ودرجاتك في كل قسم، ويمكنك إعادة تدريب أخطائك فقط حتى تتقنها.</p>
+    </div>
+    <footer>أسئلة من نماذج الاختبارات المركزية الحديثة لمادة لغتي — سادس ابتدائي، الفصل الأول.</footer>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="qhead">
+      <button class="back" id="quitBtn">‹ النماذج</button>
+      <span class="qmodel" id="qModel"></span>
+      <span class="score-live" id="scoreLive"></span>
+    </div>
+    <div class="progress"><i id="progFill"></i></div>
+    <div class="qcount" id="qCount"></div>
+    <div class="card">
+      <span class="chip" id="qSection"></span>
+      <button class="passage-toggle hidden" id="passageToggle">📖 عرض النص القرائي</button>
+      <div class="passage hidden" id="passageBox"></div>
+      <p class="qtext" id="qText"></p>
+      <div class="opts" id="opts"></div>
+      <div class="feedback hidden" id="feedback"></div>
+      <button class="next hidden" id="nextBtn">السؤال التالي ←</button>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card result">
+      <span class="chip" id="rModel"></span>
+      <div class="ring">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="66" fill="none" stroke="var(--line)" stroke-width="12"/>
+          <circle id="ringArc" cx="75" cy="75" r="66" fill="none" stroke="var(--teal)"
+            stroke-width="12" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="414.7"/>
+        </svg>
+        <div class="pct"><b id="rPct">٠٪</b><span>النتيجة</span></div>
+      </div>
+      <p class="verdict-big" id="rVerdict"></p>
+      <p class="frac" id="rFrac"></p>
+      <div class="sections" id="rSections"></div>
+      <div class="actions">
+        <button class="btn primary hidden" id="retryMistakes">🎯 تدريب الأخطاء فقط</button>
+        <button class="btn ghost" id="retryModel">إعادة النموذج كاملًا</button>
+        <button class="btn ghost" id="toHome">اختيار نموذج آخر</button>
+      </div>
+    </div>
+    <h2 id="mistakesTitle">مراجعة الأخطاء</h2>
+    <div id="mistakes"></div>
+  </section>
+
+</div>
+<script>
+var DATA = {"grade": 6, "models": [{"questions": [{"answer": 2, "explain": "ذُكر في النص أنها واحة جميلة تقع في قلب الصحراء.", "options": ["في الجبال.", "في قلب المدينة.", "في قلب الصحراء.", "بالقرب من البحر."], "q": "النص: «في يوم مشمس من أيام العطلة، قررت عائلة عمر القيام برحلة إلى \"واحة الخُضرة\"، وهي واحة جميلة تقع في قلب الصحراء. انطلقوا باكرًا في سيارتهم... وكان عمر وأخته الصغيرة يارا متحمسين جدًا لهذه الرحلة... ظهرت فجأة مجموعة من الأشجار الخضراء العملاقة، تُحيط ببحيرة مياه صافية زرقاء. كانت صورة خلابة وكأنها جنة في وسط الصحراء القاحلة... بينما كان والدهما يشرح لهم كيف تكونت هذه الواحة، وكيف أن المياه الجوفية تتدفق من تحت الأرض لتروي الأشجار والنباتات... شعر الجميع بالسلام والجمال في الطبيعة... كان عمر يفكر في كم هي عظيمة نِعَم الله، التي حولت أرضًا جافة إلى جنة خضراء نستمتع بجمالها». أين تقع \"واحة الخُضرة\" التي زارتها عائلة عمر؟", "section": "الفهم القرائي - رحلة إلى الواحة"}, {"answer": 3, "explain": "أخته الصغيرة اسمها يارا كما ورد في النص.", "options": ["لارا", "سارة", "خولة", "يارا"], "q": "ما اسم أخت عمر التي رافقته في الرحلة؟", "section": "الفهم القرائي - رحلة إلى الواحة"}, {"answer": 1, "explain": "الصحراء القاحلة هي الجرداء الخالية من النبات والماء.", "options": ["الخصبة", "الجرداء", "الممطرة", "الباردة"], "q": "المرادف لكلمة \"القاحلة\" في النص هو:", "section": "الفهم القرائي - رحلة إلى الواحة"}, {"answer": 3, "explain": "العملاقة تعني الضخمة جدًا، وضدها الصغيرة.", "options": ["الكبيرة", "الهائلة", "العظيمة", "الصغيرة"], "q": "ضد كلمة \"العملاقة\" في جملة \"ظهرت مجموعة من الأشجار العملاقة\" هو:", "section": "الفهم القرائي - رحلة إلى الواحة"}, {"answer": 1, "explain": "مفرد النخيل: نخلة.", "options": ["نخل", "نخلة", "نخيلات", "أنخال"], "q": "مفرد كلمة \"النخيل\" هو:", "section": "الفهم القرائي - رحلة إلى الواحة"}, {"answer": 3, "explain": "جمع صندوق: صناديق.", "options": ["صندوقات", "صنادق", "صندوقان", "صناديق"], "q": "جمع كلمة \"صندوق\" هو:", "section": "الفهم القرائي - رحلة إلى الواحة"}, {"answer": 1, "explain": "فكّر عمر في عظمة نعم الله وشعر الجميع بالسلام والجمال.", "options": ["مليئة بالخوف من طريق العودة.", "مليئة بالإعجاب والشكر لنعم الله.", "مليئة بالحزن لأن العطلة انتهت.", "مليئة بالملل من المكان."], "q": "من خلال النص، يمكننا أن نستنتج أن مشاعر (عمر) وأسرته عند مغادرة الواحة كانت:", "section": "الفهم القرائي - رحلة إلى الواحة"}, {"answer": 0, "explain": "النص يصف جمال الواحة ونعمة الماء والخضرة في الصحراء.", "options": ["جمال الطبيعة ونعم الله المتنوعة.", "أهمية السفر بالسيارة.", "خطورة الصحراء.", "طريقة بناء قلاع الرمل."], "q": "الفكرة الرئيسة التي يدور حولها النص هي:", "section": "الفهم القرائي - رحلة إلى الواحة"}, {"answer": 1, "explain": "شرح الوالد أن المياه الجوفية تتدفق من تحت الأرض فتروي الأشجار والنباتات.", "options": ["بمياه الأمطار المتجمعة فوق الرمال.", "بتدفق المياه الجوفية من تحت الأرض لتروي الأشجار والنباتات.", "بنقل الماء إليها بالسيارات.", "بفيضان نهر قريب منها."], "q": "باستخدام معلومات من النص، كيف تكونت الواحة؟", "section": "الفهم القرائي - رحلة إلى الواحة"}, {"answer": 0, "explain": "المقصود الخليفة عمر بن الخطاب رضي الله عنه الذي رآه رسول كسرى بين الرعية بلا حرس.", "options": ["عمر بن الخطاب رضي الله عنه", "عمر بن عبد العزيز رحمه الله", "عمرو بن العاص رضي الله عنه", "عمر الخيام"], "q": "النص الشعري: «وراعَ صاحبُ كسرى أن رأى عمرا / بينَ الرعيةِ عُطْلًا وهو راعيها *** وعهدهُ بملوكِ الفرسِ أنَّ لها / سورًا من الجندِ والأحراسِ يَحميها». من هو (عُمَر) المقصود في البيت الأول؟", "section": "النص الشعري"}, {"answer": 1, "explain": "يقول الشاعر إن ملوك الفرس لهم سور من الجند والأحراس يحميها.", "options": ["يعيشون بين الرعية بلا حرس.", "لهم سور من الجند والأحراس يحميهم.", "ينامون تحت ظل شجرة.", "يسافرون وحدهم في الصحراء."], "q": "في البيت الثاني وصف لملوك الفرس وكيف يعيشون في قصورهم، ما هذا الوصف؟", "section": "النص الشعري"}, {"answer": 1, "explain": "بئس فعل ذم، فالأسلوب أسلوب ذم.", "options": ["أسلوب مدح", "أسلوب ذم", "أسلوب تحذير", "أسلوب إغراء"], "q": "ما نوع الأسلوب في: «بئس الخلق الكذب»؟", "section": "التراكيب اللغوية - الأسلوب اللغوي"}, {"answer": 2, "explain": "إياك تُستخدم للتحذير من الإهمال.", "options": ["أسلوب مدح", "أسلوب ذم", "أسلوب تحذير", "أسلوب إغراء"], "q": "ما نوع الأسلوب في: «إياك والإهمال»؟", "section": "التراكيب اللغوية - الأسلوب اللغوي"}, {"answer": 2, "explain": "نعم فعل مدح، والمخصوص بالمدح هو الصدق.", "options": ["بئس الخلق الكذب.", "إياك والإهمال.", "نعم الخلق الصدق.", "الاجتهاد الاجتهاد."], "q": "أي جملة مما يأتي مثال صحيح لأسلوب مدح؟", "section": "التراكيب اللغوية - الأسلوب اللغوي"}, {"answer": 2, "explain": "كان وأخواتها أفعال ناسخة ترفع المبتدأ (اسمها) وتنصب الخبر.", "options": ["ليت", "لعل", "كان", "أن"], "q": "الفعل الذي يرفع المبتدأ وينصب الخبر:", "section": "الوظيفة النحوية"}, {"answer": 1, "explain": "صار فعل ناسخ، والولدُ اسمها مرفوع وعلامة رفعه الضمة.", "options": ["فاعل مرفوع", "اسم صار مرفوع", "خبر صار منصوب", "اسم صار منصوب"], "q": "في الجملة: «صار الولدُ رجلًا»، ما إعراب كلمة \"الولدُ\"؟", "section": "الوظيفة النحوية"}, {"answer": 0, "explain": "إنَّ تنصب الاسم وترفع الخبر، فمفيدٌ خبر إنَّ مرفوع.", "options": ["خبر إن مرفوع", "اسم إن منصوب", "خبر إن منصوب", "خبر المبتدأ مرفوع"], "q": "في الجملة: «إنَّ العلمَ مفيدٌ»، ما إعراب كلمة \"مفيدٌ\"؟", "section": "الوظيفة النحوية"}, {"answer": 2, "explain": "ليس فعل ناسخ يفيد النفي.", "options": ["كان الجو جميلًا", "صار الماء ثلجًا", "ليس الغش مقبولًا", "إن الحق قوي"], "q": "أي الجمل الآتية تحتوي على فعل ناسخ يفيد النفي؟", "section": "الوظيفة النحوية"}, {"answer": 1, "explain": "لعلَّ حرف ناسخ يفيد الرجاء والترجي.", "options": ["ليت الشباب يعود", "لعل الغيث يأتي", "كأنك جبل", "إن الرحلة ممتعة"], "q": "أي الجمل الآتية تحتوي على حرف ناسخ يفيد الرجاء؟", "section": "الوظيفة النحوية"}, {"answer": 1, "explain": "البردُ اسم كان مرفوع وعلامة رفعه الضمة الظاهرة.", "options": ["خبر كان منصوب", "اسم كان مرفوع وعلامة رفعه الضمة", "فاعل مرفوع", "مبتدأ مرفوع"], "q": "أعرب ما تحته خط في الجملة التالية: «كان البردُ شديدًا»، إعراب كلمة (البردُ):", "section": "الوظيفة النحوية"}, {"answer": 1, "explain": "اسم المفعول من الثلاثي على وزن مفعول: مرسوم.", "options": ["راسم", "مرسوم", "رسم", "مرسم"], "q": "ما اسم المفعول من الفعل «رَسَمَ»؟", "section": "الصنف اللغوي"}, {"answer": 2, "explain": "اسم المفعول من كتب على وزن مفعول: مكتوب.", "options": ["كاتب", "مكتبة", "مكتوب", "كتابة"], "q": "ما اسم المفعول من الفعل «كَتَبَ»؟", "section": "الصنف اللغوي"}, {"answer": 1, "explain": "الغسالة آلة تُستخدم لغسل الأطباق، على وزن فعّالة.", "options": ["أمي", "غسالة", "أطباق", "اشترت"], "q": "ما اسم الآلة في الجملة: «اشترت أمي غَسَّالَةَ أطباقٍ»؟", "section": "الصنف اللغوي"}, {"answer": 2, "explain": "المنشار آلة النشر التي يستخدمها النجار.", "options": ["النجار", "يستخدم", "المنشار", "لا يوجد اسم آلة"], "q": "ما اسم الآلة في الجملة: «يستخدمُ النجارُ المِنشارَ»؟", "section": "الصنف اللغوي"}, {"answer": 1, "explain": "اسم الفاعل من الثلاثي على وزن فاعل: فاهم.", "options": ["مفهوم", "فاهم", "فهم", "مفهم"], "q": "ما اسم الفاعل من الفعل «فَهِمَ»؟", "section": "الصنف اللغوي"}, {"answer": 2, "explain": "المفتاح آلة الفتح، على وزن مفعال.", "options": ["فاتح", "مفتوح", "مفتاح", "فتحة"], "q": "ما اسم الآلة من الفعل «فَتَحَ»؟", "section": "الصنف اللغوي"}, {"answer": 1, "explain": "أحمد اسم علم همزته همزة قطع تُنطق وتُكتب.", "options": ["همزة وصل", "همزة قطع", "همزة متوسطة", "همزة متطرفة"], "q": "كلمة «أحمد» همزتها:", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 1, "explain": "استغفار مصدر فعل سداسي، همزته همزة وصل.", "options": ["همزة قطع", "همزة وصل", "همزة متوسطة", "همزة متطرفة"], "q": "كلمة «استغفار» همزتها:", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 1, "explain": "تُحذف ألف ابن إذا وقعت بين علمين: محمد بن عبد الرحمن.", "options": ["ابن", "بن", "ابنُ", "بني"], "q": "ضع كلمة (ابن - بن) في مكانها المناسب كتابة إملائية صحيحة: «حضر محمد .......... عبد الرحمن».", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 1, "explain": "تثبت ألف ابن إذا جاءت في أول الكلام: ابن النفيس.", "options": ["بن", "ابن", "بني", "ابنة"], "q": "ضع كلمة (ابن - بن) في مكانها المناسب كتابة إملائية صحيحة: «.......... النفيس أحد أبرز العلماء العرب والمسلمين».", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 0, "explain": "الهمزة المتوسطة مكسورة فتُكتب على نبرة: تطمئنُّ.", "options": ["تطمئنُّ", "تطمانُّ", "تطمؤنُّ", "تطمئن"], "q": "صِل حروف الكلمة واكتبها بشكل صحيح وفق قواعد الإملاء: «تَ طْ مَ ءِ نُّ»", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 1, "explain": "الهمزة مفتوحة وما قبلها مفتوح فتُكتب على ألف: سأل.", "options": ["سئل", "سأل", "سؤل", "سال"], "q": "صِل حروف الكلمة واكتبها بشكل صحيح وفق قواعد الإملاء: «سَ ءَ لَ»", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 2, "explain": "الهمزة متطرفة وما قبلها ساكن فتُكتب على السطر: بطءٌ.", "options": ["بطؤٌ", "بطئٌ", "بطءٌ", "بطأٌ"], "q": "صِل حروف الكلمة واكتبها بشكل صحيح وفق قواعد الإملاء: «بُ طْ ءٌ»", "section": "المهارات الكتابية - الظاهرة الإملائية"}, {"answer": 1, "explain": "حرفا العين والخاء ينزل جزء منهما عن السطر في خط النسخ.", "options": ["ف - د", "ع - خ", "ع - ف", "خ - د"], "q": "ما الحرفان النازلان عن السطر من مجموعة الحروف بين الأقواس: ( ع - ف - خ - د )؟", "section": "المهارات الكتابية - الرسم الكتابي"}], "region": "الحدود الشمالية 1447هـ"}, {"questions": [{"answer": 2, "explain": "استضافت مدينة جدة المؤتمر كما ورد في النص ونموذج الإجابة.", "options": ["مكة المكرمة.", "المدينة المنورة.", "جدة.", "الطائف."], "q": "النص باختصار من الورقة: «تُعدُّ مكة المكرمة قلب العالم الإسلامي... وفي هذا السياق الإيماني أُقيم مؤتمر الحج ومعرضه لعام 1447هـ، تحت شعار: \"من مكة إلى العالم\"، برعاية خادم الحرمين الشريفين -حفظه الله- واستضافته مدينة جدة؛ لعرض تاريخ الحج وتطوّر خدماته، ناقش المؤتمر محاور عدة، منها: خدمة الحرمين الشريفين، وتاريخ الحج، والهوية البصرية، ودور الحج في المجتمع، والتقنيات الحديثة التي تُعزّز الخدمات... وقد شاركت جهات وطنية متنوعة، من أبرزها دارة الملك عبد العزيز، التي عرضت صورًا ووثائق وخرائط، تُبرز تاريخ الحج وجهود المملكة عبر العصور... واستعرضت الجهات الصحية جهودها ومبادراتها في خدمة الحجاج، وإدارة الحشود». أُقيم مؤتمر الحج ومعرضه لعام 1447هـ في مدينة:", "section": "الفهم القرائي - مؤتمر الحج ومعرضه لعام 1447هـ"}, {"answer": 0, "explain": "العريق يعني القديم الأصيل، وضده الحديث.", "options": ["الحديث.", "العميق.", "القديم.", "العتيق."], "q": "(تاريخُ الحجِّ العريقِ)، ضدُّ كلمة «العريق» في العبارة هو:", "section": "الفهم القرائي - مؤتمر الحج ومعرضه لعام 1447هـ"}, {"answer": 3, "explain": "عرضت الدارة صورًا ووثائق وخرائط تُبرز تاريخ الحج وجهود المملكة.", "options": ["تطوير واجهات المبنى.", "تسهيل حركة الزوار.", "إدارة أنظمة المرور.", "إبراز تاريخ الحج عالميًا."], "q": "من أهداف مشاركة دارة الملك عبد العزيز، وفق ما ورد في النص:", "section": "الفهم القرائي - مؤتمر الحج ومعرضه لعام 1447هـ"}, {"answer": 1, "explain": "مشاركة الجهات حقيقة واقعة، ووصف الجهة الصحية بأنها الأبرز رأي.", "options": ["رأي - رأي.", "حقيقة - رأي.", "حقيقة - حقيقة.", "رأي - حقيقة."], "q": "(شاركت جهات وطنية في معرض الحج)، (الجهة الصحية تُعدُّ الأبرز في المعرض)، العبارتان السابقتان تُمثّلان على الترتيب:", "section": "الفهم القرائي - مؤتمر الحج ومعرضه لعام 1447هـ"}, {"answer": 2, "explain": "استعرضت الجهات الصحية جهودها في خدمة الحجاج صحيًا وتوفير الخدمات الطبية.", "options": ["إقامة عروض ثقافية.", "تنظيم رحلات سياحية.", "توفير خدمات طبية.", "تقديم الإرشاد الديني."], "q": "الدور الرئيس للجهات الصحية في الحج وفق ما ورد في النص هو:", "section": "الفهم القرائي - مؤتمر الحج ومعرضه لعام 1447هـ"}, {"answer": 0, "explain": "مشاركة جهات متنوعة تعمل معًا تدل على تكامل الجهود.", "options": ["تكامل الجهود.", "تزايد الوفود.", "تنافس المشاركين.", "تراجع الأداء."], "q": "تدلُّ مشاركة العديد من الجهات الوطنية في مؤتمر الحج ومعرضه على:", "section": "الفهم القرائي - مؤتمر الحج ومعرضه لعام 1447هـ"}, {"answer": 3, "explain": "المحاور المذكورة: خدمة الحرمين، تاريخ الحج، الهوية البصرية، دور الحج، التقنيات الحديثة، وليس الرياضة الترفيهية.", "options": ["تاريخ الحج.", "الهوية البصرية.", "التقنيات الحديثة.", "الرياضة الترفيهية."], "q": "أيٌّ مما يأتي لا يُعدُّ من المحاور التي ناقشها مؤتمر الحج ومعرضه لعام 1447هـ؟", "section": "الفهم القرائي - مؤتمر الحج ومعرضه لعام 1447هـ"}, {"answer": 0, "explain": "وفق نموذج الإجابة: خدمة ضيوف الرحمن محور رئيس في رؤية 2030 وتسخير الإمكانات لخدمتهم.", "options": ["جعلت خدمة ضيوف الرحمن محورًا رئيسًا ضمن أهداف رؤية 2030 الاستراتيجية، وحرصت على تسخير جميع إمكاناتها لخدمة ضيوف الرحمن ضمن منظومة متكاملة.", "اكتفت بعقد مؤتمر واحد لعرض تاريخ الحج.", "تركت خدمة الحجاج للجهات الصحية فقط.", "أجّلت تطوير خدمات الحج إلى ما بعد رؤية 2030."], "q": "وضعت المملكة العربية السعودية خدمة بيت الله والحجاج في مقدّمة أولوياتها، وضح ذلك من خلال الفقرة الأخيرة في النص. أي إجابة توضح ذلك؟", "section": "الفهم القرائي - مؤتمر الحج ومعرضه لعام 1447هـ"}, {"answer": 1, "explain": "وفق نموذج الإجابة: الشعار يدل على عالمية رسالة الحج المنطلقة من مكة.", "options": ["أن المؤتمر مقتصر على أهل مكة فقط.", "أن الحج رسالة عالمية تنطلق من مكة لتصل إلى جميع المسلمين في مختلف الدول، ويُبرز دور المملكة في خدمة الحجاج وإيصال صورة الحج وتطوّر خدماته إلى العالم كله.", "أن المعرض سيُنقل إلى دولة أخرى.", "أن الحجاج يأتون من مكة فقط."], "q": "ما دلالة اختيار شعار المؤتمر «من مكة إلى العالم»؟", "section": "الفهم القرائي - مؤتمر الحج ومعرضه لعام 1447هـ"}, {"answer": 2, "explain": "نوم عمر فوق التراب تحت الشجرة يدل على زهده وتواضعه.", "options": ["الفقر.", "الضعف.", "الزهد.", "الكِبَر."], "q": "قال الشاعر في نص عمر بن الخطاب - رضي الله عنه - ورسول كسرى: «فوق الثرى تحت ظل الدَّوْحِ مُشتملًا *** ببُردةٍ كاد طُولُ العهدِ يُبليها». المعنى الذي يدل عليه قول الشاعر: (فوق الثرى) هو:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 3, "explain": "صغُر في عينه ما كان يُكبِّره من ملوك الفرس بعد رؤية تواضع عمر.", "options": ["التباهي بعد التواضع.", "الإعجاب والتقدير.", "التعظيم والتهويل.", "الاستصغار بعد الإكبار."], "q": "وقال الشاعر: «فهانَ في عينِهِ ما كانَ يُكبِرُهُ *** من الأكاسرِ والدُّنيا بأيديها». الشعور الذي انتاب رسول كسرى تجاه ملوك الفرس، عندما رأى عمر - رضي الله عنه - نائمًا تحت ظل الشجرة هو:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 1, "explain": "نعم فعل مدح، فالجملة أسلوب مدح.", "options": ["ما أجملَ الطبيعةَ.", "نِعمَ الطالبُ المتفوقُ.", "صالحٌ صديقٌ وفيٌّ.", "الأمانةُ صفةٌ محمودةٌ."], "q": "الجملة المشتملة على أسلوب مدح:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 2, "explain": "المخصوص بالذم هو الغدر، وهو المقصود بالذم بعد بئس.", "options": ["بئسَ.", "يا بني.", "الغدرُ.", "الخلق."], "q": "(يا بُنيَّ، بئسَ الخُلُقُ الغدرُ)، المخصوص بالذم في الجملة:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 0, "explain": "تثبت ألف ابن في أول الكلام (ابن عباس)، وتُحذف بين علمين (خالد بن الوليد).", "options": ["ابن - بن.", "بن - بن.", "بن - ابن.", "ابن - ابن."], "q": "(...... عباسٍ صحابيٌّ جليل)، (خالدٌ ...... الوليدِ قائدٌ عظيم)، الكلمتان الصحيحتان إملائيًا لملء الفراغين على الترتيب:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 1, "explain": "ماضي الفعل الرباعي همزته همزة قطع.", "options": ["ثلاثي.", "رباعي.", "خماسي.", "سداسي."], "q": "(أخبَرَ المجتهدُ والديهِ بالتفوقِ)، الفعل الماضي «أخبَرَ» همزته همزة قطع لأنه:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 2, "explain": "الهمزة ساكنة وما قبلها مفتوح، والفتحة أقوى من السكون فتُكتب على ألف.", "options": ["مضموم.", "مكسور.", "مفتوح.", "ساكن."], "q": "رُسِمت الهمزة المتوسطة في الفعل (يأكلُ) على الألف؛ لأنَّ الهمزة ساكنة وما قبلها:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 1, "explain": "همزة الهدوء متطرفة وما قبلها ساكن فتُكتب على السطر.", "options": ["اللؤلؤ.", "الهدوء.", "قارئ.", "قرأ."], "q": "الكلمة المنتهية بهمزة متطرفة على السطر هي:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 2, "explain": "الفرّامة آلة الفرم، على وزن فعّالة.", "options": ["اسم فاعل.", "اسم مفعول.", "اسم آلة.", "اسم مكان."], "q": "(اشتريتُ من السوقِ فرَّامةً)، نوع المشتق (فرَّامة)؟", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 0, "explain": "الحاسوب آلة تُستخدم في التعليم عن بعد، على وزن فاعول.", "options": ["الحاسوب.", "وسيلة.", "رئيسة.", "التعليم."], "q": "(الحاسوبُ وسيلةٌ رئيسةٌ في التعليمِ عن بُعدٍ)، اسم الآلة في العبارة السابقة هو:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 3, "explain": "منجل على وزن مِفعَل.", "options": ["مِفعال.", "فعَّالة.", "فاعِلة.", "مِفعَل."], "q": "(نستخدمُ المنجلَ لقطعِ الأعشابِ)، وزن اسم الآلة (منجل) هو:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 2, "explain": "صار تفيد التحول من حال إلى حال.", "options": ["التمني.", "التوكيد.", "التحوُّل.", "الترجي."], "q": "(صارَ المطرُ غزيرًا)، الفعل الناسخ (صار) يفيد:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 3, "explain": "اسم كان مرفوع بالواو (الرسامون) وخبرها منصوب بالياء (مبدعين).", "options": ["كان الرسَّامونَ مُبدعونَ.", "كان الرسَّامينَ مُبدعونَ.", "كان الرسَّامينَ مُبدعينَ.", "كان الرسَّامونَ مُبدعينَ."], "q": "(الرسَّامونَ مُبدعونَ)، الكتابة الصحيحة نحويًا للجملة بعد دخول الفعل الناسخ «كان» عليها:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 0, "explain": "كأنَّ تنصب الاسم (المعلمَ) وترفع الخبر (شمسٌ).", "options": ["شمسٌ.", "المتعلِّمينَ.", "المعلِّمَ.", "عقولَ."], "q": "(كأنَّ المعلِّمَ شمسٌ تُضيءُ عقولَ المتعلِّمينَ)، خبر الحرف الناسخ «كأنَّ» في الجملة هو:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 3, "explain": "القائدين مثنى، يُنصب بالياء.", "options": ["الفتحة.", "الألف.", "الكسرة.", "الياء."], "q": "(إنَّ القائدينِ شريكانِ في صُنعِ القرارِ)، إعراب كلمة «القائدين» اسمُ «إنَّ» منصوبٌ، وعلامة نصبه:", "section": "النص الشعري والتراكيب والإملاء والصنف اللغوي والنحو"}, {"answer": 1, "explain": "اسم المفعول هو «محبوب»، لا «الجميع»، فالعبارة خاطئة.", "options": ["عبارة صحيحة (✓)", "عبارة خاطئة (✗)", "عبارة صحيحة جزئيًا", "لا يمكن الحكم عليها"], "q": "ضع علامة (✓) بعد العبارة الصحيحة وعلامة (✗) بعد العبارة الخطأ: (الطالبُ المجتهدُ محبوبٌ لدى الجميعِ)، اسم المفعول في الجملة السابقة كلمة «الجميع».", "section": "صح أم خطأ"}, {"answer": 0, "explain": "اسم المفعول من رسم على وزن مفعول: مرسوم.", "options": ["عبارة صحيحة (✓)", "عبارة خاطئة (✗)", "عبارة صحيحة جزئيًا", "لا يمكن الحكم عليها"], "q": "اسم المفعول من الفعل الثلاثي (رَسَمَ): مرسومٌ.", "section": "صح أم خطأ"}, {"answer": 1, "explain": "اسم ليس هو «المعروفُ» المرفوع، وضائعًا خبرها المنصوب.", "options": ["عبارة صحيحة (✓)", "عبارة خاطئة (✗)", "عبارة صحيحة جزئيًا", "لا يمكن الحكم عليها"], "q": "(ليسَ المعروفُ ضائعًا جزاؤُهُ)، اسم «ليس» في الجملة السابقة كلمة «ضائعًا».", "section": "صح أم خطأ"}, {"answer": 0, "explain": "همزة امرأة همزة وصل، وكتابتها هنا صحيحة.", "options": ["عبارة صحيحة (✓)", "عبارة خاطئة (✗)", "عبارة صحيحة جزئيًا", "لا يمكن الحكم عليها"], "q": "(تقفُ خلفَ المجتمعِ القويِّ امرأةٌ صالحةٌ تُربِّي جيلًا صالحًا)، كُتبت كلمة «امرأة» كتابة إملائية صحيحة.", "section": "صح أم خطأ"}, {"answer": 0, "explain": "تكرار الاجتهاد منصوبًا للحث عليه أسلوب إغراء.", "options": ["عبارة صحيحة (✓)", "عبارة خاطئة (✗)", "عبارة صحيحة جزئيًا", "لا يمكن الحكم عليها"], "q": "(الاجتهادَ الاجتهادَ؛ فإنَّهُ طريقُ النجاحِ)، الجملة السابقة تمثِّل أسلوب الإغراء.", "section": "صح أم خطأ"}, {"answer": 0, "explain": "اسم الفاعل من صبر على وزن فاعل: صابر.", "options": ["المسلمُ صابِرٌ على الشدائدِ.", "المسلمُ مصبورٌ على الشدائدِ.", "المسلمُ صبرٌ على الشدائدِ.", "المسلمُ صبّارٌ على الشدائدِ."], "q": "(المسلمُ يصبِرُ على الشدائدِ)، حوِّل الفعل المضارع «يصبر» إلى اسم فاعل، وأعد كتابة الجملة. أي جملة صحيحة؟", "section": "أسئلة مقالية محوّلة"}, {"answer": 1, "explain": "لعلَّ تنصب الاسم وترفع الخبر، فقريبٌ خبر لعل مرفوع بالضمة.", "options": ["اسم لعل منصوب وعلامة نصبه الفتحة.", "خبر لعل مرفوع وعلامة رفعه الضمة الظاهرة على آخره.", "فاعل مرفوع وعلامة رفعه الضمة.", "خبر مبتدأ مرفوع وعلامة رفعه الضمة."], "q": "(لعلَّ النجاحَ قريبٌ بإذنِ اللهِ)، أعرب كلمة «قريبٌ»:", "section": "أسئلة مقالية محوّلة"}, {"answer": 0, "explain": "أسلوب التحذير بإياك: إياك والغضبَ، وتقبل صيغ أخرى وردت في نموذج الإجابة.", "options": ["إياك والغضبَ.", "الغضبُ صفةٌ سيئةٌ.", "لا تغضب يا أخي.", "بئس الخلق الغضبُ."], "q": "حذِّر أخاك من الوقوع في «الغضب»، مستخدمًا أسلوب التحذير بـ«إياك». أي جملة صحيحة؟", "section": "أسئلة مقالية محوّلة"}, {"answer": 1, "explain": "الصواب وفق نموذج الإجابة: يبدأُ، همزتها متطرفة وما قبلها مفتوح فتُكتب على ألف.", "options": ["يبدؤُ", "يبدأُ", "يبدئُ", "يبدا"], "q": "صوِّب الخطأ الإملائي في الكلمة التي بين القوسين: (يبداءُ) الفريقُ العملَ.", "section": "أسئلة مقالية محوّلة"}, {"answer": 0, "explain": "الصواب وفق نموذج الإجابة: المؤسَّساتُ، همزتها المتوسطة مضمومة فتُكتب على واو.", "options": ["المؤسَّساتُ", "المئسَّساتُ", "الموءسَّساتُ", "المأسَّساتُ"], "q": "صوِّب الخطأ الإملائي في الكلمة التي بين القوسين: تدعمُ (الموءسَّساتُ) الخيريةُ المحتاجينَ. ما الصواب؟", "section": "أسئلة مقالية محوّلة"}], "region": "جدة 1447هـ (نموذج الإجابة)"}], "skipped": ["الحدود الشمالية - الفهم القرائي: تخيّل أنك كنت مكان (عمر) في هذه الرحلة، واكتب فقرة قصيرة تصف فيها شعورك عندما رأيت الواحة لأول مرة بعد رحلة طويلة في الصحراء، مستعينًا بما ورد في النص من وصف. (تعبير كتابي بحت)", "الحدود الشمالية - الرسم الكتابي: اكتب العبارة الآتية كتابة صحيحة (بخط النسخ): لغتي الجميلة. (خط بحت)", "جدة - السؤال الرابع 5: اكتب الجملة الآتية بخط النسخ وفق القواعد الصحيحة: الشبابُ عمادُ الأمةِ، وسببُ استمرارِ قوّتِها. (خط بحت)"], "subject": "لغتي", "term": 1};
+var LETTERS = ["أ","ب","ج","د"];
+var state = { model:null, modelIdx:0, queue:[], idx:0, answers:{}, mistakesOnly:false };
+
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["home","quiz","result"].forEach(function(s){ $(s).classList.toggle("hidden", s!==id); });
+  window.scrollTo(0,0);
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function splitPassage(q){
+  var m = q.match(/^النص[^:«]*:\s*«([\s\S]+)»\s*([\s\S]*)$/);
+  if(m && m[1].length > 120) return { passage:m[1].trim(), rest:m[2].trim() };
+  return null;
+}
+DATA.models.forEach(function(model){
+  var sp = splitPassage(model.questions[0].q);
+  model.passage = sp ? sp.passage : null;
+  if(sp) model.questions[0].displayQ = sp.rest;
+  model.questions.forEach(function(q){ if(!q.displayQ) q.displayQ = q.q; });
+});
+
+var modelsEl = $("models");
+DATA.models.forEach(function(model, mi){
+  var sections = {};
+  model.questions.forEach(function(q){ sections[q.section]=1; });
+  var btn = document.createElement("button");
+  btn.className = "model";
+  btn.innerHTML =
+    '<div class="region">نموذج ' + esc(model.region) + '</div>' +
+    '<div class="meta">' + model.questions.length + ' سؤال اختيار من متعدد<br>' +
+    Object.keys(sections).length + ' أقسام: ' + Object.keys(sections).join('، ') + '</div>' +
+    '<span class="go">ابدأ التدريب ←</span>';
+  btn.onclick = function(){ startModel(mi, false); };
+  modelsEl.appendChild(btn);
+});
+
+function startModel(mi, mistakesOnly, mistakeIdxs){
+  state.model = DATA.models[mi];
+  state.modelIdx = mi;
+  state.mistakesOnly = !!mistakesOnly;
+  state.queue = mistakesOnly ? mistakeIdxs.slice()
+    : state.model.questions.map(function(_,i){ return i; });
+  state.idx = 0;
+  state.answers = {};
+  show("quiz");
+  renderQuestion();
+}
+
+function currentQ(){ return state.model.questions[state.queue[state.idx]]; }
+
+function renderQuestion(){
+  var q = currentQ();
+  var total = state.queue.length;
+  $("qModel").textContent = (state.mistakesOnly ? "تدريب الأخطاء — " : "") + "نموذج " + state.model.region;
+  var done = Object.keys(state.answers).length;
+  var right = 0;
+  state.queue.forEach(function(qi){
+    if(state.answers[qi] !== undefined && state.answers[qi] === state.model.questions[qi].answer) right++;
+  });
+  $("scoreLive").textContent = "✓ " + right + " / " + done;
+  $("progFill").style.width = (state.idx/total*100) + "%";
+  $("qCount").textContent = "السؤال " + (state.idx+1) + " من " + total;
+  $("qSection").textContent = q.section;
+  $("qText").textContent = q.displayQ;
+
+  var isReading = q.section.indexOf("الفهم القرائي") === 0 && state.model.passage;
+  var toggle = $("passageToggle"), box = $("passageBox");
+  if(isReading){
+    toggle.classList.remove("hidden");
+    box.textContent = state.model.passage;
+    var first = state.queue[state.idx] === 0;
+    box.classList.toggle("hidden", !first);
+    toggle.textContent = first ? "📖 إخفاء النص القرائي" : "📖 عرض النص القرائي";
+  } else {
+    toggle.classList.add("hidden");
+    box.classList.add("hidden");
+  }
+
+  var opts = $("opts");
+  opts.innerHTML = "";
+  q.options.forEach(function(opt, oi){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + LETTERS[oi] + '</span><span>' + esc(opt) + '</span>';
+    b.onclick = function(){ answer(oi); };
+    opts.appendChild(b);
+  });
+  $("feedback").classList.add("hidden");
+  $("nextBtn").classList.add("hidden");
+}
+
+$("passageToggle").onclick = function(){
+  var box = $("passageBox");
+  var nowHidden = box.classList.toggle("hidden");
+  this.textContent = nowHidden ? "📖 عرض النص القرائي" : "📖 إخفاء النص القرائي";
+};
+
+function answer(oi){
+  var qi = state.queue[state.idx];
+  var q = state.model.questions[qi];
+  if(state.answers[qi] !== undefined) return;
+  state.answers[qi] = oi;
+  var correct = oi === q.answer;
+
+  var btns = $("opts").children;
+  for(var i=0;i<btns.length;i++){
+    btns[i].disabled = true;
+    if(i === q.answer) btns[i].classList.add("correct");
+    else if(i === oi) btns[i].classList.add("wrong");
+  }
+  var fb = $("feedback");
+  fb.className = "feedback " + (correct ? "ok" : "bad");
+  fb.innerHTML = '<div class="verdict">' +
+    (correct ? "✅ أحسنت! إجابة صحيحة" : "❌ إجابة غير صحيحة — الصواب: " + LETTERS[q.answer] + ") " + esc(q.options[q.answer])) +
+    '</div><div>' + esc(q.explain) + '</div>';
+  fb.classList.remove("hidden");
+
+  var done = Object.keys(state.answers).length, right = 0;
+  state.queue.forEach(function(x){
+    if(state.answers[x] === state.model.questions[x].answer) right++;
+  });
+  $("scoreLive").textContent = "✓ " + right + " / " + done;
+  $("progFill").style.width = ((state.idx+1)/state.queue.length*100) + "%";
+
+  var nb = $("nextBtn");
+  nb.textContent = state.idx === state.queue.length-1 ? "عرض النتيجة 🏁" : "السؤال التالي ←";
+  nb.classList.remove("hidden");
+  nb.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+$("nextBtn").onclick = function(){
+  if(state.idx < state.queue.length-1){ state.idx++; renderQuestion(); window.scrollTo(0,0); }
+  else showResult();
+};
+$("quitBtn").onclick = function(){ show("home"); };
+
+function showResult(){
+  var model = state.model, queue = state.queue;
+  var right = 0, wrongIdxs = [];
+  var sec = {};
+  queue.forEach(function(qi){
+    var q = model.questions[qi];
+    if(!sec[q.section]) sec[q.section] = {right:0, total:0};
+    sec[q.section].total++;
+    if(state.answers[qi] === q.answer){ right++; sec[q.section].right++; }
+    else wrongIdxs.push(qi);
+  });
+  var pct = Math.round(right/queue.length*100);
+  $("rModel").textContent = (state.mistakesOnly ? "نتيجة تدريب الأخطاء — " : "نتيجة نموذج ") + model.region;
+  $("rPct").textContent = pct + "٪";
+  $("ringArc").style.strokeDashoffset = (414.7 * (1 - right/queue.length)).toFixed(1);
+  $("ringArc").style.stroke = pct >= 85 ? "var(--ok)" : pct >= 60 ? "var(--gold)" : "var(--bad)";
+  $("rVerdict").textContent =
+    pct === 100 ? "ممتاز! علامة كاملة 🌟" :
+    pct >= 85 ? "رائع! أداء متميز 🎉" :
+    pct >= 70 ? "جيد جدًا، واصل التقدم 💪" :
+    pct >= 50 ? "بداية طيبة، راجع أخطاءك وتدرب عليها 📚" :
+                "لا بأس، راجع الشرح وتدرب على الأخطاء وستتحسن 🌱";
+  $("rFrac").textContent = "أجبت عن " + right + " من " + queue.length + " سؤالًا إجابة صحيحة";
+
+  var secHtml = "<h2 style='margin-top:6px'>درجات الأقسام</h2>";
+  Object.keys(sec).forEach(function(name){
+    var s = sec[name], p = Math.round(s.right/s.total*100);
+    secHtml += '<div class="sec-row"><div class="lbl"><b>' + esc(name) + '</b>' +
+      '<span>' + s.right + ' / ' + s.total + ' (' + p + '٪)</span></div>' +
+      '<div class="sec-bar"><i style="width:' + p + '%"></i></div></div>';
+  });
+  $("rSections").innerHTML = secHtml;
+
+  var retryBtn = $("retryMistakes");
+  if(wrongIdxs.length){
+    retryBtn.classList.remove("hidden");
+    retryBtn.textContent = "🎯 تدريب الأخطاء فقط (" + wrongIdxs.length + " سؤالًا)";
+    retryBtn.onclick = function(){ startModel(state.modelIdx, true, wrongIdxs); };
+  } else retryBtn.classList.add("hidden");
+
+  $("mistakesTitle").textContent = wrongIdxs.length ? "مراجعة الأخطاء (" + wrongIdxs.length + ")" : "مراجعة الأخطاء";
+  var mHtml = "";
+  if(!wrongIdxs.length) mHtml = '<div class="perfect">لا توجد أخطاء — أحسنت! 🌟</div>';
+  wrongIdxs.forEach(function(qi){
+    var q = model.questions[qi];
+    mHtml += '<div class="mistake"><span class="chip">' + esc(q.section) + '</span>' +
+      '<p class="mq">' + esc(q.displayQ) + '</p>' +
+      '<p class="line yours">✗ إجابتك: ' + LETTERS[state.answers[qi]] + ') ' + esc(q.options[state.answers[qi]]) + '</p>' +
+      '<p class="line right">✓ الصواب: ' + LETTERS[q.answer] + ') ' + esc(q.options[q.answer]) + '</p>' +
+      '<p class="line why">' + esc(q.explain) + '</p></div>';
+  });
+  $("mistakes").innerHTML = mHtml;
+  show("result");
+}
+
+$("retryModel").onclick = function(){ startModel(state.modelIdx, false); };
+$("toHome").onclick = function(){ show("home"); };
+</script>
+</body>
+</html>

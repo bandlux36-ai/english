@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>اختبار علوم خامس الفصل الثاني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lemonada:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef6f4; --surface:#ffffff; --surface2:#f4faf8; --ink:#12312e; --muted:#5d7470;
+    --line:#d8e8e3; --teal:#0b766e; --teal-dark:#084f4a; --sky:#1687b8; --gold:#d99a25;
+    --good:#14804a; --good-bg:#e7f6ec; --bad:#c0392b; --bad-bg:#fdecea;
+    --shadow:0 18px 45px rgba(8,79,74,.14); --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1a19; --surface:#142624; --surface2:#19302c; --ink:#eef8f5; --muted:#a9c0bb;
+      --line:#29443f; --teal:#2bb3a3; --teal-dark:#0d3f3a; --sky:#4db6dd; --gold:#efb84d;
+      --good:#5fd598; --good-bg:#123527; --bad:#ff9a8a; --bad-bg:#3d211d;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(700px 380px at 85% -80px, rgba(22,135,184,.16), transparent 65%),
+      radial-gradient(600px 360px at 0% 220px, rgba(217,154,37,.13), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button{font:inherit; cursor:pointer; min-height:48px}
+  button:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+  .wrap{max-width:780px; margin:0 auto; padding:18px 16px 40px}
+  .hidden{display:none !important}
+
+  /* ---------- Home ---------- */
+  .hero{
+    position:relative; overflow:hidden; border-radius:28px; color:#fff;
+    background:linear-gradient(145deg,#073f3a 0%,#0b766e 52%,#146c96 115%);
+    box-shadow:var(--shadow); padding:30px 24px 0;
+  }
+  .hero .badge{
+    display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:4px 14px;
+    font-size:.92rem; font-weight:600;
+  }
+  .hero h1{
+    font-family:"Lemonada","IBM Plex Sans Arabic",sans-serif; font-weight:700;
+    font-size:clamp(1.7rem,6.5vw,2.6rem); line-height:1.35; margin:16px 0 4px;
+  }
+  .hero .sub{margin:0; color:#d9f2ec; font-size:1.05rem}
+  .hero-stats{display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 24px}
+  .hero-stats .stat{
+    background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22);
+    border-radius:16px; padding:8px 10px; text-align:center; min-width:84px; flex:1;
+  }
+  .stat b{display:block; font-size:1.35rem; line-height:1.3}
+  .stat span{font-size:.82rem; color:#d9f2ec; white-space:nowrap}
+  .strata{display:block; width:calc(100% + 48px); margin:0 -24px; height:64px}
+  .start-btn{
+    width:100%; margin-top:18px; border:0; border-radius:18px; padding:14px 20px;
+    background:linear-gradient(135deg,var(--gold),#c47f12); color:#fff;
+    font-size:1.2rem; font-weight:700; box-shadow:0 12px 28px rgba(196,127,18,.35);
+  }
+  .start-btn:active{transform:translateY(1px)}
+  .hint{text-align:center; color:var(--muted); margin:10px 4px 0; font-size:.95rem}
+
+  h2.section-title{font-size:1.25rem; margin:30px 2px 4px}
+  .section-note{color:var(--muted); margin:0 2px 14px; font-size:.95rem}
+  .sections{display:grid; gap:10px}
+  @media (min-width:640px){ .sections{grid-template-columns:1fr 1fr} }
+  .section-btn{
+    display:flex; align-items:center; gap:12px; text-align:right; width:100%;
+    background:var(--surface); color:var(--ink); border:1px solid var(--line);
+    border-radius:18px; padding:12px 16px; box-shadow:0 4px 14px rgba(8,79,74,.05);
+  }
+  .section-btn:hover{border-color:var(--teal)}
+  .section-btn .num{
+    flex:0 0 auto; width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+    background:var(--surface2); color:var(--teal); font-weight:700; border:1px solid var(--line);
+  }
+  .section-btn .name{flex:1; font-weight:600; line-height:1.45}
+  .section-btn .count{color:var(--muted); font-size:.88rem; white-space:nowrap}
+  .steps{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:26px;
+  }
+  .step{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:14px 10px; text-align:center}
+  .step .ic{font-size:1.4rem; line-height:1}
+  .step b{display:block; margin-top:6px; font-size:.98rem}
+  .step span{color:var(--muted); font-size:.85rem; line-height:1.5; display:block}
+  @media (max-width:420px){ .steps{grid-template-columns:1fr} .step{text-align:right; display:flex; gap:12px; align-items:center} }
+
+  /* ---------- Quiz ---------- */
+  .quiz-top{display:flex; align-items:center; gap:10px; margin-bottom:12px}
+  .ghost-btn{
+    background:var(--surface); color:var(--ink); border:1px solid var(--line);
+    border-radius:14px; padding:8px 16px; font-weight:600;
+  }
+  .quiz-mode{flex:1; font-weight:700; text-align:center}
+  .score-chip{
+    background:var(--good-bg); color:var(--good); border-radius:999px;
+    padding:6px 14px; font-weight:700; white-space:nowrap;
+  }
+  .progress{height:10px; background:var(--line); border-radius:999px; overflow:hidden; margin-bottom:6px}
+  .progress > div{height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--sky),var(--teal)); transition:width .35s ease}
+  .progress-label{color:var(--muted); font-size:.9rem; margin-bottom:14px}
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:22px 20px;
+  }
+  .q-section{
+    display:inline-block; background:var(--surface2); color:var(--teal);
+    border:1px solid var(--line); border-radius:999px; padding:2px 14px;
+    font-size:.9rem; font-weight:700; margin-bottom:12px;
+  }
+  .q-text{font-size:1.28rem; font-weight:700; line-height:1.75; margin:0 0 18px}
+  .options{display:grid; gap:11px}
+  .option{
+    display:flex; align-items:flex-start; gap:12px; width:100%; text-align:right;
+    background:var(--surface2); color:var(--ink); border:2px solid var(--line);
+    border-radius:16px; padding:13px 15px; font-size:1.05rem; line-height:1.6;
+  }
+  .option .letter{
+    flex:0 0 auto; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+    background:var(--surface); border:1.5px solid var(--line); font-weight:700; color:var(--teal);
+  }
+  .option:not(:disabled):hover{border-color:var(--teal)}
+  .option:disabled{cursor:default; opacity:1}
+  .option.correct{background:var(--good-bg); border-color:var(--good)}
+  .option.correct .letter{background:var(--good); border-color:var(--good); color:#fff}
+  .option.wrong{background:var(--bad-bg); border-color:var(--bad)}
+  .option.wrong .letter{background:var(--bad); border-color:var(--bad); color:#fff}
+  .option.dim{opacity:.55}
+  .feedback{border-radius:16px; padding:14px 16px; margin-top:16px; border:1px solid var(--line)}
+  .feedback.good{background:var(--good-bg); border-color:var(--good)}
+  .feedback.bad{background:var(--bad-bg); border-color:var(--bad)}
+  .feedback b{font-size:1.08rem}
+  .feedback p{margin:4px 0 0}
+  .sticky-bar{
+    position:sticky; bottom:0; margin-top:18px; padding:12px 0 calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:linear-gradient(transparent, var(--bg) 35%);
+  }
+  .next-btn{
+    width:100%; border:0; border-radius:16px; padding:13px 20px;
+    background:linear-gradient(135deg,var(--teal),var(--teal-dark)); color:#fff;
+    font-size:1.12rem; font-weight:700; box-shadow:0 10px 24px rgba(11,118,110,.3);
+  }
+  .next-btn:disabled{opacity:.45; box-shadow:none; cursor:not-allowed}
+
+  /* ---------- Result ---------- */
+  .result-hero{text-align:center; padding:28px 20px}
+  .ring-wrap{width:150px; height:150px; margin:6px auto 10px; position:relative}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-bg{stroke:var(--line)}
+  .ring-fg{stroke:var(--teal); transition:stroke-dashoffset .8s ease}
+  .ring-center{position:absolute; inset:0; display:grid; place-content:center; text-align:center}
+  .ring-center b{font-size:2rem; line-height:1.2}
+  .ring-center span{color:var(--muted); font-size:.88rem}
+  .result-hero h2{margin:4px 0 2px; font-size:1.5rem}
+  .result-hero p{margin:0; color:var(--muted)}
+  .result-counts{display:flex; gap:10px; margin-top:18px}
+  .result-counts .rc{flex:1; border-radius:16px; padding:12px; border:1px solid var(--line)}
+  .rc.good{background:var(--good-bg)} .rc.bad{background:var(--bad-bg)}
+  .rc b{display:block; font-size:1.5rem; line-height:1.3}
+  .rc.good b{color:var(--good)} .rc.bad b{color:var(--bad)}
+  .rc span{font-size:.9rem; color:var(--muted)}
+  .breakdown{margin-top:16px; padding:20px}
+  .breakdown h3{margin:0 0 14px; font-size:1.12rem}
+  .bd-row{margin-bottom:14px}
+  .bd-row:last-child{margin-bottom:0}
+  .bd-head{display:flex; justify-content:space-between; gap:10px; font-size:.96rem; margin-bottom:5px}
+  .bd-head .bd-score{font-weight:700; white-space:nowrap}
+  .bd-bar{height:9px; background:var(--line); border-radius:999px; overflow:hidden}
+  .bd-bar > div{height:100%; border-radius:999px; background:var(--teal)}
+  .bd-bar > div.low{background:var(--gold)}
+  .bd-bar > div.zero{background:var(--bad)}
+  .actions{display:grid; gap:11px; margin-top:18px}
+  @media (min-width:640px){ .actions{grid-template-columns:1fr 1fr} .actions .wide{grid-column:1/-1} }
+  .action-btn{
+    border-radius:16px; padding:13px 18px; font-weight:700; font-size:1.05rem;
+    border:2px solid var(--teal); background:var(--surface); color:var(--teal);
+  }
+  .action-btn.primary{background:linear-gradient(135deg,var(--gold),#c47f12); border-color:transparent; color:#fff}
+  .action-btn.solid{background:linear-gradient(135deg,var(--teal),var(--teal-dark)); border-color:transparent; color:#fff}
+  .action-btn:disabled{opacity:.45; cursor:not-allowed}
+
+  /* ---------- Review ---------- */
+  .review-item{padding:18px 20px; margin-bottom:12px}
+  .review-item .q-text{font-size:1.12rem; margin-bottom:10px}
+  .review-line{margin:4px 0}
+  .review-line .tag{font-weight:700}
+  .tag.yours{color:var(--bad)} .tag.right{color:var(--good)}
+  .review-explain{
+    background:var(--surface2); border:1px solid var(--line); border-radius:14px;
+    padding:10px 14px; margin-top:10px;
+  }
+  .review-explain b{color:var(--teal)}
+  .all-good{text-align:center; padding:30px 20px}
+  .all-good .big{font-size:2.6rem; line-height:1.2}
+  footer{text-align:center; color:var(--muted); font-size:.88rem; margin-top:34px}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- Home -->
+  <section id="screen-home">
+    <div class="hero">
+      <span class="badge">نموذج الباحة ١٤٤٦هـ · تدريب الاختبار المركزي</span>
+      <h1>علوم الصف الخامس</h1>
+      <p class="sub">الفصل الدراسي الثاني — أسئلة النموذج كاملة بتصحيح فوري وشرح</p>
+      <div class="hero-stats">
+        <div class="stat"><b id="stat-total">٣٨</b><span>سؤالًا</span></div>
+        <div class="stat"><b id="stat-sections">٩</b><span>أقسام</span></div>
+        <div class="stat"><b>فوري</b><span>تصحيح وشرح</span></div>
+      </div>
+      <svg class="strata" viewBox="0 0 800 64" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,18 C160,4 320,30 480,16 C620,4 720,22 800,12 L800,64 L0,64 Z" fill="#d99a25" opacity=".85"/>
+        <path d="M0,34 C180,20 340,44 520,32 C660,23 740,38 800,30 L800,64 L0,64 Z" fill="#8a5a2b" opacity=".9"/>
+        <path d="M0,50 C200,40 380,58 560,48 C680,42 750,52 800,46 L800,64 L0,64 Z" fill="#5b3a1e"/>
+      </svg>
+    </div>
+
+    <button class="start-btn" id="btn-start-all" type="button">ابدأ التدريب الكامل ←</button>
+    <p class="hint">اختر إجابتك فيظهر التصحيح والشرح مباشرة، وفي النهاية نتيجتك ومراجعة أخطائك.</p>
+
+    <h2 class="section-title">أو تدرّب على قسم واحد</h2>
+    <p class="section-note">أقسام النموذج كما وردت فيه، بعدد أسئلة كل قسم.</p>
+    <div class="sections" id="section-list"></div>
+
+    <div class="steps">
+      <div class="step"><div class="ic" aria-hidden="true">✏️</div><div><b>أجب</b><span>اختيار من متعدد</span></div></div>
+      <div class="step"><div class="ic" aria-hidden="true">💡</div><div><b>افهم</b><span>شرح عربي لكل سؤال</span></div></div>
+      <div class="step"><div class="ic" aria-hidden="true">🎯</div><div><b>أتقن</b><span>راجع أخطاءك وتدرّب عليها</span></div></div>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="screen-quiz" class="hidden">
+    <div class="quiz-top">
+      <button class="ghost-btn" id="btn-exit" type="button">⌂ الرئيسية</button>
+      <div class="quiz-mode" id="quiz-mode"></div>
+      <div class="score-chip" id="quiz-score">✓ ٠</div>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+    <div class="progress-label" id="progress-label"></div>
+
+    <div class="card">
+      <span class="q-section" id="q-section"></span>
+      <p class="q-text" id="q-text"></p>
+      <div class="options" id="q-options"></div>
+      <div class="feedback hidden" id="q-feedback" role="status"></div>
+    </div>
+
+    <div class="sticky-bar">
+      <button class="next-btn" id="btn-next" type="button" disabled>اختر إجابة أولًا</button>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="screen-result" class="hidden">
+    <div class="card result-hero">
+      <div class="ring-wrap">
+        <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
+          <circle class="ring-bg" cx="75" cy="75" r="64" fill="none" stroke-width="13"/>
+          <circle class="ring-fg" id="ring-fg" cx="75" cy="75" r="64" fill="none" stroke-width="13"
+                  stroke-linecap="round" stroke-dasharray="402.1" stroke-dashoffset="402.1"/>
+        </svg>
+        <div class="ring-center"><b id="result-pct">٠٪</b><span id="result-frac"></span></div>
+      </div>
+      <h2 id="result-title"></h2>
+      <p id="result-sub"></p>
+      <div class="result-counts">
+        <div class="rc good"><b id="result-correct">٠</b><span>إجابة صحيحة</span></div>
+        <div class="rc bad"><b id="result-wrong">٠</b><span>إجابة خاطئة</span></div>
+      </div>
+    </div>
+
+    <div class="card breakdown">
+      <h3>نتيجتك في كل قسم</h3>
+      <div id="breakdown-list"></div>
+    </div>
+
+    <div class="actions">
+      <button class="action-btn primary wide" id="btn-train-mistakes" type="button">🎯 تدرّب على أخطائك فقط</button>
+      <button class="action-btn" id="btn-review" type="button">مراجعة الأخطاء</button>
+      <button class="action-btn solid" id="btn-restart" type="button">إعادة التدريب الكامل</button>
+      <button class="action-btn wide" id="btn-home" type="button">العودة إلى الرئيسية</button>
+    </div>
+  </section>
+
+  <!-- Review -->
+  <section id="screen-review" class="hidden">
+    <div class="quiz-top">
+      <button class="ghost-btn" id="btn-review-back" type="button">→ النتيجة</button>
+      <div class="quiz-mode">مراجعة الأخطاء</div>
+      <div class="score-chip" id="review-count"></div>
+    </div>
+    <div id="review-list"></div>
+    <div class="actions">
+      <button class="action-btn primary wide" id="btn-review-train" type="button">🎯 تدرّب على هذه الأخطاء الآن</button>
+    </div>
+  </section>
+
+  <footer>علوم خامس · الفصل الثاني · نموذج الباحة ١٤٤٦هـ</footer>
+</main>
+
+<script>
+var DATA = {"grade": 5, "subject": "علوم", "term": 2, "models": [{"region": "الباحة 1446 (نموذج إجابة)", "questions": [{"section": "السؤال الأول (أ): اختر المصطلح العلمي المناسب", "q": "المعالم الطبيعية لسطح الأرض", "options": ["الأحافير", "التضاريس", "الرطوبة", "الزلزال"], "answer": 1, "explain": "المعالم الطبيعية لسطح الأرض هي التضاريس (كما في نموذج الإجابة)."}, {"section": "السؤال الأول (أ): اختر المصطلح العلمي المناسب", "q": "الجزء من الأرض تعيش فيه جميع المخلوقات الحية ويمتد من الجزء السفلي للغلاف الجوي وحتى قاع المحيط", "options": ["الغلاف الحيوي", "خزانات المياه الجوفية", "التضاريس", "الرطوبة"], "answer": 0, "explain": "هذا تعريف الغلاف الحيوي."}, {"section": "السؤال الأول (أ): اختر المصطلح العلمي المناسب", "q": "بقايا المخلوقات الحية التي عاشت في الماضي أو آثارها في الصخور الرسوبية", "options": ["الزلزال", "الأحافير", "التضاريس", "الغلاف الحيوي"], "answer": 1, "explain": "بقايا أو آثار المخلوقات القديمة في الصخور هي الأحافير."}, {"section": "السؤال الأول (أ): اختر المصطلح العلمي المناسب", "q": "الترسبات أو الصخور تحت السطحية القادرة على تخزين المياه بكميات كبيرة", "options": ["الرطوبة", "الزلزال", "خزانات المياه الجوفية", "الأحافير"], "answer": 2, "explain": "الصخور القادرة على تخزين المياه تحت السطح هي خزانات المياه الجوفية."}, {"section": "السؤال الأول (أ): اختر المصطلح العلمي المناسب", "q": "كمية بخار الماء الموجودة في الهواء", "options": ["التضاريس", "الغلاف الحيوي", "الأحافير", "الرطوبة"], "answer": 3, "explain": "كمية بخار الماء في الهواء هي الرطوبة."}, {"section": "السؤال الأول (أ): اختر المصطلح العلمي المناسب", "q": "اهتزاز قشرة الأرض", "options": ["الزلزال", "الرطوبة", "التضاريس", "الأحافير"], "answer": 0, "explain": "اهتزاز قشرة الأرض هو الزلزال."}, {"section": "السؤال الأول (ب): صح أم خطأ", "q": "ضع كلمة صح أمام العبارة الصحيحة، وكلمة خطأ أمام العبارة الخاطئة: «التعرية نقل الفتات الصخري من مكان إلى مكان آخر»", "options": ["العبارة صحيحة", "العبارة خاطئة", "العبارة صحيحة جزئيًا فقط", "لا يمكن الحكم على العبارة"], "answer": 0, "explain": "التعرية هي نقل الفتات الصخري من مكان إلى آخر (علامة ✓ في نموذج الإجابة)."}, {"section": "السؤال الأول (ب): صح أم خطأ", "q": "ضع كلمة صح أمام العبارة الصحيحة، وكلمة خطأ أمام العبارة الخاطئة: «اندفاع الهواء البارد باتجاه اليابسة في النهار يسبب نسيم البر»", "options": ["العبارة خاطئة", "العبارة صحيحة", "العبارة صحيحة جزئيًا فقط", "لا يمكن الحكم على العبارة"], "answer": 0, "explain": "الهواء القادم من البحر نهارًا يسبب نسيم البحر لا نسيم البر (علامة ✗ في نموذج الإجابة)."}, {"section": "السؤال الأول (ب): صح أم خطأ", "q": "ضع كلمة صح أمام العبارة الصحيحة، وكلمة خطأ أمام العبارة الخاطئة: «تسمى الصهارة عندما تصل إلى سطح الأرض لابة»", "options": ["العبارة صحيحة", "العبارة خاطئة", "العبارة صحيحة جزئيًا فقط", "لا يمكن الحكم على العبارة"], "answer": 0, "explain": "الصهارة على سطح الأرض تسمى لابة."}, {"section": "السؤال الأول (ب): صح أم خطأ", "q": "ضع كلمة صح أمام العبارة الصحيحة، وكلمة خطأ أمام العبارة الخاطئة: «معظم المياه العذبة متواجدة في صورة متجمدة على هيئة ثلوج»", "options": ["العبارة صحيحة", "العبارة خاطئة", "العبارة صحيحة جزئيًا فقط", "لا يمكن الحكم على العبارة"], "answer": 0, "explain": "معظم المياه العذبة مخزنة متجمدة في الثلوج والجليد."}, {"section": "السؤال الأول (ب): صح أم خطأ", "q": "ضع كلمة صح أمام العبارة الصحيحة، وكلمة خطأ أمام العبارة الخاطئة: «الرياح المحلية هي رياح تهب باستمرار لمسافات طويلة في اتجاهات معروفة»", "options": ["العبارة خاطئة", "العبارة صحيحة", "العبارة صحيحة جزئيًا فقط", "لا يمكن الحكم على العبارة"], "answer": 0, "explain": "الرياح التي تهب باستمرار لمسافات طويلة هي الرياح العالمية، لا المحلية."}, {"section": "السؤال الأول (ب): صح أم خطأ", "q": "ضع كلمة صح أمام العبارة الصحيحة، وكلمة خطأ أمام العبارة الخاطئة: «الأوزون طبقة تمنع الأرض من أشعة الشمس الضارة»", "options": ["العبارة صحيحة", "العبارة خاطئة", "العبارة صحيحة جزئيًا فقط", "لا يمكن الحكم على العبارة"], "answer": 0, "explain": "طبقة الأوزون تحمي الأرض من الأشعة فوق البنفسجية الضارة."}, {"section": "السؤال الأول (ب): صح أم خطأ", "q": "ضع كلمة صح أمام العبارة الصحيحة، وكلمة خطأ أمام العبارة الخاطئة: «تحدث التجوية الكيميائية بفعل جذور النباتات وتجمد المياه في الشقوق»", "options": ["العبارة خاطئة", "العبارة صحيحة", "العبارة صحيحة جزئيًا فقط", "لا يمكن الحكم على العبارة"], "answer": 0, "explain": "فعل الجذور وتجمد الماء تجوية فيزيائية (ميكانيكية) لا كيميائية."}, {"section": "السؤال الأول (ج)", "q": "قدّم آراء حول طرق ترشيد استعمال الطاقة (اثنين فقط): أي مما يأتي يمثل طريقتين صحيحتين لترشيد استعمال الطاقة؟", "options": ["إطفاء مصابيح الغرف عند مغادرتها، وإطفاء الأجهزة الكهربائية عند عدم استعمالها", "ترك المصابيح مضاءة طوال اليوم، وتشغيل الأجهزة دون حاجة", "فتح الثلاجة باستمرار، وترك المكيف يعمل في غرفة فارغة", "استعمال المصابيح نهارًا بدل ضوء الشمس، وترك التلفاز يعمل دون مشاهدة"], "answer": 0, "explain": "إطفاء المصابيح عند مغادرة الغرف وإطفاء الأجهزة عند عدم استعمالها من طرق ترشيد الطاقة (إجابة نموذج الإجابة، وتُقبل إجابات أخرى متعلقة بالترشيد)."}, {"section": "السؤال الثاني (أ): اختر الإجابة الصحيحة", "q": "ما الأمواج العاتية؟", "options": ["النمط الدوراني للرياح", "ارتفاع الماء في المحيط", "عاصفة شتوية مع أمطار متجمدة", "منطقة واسعة من الهواء البارد"], "answer": 1, "explain": "الأمواج العاتية ارتفاع كبير لماء المحيط (تسونامي)."}, {"section": "السؤال الثاني (أ): اختر الإجابة الصحيحة", "q": "أي أنواع الغيوم التالية أكثر ارتفاعًا عن سطح الأرض؟", "options": ["الركامية", "الطبقية", "الريشية", "الضباب"], "answer": 2, "explain": "الغيوم الريشية أعلى الغيوم ارتفاعًا."}, {"section": "السؤال الثاني (أ): اختر الإجابة الصحيحة", "q": "ماذا تسمى الحركة المستمرة لماء المحيط؟", "options": ["تيارًا مائيًا", "إعصار", "أعلى مد", "هطولًا"], "answer": 0, "explain": "الحركة المستمرة لماء المحيط تيار مائي."}, {"section": "السؤال الثاني (أ): اختر الإجابة الصحيحة", "q": "أي العبارات التالية تصف المناخ في منطقة ما؟", "options": ["تعرضت مدينتي لعاصفة رعدية ليلة أمس", "درجة الحرارة العظمى لهذا اليوم ١٨ درجة سلسيوس", "يتوقع سقوط الأمطار ليوم الغد", "يكون فصل الشتاء في مدينتي باردًا وجافًا"], "answer": 3, "explain": "المناخ وصف لحالة الجو لفترة طويلة، كوصف فصل الشتاء."}, {"section": "السؤال الثاني (أ): اختر الإجابة الصحيحة", "q": "يُستعمل البارومتر لقياس", "options": ["سرعة الرياح", "الضغط الجوي", "اتجاه الرياح", "الرطوبة"], "answer": 1, "explain": "البارومتر يقيس الضغط الجوي."}, {"section": "السؤال الثاني (أ): اختر الإجابة الصحيحة", "q": "ما مورد الطاقة في الصورة (توربين هوائي/طاحونة هواء)؟", "options": ["الشمس", "المياه", "الرياح", "الوقود الأحفوري"], "answer": 2, "explain": "التوربين الهوائي يستعمل طاقة الرياح."}, {"section": "السؤال الثاني (أ): اختر الإجابة الصحيحة", "q": "أي مما يلي يؤدي إلى حدوث البرق؟", "options": ["سقوط قطرات الماء من الغيمة بسرعة", "انتقال الشحنات الكهربائية بين طرفي الغيمة أو بين غيمتين متجاورتين", "اختلاف درجات الحرارة بين قمة الغيمة وقاعدتها", "مرور أشعة الشمس من خلال قطرات الماء في الغيمة"], "answer": 1, "explain": "البرق تفريغ كهربائي لانتقال الشحنات بين أجزاء الغيوم."}, {"section": "السؤال الثاني (أ): اختر الإجابة الصحيحة", "q": "ما السهول القاعية المنبسطة؟", "options": ["جبال تحت بحرية", "وادٍ منحدر الجوانب", "منحدر مغطى بمياه ضحلة", "منطقة مسطحة واسعة في قاع المحيط"], "answer": 3, "explain": "السهول القاعية مناطق مسطحة واسعة في قاع المحيط."}, {"section": "السؤال الثاني (أ): اختر الإجابة الصحيحة", "q": "تتكون الأداة المبينة في الشكل من مجموعة من الأكواب تدور حول محور عند هبوب الرياح، ماذا يمكن أن تقيس هذه الأداة؟", "options": ["اتجاه الرياح", "سرعة الرياح", "كمية الهطول", "الضغط الجوي"], "answer": 1, "explain": "الأكواب الدوارة (الأنيمومتر) تقيس سرعة الرياح."}, {"section": "السؤال الثاني (ب): علل", "q": "تحدث العواصف الرملية عادة في المناطق التي لا يغطيها غطاء نباتي، لماذا؟", "options": ["لأن الغطاء النباتي يساعد على تماسك حبيبات التربة ويعمل على صد الرياح فيصعب حملها ونقلها إلى أماكن بعيدة", "لأن النباتات تجذب الرمال إليها", "لأن المناطق النباتية لا تهب عليها الرياح أبدًا", "لأن الرمال تتكون من بقايا النباتات"], "answer": 0, "explain": "الغطاء النباتي يمسك حبيبات التربة ويصد الرياح، فغيابه يسهل حمل الرمال (تعليل نموذج الإجابة)."}, {"section": "السؤال الثالث (أ): املأ الفراغات", "q": "الفحم الحجري والنفط شكلان من أشكال ............", "options": ["بالون الطقس", "الوقود الأحفوري", "المطر", "الرعدية"], "answer": 1, "explain": "الفحم والنفط من الوقود الأحفوري."}, {"section": "السؤال الثالث (أ): املأ الفراغات", "q": "من العوامل التي تؤثر في مناخ منطقة ما ............", "options": ["البعد عن المسطحات المائية", "بالون الطقس", "التروبوسفير", "المطر"], "answer": 0, "explain": "البعد عن المسطحات المائية يؤثر في مناخ المنطقة."}, {"section": "السؤال الثالث (أ): املأ الفراغات", "q": "من الأدوات التي يستخدمها خبراء الأرصاد لتتبع العواصف هي ............", "options": ["الوقود الأحفوري", "الرعدية", "بالون الطقس", "المطر"], "answer": 2, "explain": "بالون الطقس أداة لتتبع العواصف وجمع بيانات الجو."}, {"section": "السؤال الثالث (أ): املأ الفراغات", "q": "عاصفة ممطرة فيها برق ورعد تسمى بالعاصفة ............", "options": ["المطر", "التروبوسفير", "بالون الطقس", "الرعدية"], "answer": 3, "explain": "العاصفة الممطرة المصحوبة ببرق ورعد عاصفة رعدية."}, {"section": "السؤال الثالث (أ): املأ الفراغات", "q": "من أشكال الهطول ............", "options": ["المطر", "الوقود الأحفوري", "البعد عن المسطحات المائية", "بالون الطقس"], "answer": 0, "explain": "المطر شكل من أشكال الهطول."}, {"section": "السؤال الثالث (أ): املأ الفراغات", "q": "من طبقات الغلاف الجوي التي تحدث فيها معظم تغيرات الطقس، هي طبقة ............", "options": ["الرعدية", "المطر", "التروبوسفير", "الوقود الأحفوري"], "answer": 2, "explain": "معظم تغيرات الطقس تحدث في طبقة التروبوسفير."}, {"section": "السؤال الثالث (ب): قارن", "q": "قارن بين البركان النشط والبركان الهامد من حيث النشاط البركاني: البركان النشط ............", "options": ["لا تزال الصهارة تندفع منها حتى وقتنا هذا", "توقف اندفاع الصهارة منها", "لا توجد فيه صهارة أبدًا", "تحول إلى بحيرة"], "answer": 0, "explain": "البركان النشط لا تزال الصهارة تندفع منه حتى وقتنا هذا (نموذج الإجابة)."}, {"section": "السؤال الثالث (ب): قارن", "q": "قارن بين البركان النشط والبركان الهامد من حيث النشاط البركاني: البركان الهامد ............", "options": ["لا تزال الصهارة تندفع منها حتى وقتنا هذا", "توقف اندفاع الصهارة منها", "يثور كل يوم", "يخرج منه الماء فقط"], "answer": 1, "explain": "البركان الهامد توقف اندفاع الصهارة منه (نموذج الإجابة)."}, {"section": "السؤال الثالث (ج): صنف", "q": "أمامك مجموعة من الموارد (الرياح، النفط، أشعة الشمس، الفحم)، أيها موارد طاقة متجددة؟", "options": ["النفط والفحم", "الرياح وأشعة الشمس", "الرياح والنفط", "أشعة الشمس والفحم"], "answer": 1, "explain": "الرياح وأشعة الشمس موارد متجددة."}, {"section": "السؤال الثالث (ج): صنف", "q": "أمامك مجموعة من الموارد (الرياح، النفط، أشعة الشمس، الفحم)، أيها موارد طاقة غير متجددة؟", "options": ["الرياح وأشعة الشمس", "النفط والفحم", "الرياح والفحم", "النفط وأشعة الشمس"], "answer": 1, "explain": "النفط والفحم وقود أحفوري غير متجدد."}, {"section": "السؤال الثالث (د): طبقات الأرض", "q": "يشير الرسم إلى طبقات الأرض (القشرة الأرضية، اللب الداخلي، الستار، اللب الخارجي): ما الطبقة الخارجية التي نعيش على سطحها؟", "options": ["القشرة الأرضية", "الستار", "اللب الخارجي", "اللب الداخلي"], "answer": 0, "explain": "القشرة الأرضية هي الطبقة الخارجية."}, {"section": "السؤال الثالث (د): طبقات الأرض", "q": "يشير الرسم إلى طبقات الأرض: ما الطبقة التي تقع أسفل القشرة الأرضية مباشرة؟", "options": ["اللب الداخلي", "الستار", "اللب الخارجي", "القشرة الأرضية"], "answer": 1, "explain": "الستار يقع أسفل القشرة الأرضية."}, {"section": "السؤال الثالث (د): طبقات الأرض", "q": "يشير الرسم إلى طبقات الأرض: ما الطبقة التي تقع بين الستار واللب الداخلي؟", "options": ["القشرة الأرضية", "الستار", "اللب الخارجي", "اللب الداخلي"], "answer": 2, "explain": "اللب الخارجي يقع بين الستار واللب الداخلي."}, {"section": "السؤال الثالث (د): طبقات الأرض", "q": "يشير الرسم إلى طبقات الأرض: ما الطبقة الواقعة في مركز الأرض؟", "options": ["اللب الداخلي", "اللب الخارجي", "الستار", "القشرة الأرضية"], "answer": 0, "explain": "اللب الداخلي في مركز الأرض."}]}], "skipped": ["الصفحة الرابعة من الصور (baha-answer-1446-5.jpg) فارغة عدا العلامة المائية؛ لا أسئلة فيها.", "السؤال الأول (ج) سؤال مفتوح (قدّم آراء حول ترشيد الطاقة) حُوّل إلى سؤال اختيار من متعدد بالطريقتين الواردتين في نموذج الإجابة.", "جدول المقارنة وجدول التصنيف ورسم طبقات الأرض حُوّلت إلى أسئلة اختيار من متعدد (مقارنة: سؤالان، تصنيف: سؤالان، طبقات: أربعة أسئلة بوصف موقع كل طبقة بدل الإشارة في الرسم)."]};
+var QUESTIONS = DATA.models[0].questions;
+var LETTERS = ["أ","ب","ج","د"];
+
+function fmt(n){ return Number(n).toLocaleString("ar-EG"); }
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["screen-home","screen-quiz","screen-result","screen-review"].forEach(function(s){
+    $(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo(0,0);
+}
+
+/* Sections in model order */
+var sectionOrder = [];
+var sectionCounts = {};
+QUESTIONS.forEach(function(q){
+  if(!(q.section in sectionCounts)){ sectionOrder.push(q.section); sectionCounts[q.section] = 0; }
+  sectionCounts[q.section]++;
+});
+$("stat-total").textContent = fmt(QUESTIONS.length);
+$("stat-sections").textContent = fmt(sectionOrder.length);
+
+var list = $("section-list");
+sectionOrder.forEach(function(name, i){
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "section-btn";
+  var num = document.createElement("span"); num.className = "num"; num.textContent = fmt(i+1);
+  var nm = document.createElement("span"); nm.className = "name"; nm.textContent = name;
+  var ct = document.createElement("span"); ct.className = "count";
+  ct.textContent = fmt(sectionCounts[name]) + (sectionCounts[name] === 1 ? " سؤال" : " أسئلة");
+  btn.appendChild(num); btn.appendChild(nm); btn.appendChild(ct);
+  btn.addEventListener("click", function(){
+    var idx = [];
+    QUESTIONS.forEach(function(q, qi){ if(q.section === name) idx.push(qi); });
+    startQuiz(idx, name);
+  });
+  list.appendChild(btn);
+});
+
+/* Quiz state */
+var queue = [];        // question indices in this run
+var pos = 0;           // position in queue
+var answers = {};      // question index -> chosen option
+var answered = false;
+var lastRun = [];      // queue of last completed run
+var lastAnswers = {};  // answers of last completed run
+
+function startQuiz(indices, modeTitle){
+  queue = indices.slice();
+  pos = 0; answers = {};
+  $("quiz-mode").textContent = modeTitle;
+  show("screen-quiz");
+  renderQuestion();
+}
+
+function correctSoFar(){
+  var c = 0;
+  Object.keys(answers).forEach(function(k){
+    if(answers[k] === QUESTIONS[k].answer) c++;
+  });
+  return c;
+}
+
+function renderQuestion(){
+  answered = false;
+  var qi = queue[pos];
+  var q = QUESTIONS[qi];
+  $("quiz-score").textContent = "✓ " + fmt(correctSoFar());
+  $("progress-fill").style.width = (pos / queue.length * 100) + "%";
+  $("progress-label").textContent = "السؤال " + fmt(pos+1) + " من " + fmt(queue.length);
+  $("q-section").textContent = q.section;
+  $("q-text").textContent = q.q;
+  $("q-feedback").className = "feedback hidden";
+  $("q-feedback").innerHTML = "";
+
+  var box = $("q-options");
+  box.innerHTML = "";
+  q.options.forEach(function(opt, oi){
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "option";
+    var letter = document.createElement("span"); letter.className = "letter"; letter.textContent = LETTERS[oi];
+    var text = document.createElement("span"); text.textContent = opt;
+    btn.appendChild(letter); btn.appendChild(text);
+    btn.addEventListener("click", function(){ choose(oi); });
+    box.appendChild(btn);
+  });
+
+  var next = $("btn-next");
+  next.disabled = true;
+  next.textContent = "اختر إجابة أولًا";
+}
+
+function choose(oi){
+  if(answered) return;
+  answered = true;
+  var qi = queue[pos];
+  var q = QUESTIONS[qi];
+  answers[qi] = oi;
+  var isRight = oi === q.answer;
+
+  var buttons = $("q-options").children;
+  for(var i = 0; i < buttons.length; i++){
+    buttons[i].disabled = true;
+    if(i === q.answer) buttons[i].classList.add("correct");
+    else if(i === oi) buttons[i].classList.add("wrong");
+    else buttons[i].classList.add("dim");
+  }
+
+  var fb = $("q-feedback");
+  fb.className = "feedback " + (isRight ? "good" : "bad");
+  var head = document.createElement("b");
+  head.textContent = isRight ? "✓ أحسنت، إجابة صحيحة" : "✗ إجابة خاطئة — الصحيحة: " + q.options[q.answer];
+  var p = document.createElement("p");
+  p.textContent = q.explain;
+  fb.appendChild(head); fb.appendChild(p);
+
+  $("quiz-score").textContent = "✓ " + fmt(correctSoFar());
+  $("progress-fill").style.width = ((pos+1) / queue.length * 100) + "%";
+
+  var next = $("btn-next");
+  next.disabled = false;
+  next.textContent = (pos === queue.length - 1) ? "عرض النتيجة 🏁" : "السؤال التالي ←";
+  next.focus({preventScroll:true});
+  /* Keep the explanation in view even when options are long */
+  setTimeout(function(){ fb.scrollIntoView({behavior:"smooth", block:"center"}); }, 60);
+}
+
+$("btn-next").addEventListener("click", function(){
+  if(!answered) return;
+  if(pos < queue.length - 1){ pos++; renderQuestion(); }
+  else finishRun();
+});
+
+function wrongIndices(run, ans){
+  return run.filter(function(qi){ return ans[qi] !== QUESTIONS[qi].answer; });
+}
+
+function finishRun(){
+  lastRun = queue.slice();
+  lastAnswers = Object.assign({}, answers);
+  var total = lastRun.length;
+  var wrong = wrongIndices(lastRun, lastAnswers);
+  var correct = total - wrong.length;
+  var pct = total ? Math.round(correct / total * 100) : 0;
+
+  $("result-pct").textContent = fmt(pct) + "٪";
+  $("result-frac").textContent = fmt(correct) + " من " + fmt(total);
+  $("result-correct").textContent = fmt(correct);
+  $("result-wrong").textContent = fmt(wrong.length);
+  $("ring-fg").style.strokeDashoffset = (402.1 * (1 - pct/100)).toFixed(1);
+
+  var title, sub;
+  if(pct === 100){ title = "ممتاز! علامة كاملة 🌟"; sub = "أجبت عن كل الأسئلة إجابة صحيحة."; }
+  else if(pct >= 85){ title = "رائع، اقتربت من الكمال"; sub = "راجع أخطاءك القليلة لتصل إلى العلامة الكاملة."; }
+  else if(pct >= 60){ title = "جيد، واصل التدريب"; sub = "تدرّب على أخطائك ثم أعد المحاولة لترفع نتيجتك."; }
+  else { title = "بداية طيبة، لا تستسلم"; sub = "راجع الشرح في أخطائك وتدرّب عليها سؤالًا سؤالًا."; }
+  $("result-title").textContent = title;
+  $("result-sub").textContent = sub;
+
+  /* Section breakdown for this run */
+  var bd = $("breakdown-list");
+  bd.innerHTML = "";
+  var seen = [];
+  lastRun.forEach(function(qi){
+    var s = QUESTIONS[qi].section;
+    if(seen.indexOf(s) === -1) seen.push(s);
+  });
+  seen.forEach(function(s){
+    var inSection = lastRun.filter(function(qi){ return QUESTIONS[qi].section === s; });
+    var ok = inSection.filter(function(qi){ return lastAnswers[qi] === QUESTIONS[qi].answer; }).length;
+    var ratio = inSection.length ? ok / inSection.length : 0;
+
+    var row = document.createElement("div"); row.className = "bd-row";
+    var head = document.createElement("div"); head.className = "bd-head";
+    var nm = document.createElement("span"); nm.textContent = s;
+    var sc = document.createElement("span"); sc.className = "bd-score";
+    sc.textContent = fmt(ok) + " من " + fmt(inSection.length);
+    head.appendChild(nm); head.appendChild(sc);
+    var bar = document.createElement("div"); bar.className = "bd-bar";
+    var fill = document.createElement("div");
+    fill.style.width = (ratio * 100) + "%";
+    if(ratio === 0) fill.className = "zero";
+    else if(ratio < 0.6) fill.className = "low";
+    bar.appendChild(fill);
+    row.appendChild(head); row.appendChild(bar);
+    bd.appendChild(row);
+  });
+
+  var hasWrong = wrong.length > 0;
+  $("btn-train-mistakes").disabled = !hasWrong;
+  $("btn-train-mistakes").textContent = hasWrong
+    ? "🎯 تدرّب على أخطائك فقط (" + fmt(wrong.length) + ")"
+    : "🎯 لا أخطاء لديك، أحسنت!";
+  $("btn-review").disabled = !hasWrong;
+  $("btn-review").textContent = hasWrong ? "مراجعة الأخطاء (" + fmt(wrong.length) + ")" : "مراجعة الأخطاء";
+
+  show("screen-result");
+}
+
+function renderReview(){
+  var wrong = wrongIndices(lastRun, lastAnswers);
+  $("review-count").textContent = fmt(wrong.length) + (wrong.length === 1 ? " خطأ" : " أخطاء");
+  var box = $("review-list");
+  box.innerHTML = "";
+
+  if(wrong.length === 0){
+    var card = document.createElement("div");
+    card.className = "card all-good";
+    card.innerHTML = '<div class="big">🌟</div><h2>لا توجد أخطاء</h2><p>أجبت عن كل الأسئلة إجابة صحيحة.</p>';
+    box.appendChild(card);
+  }
+  wrong.forEach(function(qi){
+    var q = QUESTIONS[qi];
+    var card = document.createElement("div");
+    card.className = "card review-item";
+
+    var sec = document.createElement("span"); sec.className = "q-section"; sec.textContent = q.section;
+    var qt = document.createElement("p"); qt.className = "q-text"; qt.textContent = q.q;
+
+    var yours = document.createElement("p"); yours.className = "review-line";
+    var yt = document.createElement("span"); yt.className = "tag yours"; yt.textContent = "إجابتك: ";
+    yours.appendChild(yt);
+    yours.appendChild(document.createTextNode(q.options[lastAnswers[qi]]));
+
+    var right = document.createElement("p"); right.className = "review-line";
+    var rt = document.createElement("span"); rt.className = "tag right"; rt.textContent = "الإجابة الصحيحة: ";
+    right.appendChild(rt);
+    right.appendChild(document.createTextNode(q.options[q.answer]));
+
+    var ex = document.createElement("div"); ex.className = "review-explain";
+    var exb = document.createElement("b"); exb.textContent = "الشرح: ";
+    ex.appendChild(exb);
+    ex.appendChild(document.createTextNode(q.explain));
+
+    card.appendChild(sec); card.appendChild(qt);
+    card.appendChild(yours); card.appendChild(right); card.appendChild(ex);
+    box.appendChild(card);
+  });
+
+  $("btn-review-train").disabled = wrong.length === 0;
+  show("screen-review");
+}
+
+function trainMistakes(){
+  var wrong = wrongIndices(lastRun, lastAnswers);
+  if(wrong.length) startQuiz(wrong, "تدريب الأخطاء 🎯");
+}
+
+$("btn-start-all").addEventListener("click", function(){
+  startQuiz(QUESTIONS.map(function(_, i){ return i; }), "التدريب الكامل");
+});
+$("btn-exit").addEventListener("click", function(){ show("screen-home"); });
+$("btn-home").addEventListener("click", function(){ show("screen-home"); });
+$("btn-restart").addEventListener("click", function(){
+  startQuiz(QUESTIONS.map(function(_, i){ return i; }), "التدريب الكامل");
+});
+$("btn-review").addEventListener("click", renderReview);
+$("btn-review-back").addEventListener("click", function(){ show("screen-result"); });
+$("btn-train-mistakes").addEventListener("click", trainMistakes);
+$("btn-review-train").addEventListener("click", trainMistakes);
+</script>
+</body>
+</html>

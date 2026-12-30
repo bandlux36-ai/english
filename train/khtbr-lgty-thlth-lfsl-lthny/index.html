@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>اختبار لغتي ثالث الفصل الثاني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6f1; --surface:#ffffff; --surface2:#e3f0e8; --ink:#17352a; --muted:#5a7267;
+  --teal:#0d7a5f; --teal-dark:#095c47; --teal-soft:#d9efe4; --sand:#f2b544; --sand-soft:#fdf0d3;
+  --coral:#e4573d; --coral-soft:#fde7e1; --line:#cfe2d6; --shadow:0 10px 30px rgba(13,80,60,.12);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1a15; --surface:#14261e; --surface2:#1a3026; --ink:#e8f3ec; --muted:#a7bfb2;
+    --teal:#2fbf94; --teal-dark:#25a37e; --teal-soft:#173b2e; --sand:#f2b544; --sand-soft:#3a2f14;
+    --coral:#ff8a70; --coral-soft:#3d211b; --line:#26453a; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.7}
+h1,h2,h3,.display{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;line-height:1.35}
+button{font-family:inherit;cursor:pointer;min-height:48px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 110px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--teal-dark),var(--teal) 70%);
+  color:#fff;border-radius:28px;padding:30px 24px 26px;box-shadow:var(--shadow)}
+.hero .palm{position:absolute;inset-inline-end:-14px;bottom:-18px;width:170px;opacity:.9;pointer-events:none}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  padding:2px 14px;border-radius:999px;font-size:.9rem;font-weight:600}
+.hero h1{margin:12px 0 4px;font-size:clamp(1.9rem,7vw,2.7rem);font-weight:800}
+.hero p{margin:0;color:#dff2e8;font-size:1.05rem;max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
+.chip{background:#fff;color:var(--teal-dark);border-radius:999px;padding:5px 16px;font-weight:700;font-size:.95rem}
+.chip.sand{background:var(--sand);color:#4a3200}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:18px}
+.card h2{margin:0 0 12px;font-size:1.35rem}
+.sections{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sections li{display:flex;align-items:center;gap:12px;background:var(--surface2);border-radius:14px;padding:10px 16px;font-weight:600}
+.sections .n{margin-inline-start:auto;background:var(--teal);color:#fff;border-radius:999px;min-width:44px;text-align:center;padding:1px 10px;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.step{text-align:center;background:var(--sand-soft);border-radius:14px;padding:14px 8px;font-size:.95rem;font-weight:600}
+.step b{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0 auto 6px;border-radius:50%;
+  background:var(--sand);color:#4a3200;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.15rem}
+.note{color:var(--muted);font-size:.92rem;margin-top:14px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;
+  padding:14px 22px;font-size:1.15rem;font-weight:700;font-family:"Baloo Bhaijaan 2",sans-serif;transition:transform .12s,opacity .12s}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(13,122,95,.35)}
+.btn-sand{background:var(--sand);color:#4a3200}
+.btn-ghost{background:var(--surface);color:var(--teal);border:2px solid var(--teal)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.start-btn{margin-top:20px;font-size:1.35rem;padding:17px}
+
+/* ---------- quiz ---------- */
+.hidden{display:none!important}
+.quiz-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.quiz-top .where{font-weight:700;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.1rem}
+.quiz-top .score-pill{margin-inline-start:auto;background:var(--teal-soft);color:var(--teal-dark);
+  border-radius:999px;padding:3px 16px;font-weight:700;white-space:nowrap}
+@media (prefers-color-scheme:dark){.quiz-top .score-pill{color:var(--teal)}}
+.progress{height:14px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:18px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sand),var(--teal));
+  border-radius:999px;transition:width .35s ease}
+.mode-banner{background:var(--sand-soft);border:1px solid var(--sand);border-radius:14px;padding:10px 16px;font-weight:700;margin-bottom:14px}
+
+.passage{background:var(--sand-soft);border:1px solid var(--sand);border-radius:var(--radius);margin-bottom:16px;overflow:hidden}
+.passage summary{cursor:pointer;list-style:none;padding:14px 20px;font-family:"Baloo Bhaijaan 2",sans-serif;
+  font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:10px;min-height:52px}
+.passage summary::-webkit-details-marker{display:none}
+.passage summary .chev{margin-inline-start:auto;transition:transform .2s;font-size:1.2rem}
+.passage[open] summary .chev{transform:rotate(180deg)}
+.passage .body{padding:0 20px 18px;font-size:1.06rem;line-height:2}
+
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px}
+.qcard .section{color:var(--teal);font-weight:700;font-size:.98rem;margin-bottom:6px}
+.qcard .qtext{font-size:1.3rem;font-weight:600;line-height:1.85;margin:0 0 20px}
+.options{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--surface2);
+  border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:1.12rem;font-weight:600;color:var(--ink);
+  min-height:62px;transition:border-color .12s,background .12s}
+.opt .letter{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--surface);border:2px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;color:var(--teal)}
+.opt .mark{margin-inline-start:auto;font-size:1.35rem;font-weight:800;flex:0 0 auto}
+.opt:not([disabled]):hover{border-color:var(--teal)}
+.opt[disabled]{cursor:default;opacity:.85}
+.opt.correct{background:var(--teal-soft);border-color:var(--teal);opacity:1}
+.opt.correct .letter{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.correct .mark{color:var(--teal)}
+.opt.wrong{background:var(--coral-soft);border-color:var(--coral);opacity:1}
+.opt.wrong .letter{background:var(--coral);border-color:var(--coral);color:#fff}
+.opt.wrong .mark{color:var(--coral)}
+
+.feedback{margin-top:18px;border-radius:16px;padding:16px 18px;font-size:1.05rem}
+.feedback.good{background:var(--teal-soft);border:1px solid var(--teal)}
+.feedback.bad{background:var(--coral-soft);border:1px solid var(--coral)}
+.feedback h3{margin:0 0 4px;font-size:1.2rem}
+.feedback p{margin:0}
+.feedback .why{font-weight:700}
+
+.bottom-bar{position:fixed;inset-inline:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(8px);border-top:1px solid var(--line);
+  padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottom-bar .inner{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.bottom-bar .hint{color:var(--muted);font-weight:600;flex:1;text-align:center}
+.bottom-bar .btn{width:auto;flex:1}
+.bottom-bar .btn-prev{flex:0 0 auto;padding-inline:20px}
+
+/* ---------- result ---------- */
+.result-hero{text-align:center;padding:30px 22px}
+.ring{width:168px;height:168px;margin:6px auto 14px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .val b{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:2.5rem;line-height:1.1}
+.ring .val span{color:var(--muted);font-weight:600}
+.result-hero h2{font-size:1.7rem;margin:0 0 4px}
+.result-hero p{margin:0;color:var(--muted);font-size:1.05rem}
+.tally{display:flex;gap:12px;margin-top:20px}
+.tally div{flex:1;border-radius:16px;padding:14px;font-weight:700}
+.tally .ok{background:var(--teal-soft)}
+.tally .no{background:var(--coral-soft)}
+.tally b{display:block;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.8rem;line-height:1.2}
+.sec-score{margin:14px 0}
+.sec-score .row{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:6px}
+.sec-score .bar{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.sec-score .bar i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .5s ease}
+.sec-score.full .bar i{background:var(--sand)}
+.actions{display:grid;gap:12px;margin-top:18px}
+@media(min-width:620px){.actions{grid-template-columns:1fr 1fr}.actions .wide{grid-column:1/-1}}
+
+.review-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.review-item .section{color:var(--teal);font-weight:700;font-size:.92rem}
+.review-item .q{font-weight:600;font-size:1.08rem;margin:4px 0 10px}
+.review-item p{margin:4px 0}
+.review-item .mine{color:var(--coral);font-weight:700}
+.review-item .right{color:var(--teal);font-weight:700}
+.review-item .explain{color:var(--muted)}
+.all-good{text-align:center;font-size:1.15rem;font-weight:700;color:var(--teal);padding:10px 0 2px}
+footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:26px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ======= HOME ======= -->
+  <section id="home">
+    <div class="hero">
+      <svg class="palm" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M96 200 C92 150 94 105 104 66 L116 68 C108 108 108 152 114 200 Z" fill="#7a4a21"/>
+        <g fill="none" stroke="#ffd98a" stroke-width="7" stroke-linecap="round">
+          <path d="M110 66 C84 40 52 34 24 46"/><path d="M110 66 C96 34 72 18 44 16"/>
+          <path d="M110 66 C116 32 134 14 160 8"/><path d="M110 66 C138 42 168 38 192 52"/>
+          <path d="M110 66 C108 40 116 20 132 6"/>
+        </g>
+        <circle cx="100" cy="76" r="8" fill="#f2b544"/><circle cx="118" cy="78" r="8" fill="#e08a2e"/>
+        <circle cx="109" cy="88" r="8" fill="#f2b544"/>
+      </svg>
+      <span class="kicker">الصف الثالث الابتدائي · الفصل الثاني</span>
+      <h1>تدريب لغتي الجميلة</h1>
+      <p>أسئلة الاختبار المركزي بنموذج جدة 1446هـ، تدرّب عليها سؤالًا سؤالًا مع تصحيح فوري وشرح لكل إجابة.</p>
+      <div class="chips">
+        <span class="chip sand" id="chip-total">30 سؤالًا</span>
+        <span class="chip">نموذج جدة 1446</span>
+        <span class="chip">تصحيح فوري</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>أقسام الاختبار</h2>
+      <ul class="sections" id="home-sections"></ul>
+    </div>
+
+    <div class="card">
+      <h2>كيف تتدرب؟</h2>
+      <div class="steps">
+        <div class="step"><b>١</b>اقرأ السؤال واختر الإجابة</div>
+        <div class="step"><b>٢</b>شاهد التصحيح والشرح فورًا</div>
+        <div class="step"><b>٣</b>راجع أخطاءك وتدرّب عليها</div>
+      </div>
+      <button class="btn btn-primary start-btn" id="btn-start">ابدأ التدريب</button>
+      <p class="note">التدريب يشمل ٣٠ سؤالًا من أسئلة النموذج القابلة للاختيار من متعدد. أسئلة الخط والإملاء اليدوية في النموذج لا تصلح للتدريب باللمس، فلم تدخل هنا.</p>
+    </div>
+    <footer>لغتي · الصف الثالث · الفصل الثاني · نموذج جدة 1446هـ</footer>
+  </section>
+
+  <!-- ======= QUIZ ======= -->
+  <section id="quiz" class="hidden">
+    <div class="mode-banner hidden" id="mode-banner">تدريب الأخطاء: أعد حل الأسئلة التي أخطأت فيها فقط.</div>
+    <div class="quiz-top">
+      <span class="where" id="quiz-where">السؤال 1 من 30</span>
+      <span class="score-pill" id="quiz-score">صحيحة: 0</span>
+    </div>
+    <div class="progress" role="progressbar" aria-label="تقدم التدريب" id="progress"><i id="progress-fill"></i></div>
+
+    <details class="passage hidden" id="passage">
+      <summary>اقرأ النص: «الطفل والنخلة» <span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body" id="passage-body"></div>
+    </details>
+
+    <div class="qcard">
+      <div class="section" id="q-section"></div>
+      <p class="qtext" id="q-text"></p>
+      <div class="options" id="q-options"></div>
+      <div class="feedback hidden" id="feedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ======= RESULT ======= -->
+  <section id="result" class="hidden">
+    <div class="card result-hero">
+      <div class="ring">
+        <svg width="168" height="168" viewBox="0 0 168 168" aria-hidden="true">
+          <circle cx="84" cy="84" r="72" fill="none" stroke="var(--surface2)" stroke-width="16"/>
+          <circle id="ring-arc" cx="84" cy="84" r="72" fill="none" stroke="var(--teal)" stroke-width="16"
+            stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4"/>
+        </svg>
+        <div class="val"><b id="result-pct">0٪</b><span id="result-frac"></span></div>
+      </div>
+      <h2 id="result-title"></h2>
+      <p id="result-msg"></p>
+      <div class="tally">
+        <div class="ok"><b id="tally-ok">0</b>إجابة صحيحة</div>
+        <div class="no"><b id="tally-no">0</b>إجابة خاطئة</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>درجات الأقسام</h2>
+      <div id="section-scores"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-sand wide hidden" id="btn-train-errors"></button>
+      <button class="btn btn-ghost" id="btn-review">مراجعة الأخطاء</button>
+      <button class="btn btn-primary" id="btn-restart">إعادة الاختبار كاملًا</button>
+      <button class="btn btn-ghost wide hidden" id="btn-back-result">العودة إلى نتيجة الاختبار الكامل</button>
+    </div>
+
+    <div id="review" class="hidden">
+      <h2 class="display" style="margin:26px 0 0;font-size:1.45rem">مراجعة الأخطاء</h2>
+      <div id="review-list"></div>
+    </div>
+    <footer>لغتي · الصف الثالث · الفصل الثاني · نموذج جدة 1446هـ</footer>
+  </section>
+</main>
+
+<div class="bottom-bar hidden" id="bottom-bar">
+  <div class="inner">
+    <button class="btn btn-ghost btn-prev hidden" id="btn-prev">السابق</button>
+    <span class="hint" id="bar-hint">اختر إجابة واحدة</span>
+    <button class="btn btn-primary hidden" id="btn-next">التالي</button>
+  </div>
+</div>
+
+<script>
+var DATA = {"grade": 3, "subject": "لغتي", "term": 2, "models": [{"region": "جدة 1446", "questions": [{"section": "السؤال الأول: أقرأ النص بفهم ثم أجيب", "q": "النص: «الطفل والنخلة» يُحكى أنه وُجد في المزرعة نخلة طويلة بالقرب منها بحيرة تذهب إليها الحيوانات، وكانت النخلة تنظر إليهم وتتحسّر على وحدتها. وفي أحد الأيام شعر الطفل أيمن بالتعب، فاقترب منها ليستظل بظلها، فشعرت بالفرح وقالت: آنستَ وحدتي وسنكون صديقين. فرح أيمن وقال: أنا أودّ أن أتذوق التمر، فأهدته من ثمارها اللذيذة. وبعد عدة سنوات اقترب شاب من النخلة وإذا به أيمن، فصرخت قائلة: اشتقت لك كثيرًا، لماذا لم تزرني؟! اعتذر منها وشكا فقره لها، فاقترحت أن يأخذ من ثمارها ويبيعها في السوق، فوافق وأصبح بائعًا للتمر. وبعد مدة طويلة رجع أيمن وقال لها: أريد أن أتزوج ولكن لا أملك بيتًا، قالت له: خذ من جذوعي القوية لتبني بيتك، ولكن لا تتركني وحيدة. فرح أيمن وشكر النخلة على معروفها ووعد بزيارتها وبنى البيت. ومرت السنوات وأصبح أيمن شيخًا كبيرًا وذهب ليتفقدها، فقالت له: لا أملك الثمار ولا الجذوع لأهديك إياها. هنا شعر أيمن بالحزن لأنه تركها وحيدة، واعتذر لها قائلًا: سامحيني يا أمي النخلة فقد كنت أنانيًا. دار الحوار في القصة بين:", "options": ["أيمن والنخلة", "أيمن والحيوانات", "النخلة والبحيرة", "أيمن وبائع التمر"], "answer": 0, "explain": "الحوار في القصة بين الطفل أيمن والنخلة."}, {"section": "السؤال الأول: أقرأ النص بفهم ثم أجيب", "q": "النص: «الطفل والنخلة» يُحكى أنه وُجد في المزرعة نخلة طويلة بالقرب منها بحيرة تذهب إليها الحيوانات، وكانت النخلة تنظر إليهم وتتحسّر على وحدتها. وفي أحد الأيام شعر الطفل أيمن بالتعب، فاقترب منها ليستظل بظلها، فشعرت بالفرح وقالت: آنستَ وحدتي وسنكون صديقين. فرح أيمن وقال: أنا أودّ أن أتذوق التمر، فأهدته من ثمارها اللذيذة. وبعد عدة سنوات اقترب شاب من النخلة وإذا به أيمن، فصرخت قائلة: اشتقت لك كثيرًا، لماذا لم تزرني؟! اعتذر منها وشكا فقره لها، فاقترحت أن يأخذ من ثمارها ويبيعها في السوق، فوافق وأصبح بائعًا للتمر. وبعد مدة طويلة رجع أيمن وقال لها: أريد أن أتزوج ولكن لا أملك بيتًا، قالت له: خذ من جذوعي القوية لتبني بيتك، ولكن لا تتركني وحيدة. فرح أيمن وشكر النخلة على معروفها ووعد بزيارتها وبنى البيت. ومرت السنوات وأصبح أيمن شيخًا كبيرًا وذهب ليتفقدها، فقالت له: لا أملك الثمار ولا الجذوع لأهديك إياها. هنا شعر أيمن بالحزن لأنه تركها وحيدة، واعتذر لها قائلًا: سامحيني يا أمي النخلة فقد كنت أنانيًا. اذكر صفتين من صفات النخلة التي وردت في النص:", "options": ["قصيرة وبخيلة", "طويلة وكريمة معطاءة", "سريعة وقوية الجذوع فقط", "وحيدة وقاسية"], "answer": 1, "explain": "وصفها النص بأنها طويلة، وأعطت أيمن ثمارها وجذوعها فهي كريمة معطاءة."}, {"section": "السؤال الأول: أقرأ النص بفهم ثم أجيب", "q": "النص: «الطفل والنخلة» يُحكى أنه وُجد في المزرعة نخلة طويلة بالقرب منها بحيرة تذهب إليها الحيوانات، وكانت النخلة تنظر إليهم وتتحسّر على وحدتها. وفي أحد الأيام شعر الطفل أيمن بالتعب، فاقترب منها ليستظل بظلها، فشعرت بالفرح وقالت: آنستَ وحدتي وسنكون صديقين. فرح أيمن وقال: أنا أودّ أن أتذوق التمر، فأهدته من ثمارها اللذيذة. وبعد عدة سنوات اقترب شاب من النخلة وإذا به أيمن، فصرخت قائلة: اشتقت لك كثيرًا، لماذا لم تزرني؟! اعتذر منها وشكا فقره لها، فاقترحت أن يأخذ من ثمارها ويبيعها في السوق، فوافق وأصبح بائعًا للتمر. وبعد مدة طويلة رجع أيمن وقال لها: أريد أن أتزوج ولكن لا أملك بيتًا، قالت له: خذ من جذوعي القوية لتبني بيتك، ولكن لا تتركني وحيدة. فرح أيمن وشكر النخلة على معروفها ووعد بزيارتها وبنى البيت. ومرت السنوات وأصبح أيمن شيخًا كبيرًا وذهب ليتفقدها، فقالت له: لا أملك الثمار ولا الجذوع لأهديك إياها. هنا شعر أيمن بالحزن لأنه تركها وحيدة، واعتذر لها قائلًا: سامحيني يا أمي النخلة فقد كنت أنانيًا. أين وقعت أحداث القصة؟", "options": ["في السوق", "في المدرسة", "في المزرعة قرب البحيرة", "في البحر"], "answer": 2, "explain": "بدأ النص بوجود النخلة في المزرعة قرب بحيرة."}, {"section": "السؤال الأول: أقرأ النص بفهم ثم أجيب", "q": "النص: «الطفل والنخلة» يُحكى أنه وُجد في المزرعة نخلة طويلة بالقرب منها بحيرة تذهب إليها الحيوانات، وكانت النخلة تنظر إليهم وتتحسّر على وحدتها. وفي أحد الأيام شعر الطفل أيمن بالتعب، فاقترب منها ليستظل بظلها، فشعرت بالفرح وقالت: آنستَ وحدتي وسنكون صديقين. فرح أيمن وقال: أنا أودّ أن أتذوق التمر، فأهدته من ثمارها اللذيذة. وبعد عدة سنوات اقترب شاب من النخلة وإذا به أيمن، فصرخت قائلة: اشتقت لك كثيرًا، لماذا لم تزرني؟! اعتذر منها وشكا فقره لها، فاقترحت أن يأخذ من ثمارها ويبيعها في السوق، فوافق وأصبح بائعًا للتمر. وبعد مدة طويلة رجع أيمن وقال لها: أريد أن أتزوج ولكن لا أملك بيتًا، قالت له: خذ من جذوعي القوية لتبني بيتك، ولكن لا تتركني وحيدة. فرح أيمن وشكر النخلة على معروفها ووعد بزيارتها وبنى البيت. ومرت السنوات وأصبح أيمن شيخًا كبيرًا وذهب ليتفقدها، فقالت له: لا أملك الثمار ولا الجذوع لأهديك إياها. هنا شعر أيمن بالحزن لأنه تركها وحيدة، واعتذر لها قائلًا: سامحيني يا أمي النخلة فقد كنت أنانيًا. «شكر أيمن النخلة على معروفها»، ما المعروف الذي قدّمته النخلة لأيمن؟", "options": ["أعطته ظلها وثمارها اللذيذة وجذوعها القوية لبناء بيته", "اشترت له بيتًا في المدينة", "علّمته السباحة في البحيرة", "أعطته مالًا ليتزوج"], "answer": 0, "explain": "قدّمت له الظل والتمر الذي باعه والجذوع التي بنى بها بيته."}, {"section": "السؤال الأول: أقرأ النص بفهم ثم أجيب", "q": "النص: «الطفل والنخلة» يُحكى أنه وُجد في المزرعة نخلة طويلة بالقرب منها بحيرة تذهب إليها الحيوانات، وكانت النخلة تنظر إليهم وتتحسّر على وحدتها. وفي أحد الأيام شعر الطفل أيمن بالتعب، فاقترب منها ليستظل بظلها، فشعرت بالفرح وقالت: آنستَ وحدتي وسنكون صديقين. فرح أيمن وقال: أنا أودّ أن أتذوق التمر، فأهدته من ثمارها اللذيذة. وبعد عدة سنوات اقترب شاب من النخلة وإذا به أيمن، فصرخت قائلة: اشتقت لك كثيرًا، لماذا لم تزرني؟! اعتذر منها وشكا فقره لها، فاقترحت أن يأخذ من ثمارها ويبيعها في السوق، فوافق وأصبح بائعًا للتمر. وبعد مدة طويلة رجع أيمن وقال لها: أريد أن أتزوج ولكن لا أملك بيتًا، قالت له: خذ من جذوعي القوية لتبني بيتك، ولكن لا تتركني وحيدة. فرح أيمن وشكر النخلة على معروفها ووعد بزيارتها وبنى البيت. ومرت السنوات وأصبح أيمن شيخًا كبيرًا وذهب ليتفقدها، فقالت له: لا أملك الثمار ولا الجذوع لأهديك إياها. هنا شعر أيمن بالحزن لأنه تركها وحيدة، واعتذر لها قائلًا: سامحيني يا أمي النخلة فقد كنت أنانيًا. «فقد كنت أنانيًا»، لماذا وصف أيمن نفسه بذلك؟", "options": ["لأنه زار النخلة كل يوم", "لأنه أخذ من النخلة ما يحتاج وتركها وحيدة ولم يزرها إلا لحاجته", "لأنه بنى بيتًا صغيرًا", "لأنه باع التمر في السوق"], "answer": 1, "explain": "أدرك أيمن أنه كان يأتيها عند حاجته فقط ويتركها وحيدة."}, {"section": "السؤال الأول: أقرأ النص بفهم ثم أجيب", "q": "النص: «الطفل والنخلة» يُحكى أنه وُجد في المزرعة نخلة طويلة بالقرب منها بحيرة تذهب إليها الحيوانات، وكانت النخلة تنظر إليهم وتتحسّر على وحدتها. وفي أحد الأيام شعر الطفل أيمن بالتعب، فاقترب منها ليستظل بظلها، فشعرت بالفرح وقالت: آنستَ وحدتي وسنكون صديقين. فرح أيمن وقال: أنا أودّ أن أتذوق التمر، فأهدته من ثمارها اللذيذة. وبعد عدة سنوات اقترب شاب من النخلة وإذا به أيمن، فصرخت قائلة: اشتقت لك كثيرًا، لماذا لم تزرني؟! اعتذر منها وشكا فقره لها، فاقترحت أن يأخذ من ثمارها ويبيعها في السوق، فوافق وأصبح بائعًا للتمر. وبعد مدة طويلة رجع أيمن وقال لها: أريد أن أتزوج ولكن لا أملك بيتًا، قالت له: خذ من جذوعي القوية لتبني بيتك، ولكن لا تتركني وحيدة. فرح أيمن وشكر النخلة على معروفها ووعد بزيارتها وبنى البيت. ومرت السنوات وأصبح أيمن شيخًا كبيرًا وذهب ليتفقدها، فقالت له: لا أملك الثمار ولا الجذوع لأهديك إياها. هنا شعر أيمن بالحزن لأنه تركها وحيدة، واعتذر لها قائلًا: سامحيني يا أمي النخلة فقد كنت أنانيًا. أصبح أيمن بائعًا للتمر عندما كان:", "options": ["طفلًا", "شابًا", "شيخًا", "عجوزًا"], "answer": 1, "explain": "اقترب منها بعد عدة سنوات شابًا ثم أصبح بائعًا للتمر."}, {"section": "السؤال الأول: أقرأ النص بفهم ثم أجيب", "q": "النص: «الطفل والنخلة» يُحكى أنه وُجد في المزرعة نخلة طويلة بالقرب منها بحيرة تذهب إليها الحيوانات، وكانت النخلة تنظر إليهم وتتحسّر على وحدتها. وفي أحد الأيام شعر الطفل أيمن بالتعب، فاقترب منها ليستظل بظلها، فشعرت بالفرح وقالت: آنستَ وحدتي وسنكون صديقين. فرح أيمن وقال: أنا أودّ أن أتذوق التمر، فأهدته من ثمارها اللذيذة. وبعد عدة سنوات اقترب شاب من النخلة وإذا به أيمن، فصرخت قائلة: اشتقت لك كثيرًا، لماذا لم تزرني؟! اعتذر منها وشكا فقره لها، فاقترحت أن يأخذ من ثمارها ويبيعها في السوق، فوافق وأصبح بائعًا للتمر. وبعد مدة طويلة رجع أيمن وقال لها: أريد أن أتزوج ولكن لا أملك بيتًا، قالت له: خذ من جذوعي القوية لتبني بيتك، ولكن لا تتركني وحيدة. فرح أيمن وشكر النخلة على معروفها ووعد بزيارتها وبنى البيت. ومرت السنوات وأصبح أيمن شيخًا كبيرًا وذهب ليتفقدها، فقالت له: لا أملك الثمار ولا الجذوع لأهديك إياها. هنا شعر أيمن بالحزن لأنه تركها وحيدة، واعتذر لها قائلًا: سامحيني يا أمي النخلة فقد كنت أنانيًا. عندما اقترب أيمن من النخلة بعد عدة سنوات صرخت بسبب:", "options": ["الخوف", "الحزن", "الشوق", "التعب"], "answer": 2, "explain": "قالت له: اشتقت لك كثيرًا، فصراخها من الشوق."}, {"section": "السؤال الأول: أقرأ النص بفهم ثم أجيب", "q": "النص: «الطفل والنخلة» يُحكى أنه وُجد في المزرعة نخلة طويلة بالقرب منها بحيرة تذهب إليها الحيوانات، وكانت النخلة تنظر إليهم وتتحسّر على وحدتها. وفي أحد الأيام شعر الطفل أيمن بالتعب، فاقترب منها ليستظل بظلها، فشعرت بالفرح وقالت: آنستَ وحدتي وسنكون صديقين. فرح أيمن وقال: أنا أودّ أن أتذوق التمر، فأهدته من ثمارها اللذيذة. وبعد عدة سنوات اقترب شاب من النخلة وإذا به أيمن، فصرخت قائلة: اشتقت لك كثيرًا، لماذا لم تزرني؟! اعتذر منها وشكا فقره لها، فاقترحت أن يأخذ من ثمارها ويبيعها في السوق، فوافق وأصبح بائعًا للتمر. وبعد مدة طويلة رجع أيمن وقال لها: أريد أن أتزوج ولكن لا أملك بيتًا، قالت له: خذ من جذوعي القوية لتبني بيتك، ولكن لا تتركني وحيدة. فرح أيمن وشكر النخلة على معروفها ووعد بزيارتها وبنى البيت. ومرت السنوات وأصبح أيمن شيخًا كبيرًا وذهب ليتفقدها، فقالت له: لا أملك الثمار ولا الجذوع لأهديك إياها. هنا شعر أيمن بالحزن لأنه تركها وحيدة، واعتذر لها قائلًا: سامحيني يا أمي النخلة فقد كنت أنانيًا. وجه الشبه بين النخلة والأم في النص هو:", "options": ["العطاء", "الأمانة", "البخل", "العزم"], "answer": 0, "explain": "النخلة تعطي بلا مقابل كالأم، فالشبه هو العطاء."}, {"section": "السؤال الأول: أقرأ النص بفهم ثم أجيب", "q": "النص: «الطفل والنخلة» يُحكى أنه وُجد في المزرعة نخلة طويلة بالقرب منها بحيرة تذهب إليها الحيوانات، وكانت النخلة تنظر إليهم وتتحسّر على وحدتها. وفي أحد الأيام شعر الطفل أيمن بالتعب، فاقترب منها ليستظل بظلها، فشعرت بالفرح وقالت: آنستَ وحدتي وسنكون صديقين. فرح أيمن وقال: أنا أودّ أن أتذوق التمر، فأهدته من ثمارها اللذيذة. وبعد عدة سنوات اقترب شاب من النخلة وإذا به أيمن، فصرخت قائلة: اشتقت لك كثيرًا، لماذا لم تزرني؟! اعتذر منها وشكا فقره لها، فاقترحت أن يأخذ من ثمارها ويبيعها في السوق، فوافق وأصبح بائعًا للتمر. وبعد مدة طويلة رجع أيمن وقال لها: أريد أن أتزوج ولكن لا أملك بيتًا، قالت له: خذ من جذوعي القوية لتبني بيتك، ولكن لا تتركني وحيدة. فرح أيمن وشكر النخلة على معروفها ووعد بزيارتها وبنى البيت. ومرت السنوات وأصبح أيمن شيخًا كبيرًا وذهب ليتفقدها، فقالت له: لا أملك الثمار ولا الجذوع لأهديك إياها. هنا شعر أيمن بالحزن لأنه تركها وحيدة، واعتذر لها قائلًا: سامحيني يا أمي النخلة فقد كنت أنانيًا. أستخرج من النص: ضد كلمة (قصيرة) هو:", "options": ["طويلة", "قوية", "لذيذة", "وحيدة"], "answer": 0, "explain": "وردت في النص: نخلة طويلة، وهي ضد قصيرة."}, {"section": "السؤال الأول: أقرأ النص بفهم ثم أجيب", "q": "النص: «الطفل والنخلة» يُحكى أنه وُجد في المزرعة نخلة طويلة بالقرب منها بحيرة تذهب إليها الحيوانات، وكانت النخلة تنظر إليهم وتتحسّر على وحدتها. وفي أحد الأيام شعر الطفل أيمن بالتعب، فاقترب منها ليستظل بظلها، فشعرت بالفرح وقالت: آنستَ وحدتي وسنكون صديقين. فرح أيمن وقال: أنا أودّ أن أتذوق التمر، فأهدته من ثمارها اللذيذة. وبعد عدة سنوات اقترب شاب من النخلة وإذا به أيمن، فصرخت قائلة: اشتقت لك كثيرًا، لماذا لم تزرني؟! اعتذر منها وشكا فقره لها، فاقترحت أن يأخذ من ثمارها ويبيعها في السوق، فوافق وأصبح بائعًا للتمر. وبعد مدة طويلة رجع أيمن وقال لها: أريد أن أتزوج ولكن لا أملك بيتًا، قالت له: خذ من جذوعي القوية لتبني بيتك، ولكن لا تتركني وحيدة. فرح أيمن وشكر النخلة على معروفها ووعد بزيارتها وبنى البيت. ومرت السنوات وأصبح أيمن شيخًا كبيرًا وذهب ليتفقدها، فقالت له: لا أملك الثمار ولا الجذوع لأهديك إياها. هنا شعر أيمن بالحزن لأنه تركها وحيدة، واعتذر لها قائلًا: سامحيني يا أمي النخلة فقد كنت أنانيًا. أستخرج من النص: جمع كلمة (حيوان) هو:", "options": ["حيوانات", "أحياء", "حيوانان", "حياة"], "answer": 0, "explain": "وردت في النص: تذهب إليها الحيوانات."}, {"section": "السؤال الأول: أقرأ النص بفهم ثم أجيب", "q": "النص: «الطفل والنخلة» يُحكى أنه وُجد في المزرعة نخلة طويلة بالقرب منها بحيرة تذهب إليها الحيوانات، وكانت النخلة تنظر إليهم وتتحسّر على وحدتها. وفي أحد الأيام شعر الطفل أيمن بالتعب، فاقترب منها ليستظل بظلها، فشعرت بالفرح وقالت: آنستَ وحدتي وسنكون صديقين. فرح أيمن وقال: أنا أودّ أن أتذوق التمر، فأهدته من ثمارها اللذيذة. وبعد عدة سنوات اقترب شاب من النخلة وإذا به أيمن، فصرخت قائلة: اشتقت لك كثيرًا، لماذا لم تزرني؟! اعتذر منها وشكا فقره لها، فاقترحت أن يأخذ من ثمارها ويبيعها في السوق، فوافق وأصبح بائعًا للتمر. وبعد مدة طويلة رجع أيمن وقال لها: أريد أن أتزوج ولكن لا أملك بيتًا، قالت له: خذ من جذوعي القوية لتبني بيتك، ولكن لا تتركني وحيدة. فرح أيمن وشكر النخلة على معروفها ووعد بزيارتها وبنى البيت. ومرت السنوات وأصبح أيمن شيخًا كبيرًا وذهب ليتفقدها، فقالت له: لا أملك الثمار ولا الجذوع لأهديك إياها. هنا شعر أيمن بالحزن لأنه تركها وحيدة، واعتذر لها قائلًا: سامحيني يا أمي النخلة فقد كنت أنانيًا. أستخرج من النص: مؤنث كلمة (اللذيذ) هو:", "options": ["اللذيذة", "اللذيذات", "لذيذ", "الألذ"], "answer": 0, "explain": "وردت في النص: ثمارها اللذيذة."}, {"section": "السؤال الأول: أقرأ النص بفهم ثم أجيب", "q": "النص: «الطفل والنخلة» يُحكى أنه وُجد في المزرعة نخلة طويلة بالقرب منها بحيرة تذهب إليها الحيوانات، وكانت النخلة تنظر إليهم وتتحسّر على وحدتها. وفي أحد الأيام شعر الطفل أيمن بالتعب، فاقترب منها ليستظل بظلها، فشعرت بالفرح وقالت: آنستَ وحدتي وسنكون صديقين. فرح أيمن وقال: أنا أودّ أن أتذوق التمر، فأهدته من ثمارها اللذيذة. وبعد عدة سنوات اقترب شاب من النخلة وإذا به أيمن، فصرخت قائلة: اشتقت لك كثيرًا، لماذا لم تزرني؟! اعتذر منها وشكا فقره لها، فاقترحت أن يأخذ من ثمارها ويبيعها في السوق، فوافق وأصبح بائعًا للتمر. وبعد مدة طويلة رجع أيمن وقال لها: أريد أن أتزوج ولكن لا أملك بيتًا، قالت له: خذ من جذوعي القوية لتبني بيتك، ولكن لا تتركني وحيدة. فرح أيمن وشكر النخلة على معروفها ووعد بزيارتها وبنى البيت. ومرت السنوات وأصبح أيمن شيخًا كبيرًا وذهب ليتفقدها، فقالت له: لا أملك الثمار ولا الجذوع لأهديك إياها. هنا شعر أيمن بالحزن لأنه تركها وحيدة، واعتذر لها قائلًا: سامحيني يا أمي النخلة فقد كنت أنانيًا. أستخرج من النص: مفرد كلمة (بيوت) هو:", "options": ["بيت", "بيتان", "بيوتات", "مبيت"], "answer": 0, "explain": "مفرد بيوت هو بيت، وورد في النص: لا أملك بيتًا."}, {"section": "السؤال الأول: أقرأ النص بفهم ثم أجيب", "q": "النص: «الطفل والنخلة» يُحكى أنه وُجد في المزرعة نخلة طويلة بالقرب منها بحيرة تذهب إليها الحيوانات، وكانت النخلة تنظر إليهم وتتحسّر على وحدتها. وفي أحد الأيام شعر الطفل أيمن بالتعب، فاقترب منها ليستظل بظلها، فشعرت بالفرح وقالت: آنستَ وحدتي وسنكون صديقين. فرح أيمن وقال: أنا أودّ أن أتذوق التمر، فأهدته من ثمارها اللذيذة. وبعد عدة سنوات اقترب شاب من النخلة وإذا به أيمن، فصرخت قائلة: اشتقت لك كثيرًا، لماذا لم تزرني؟! اعتذر منها وشكا فقره لها، فاقترحت أن يأخذ من ثمارها ويبيعها في السوق، فوافق وأصبح بائعًا للتمر. وبعد مدة طويلة رجع أيمن وقال لها: أريد أن أتزوج ولكن لا أملك بيتًا، قالت له: خذ من جذوعي القوية لتبني بيتك، ولكن لا تتركني وحيدة. فرح أيمن وشكر النخلة على معروفها ووعد بزيارتها وبنى البيت. ومرت السنوات وأصبح أيمن شيخًا كبيرًا وذهب ليتفقدها، فقالت له: لا أملك الثمار ولا الجذوع لأهديك إياها. هنا شعر أيمن بالحزن لأنه تركها وحيدة، واعتذر لها قائلًا: سامحيني يا أمي النخلة فقد كنت أنانيًا. أستخرج من النص: مرادف كلمة (أحسّ) هو:", "options": ["شعر", "قال", "ذهب", "رجع"], "answer": 0, "explain": "وردت في النص: شعر الطفل أيمن بالتعب، وشعر بمعنى أحسّ."}, {"section": "السؤال الثاني", "q": "الكلمة التي تحوي مدًّا بالواو هي:", "options": ["رجوع", "وئام", "أجسام", "طريق"], "answer": 0, "explain": "في كلمة رجوع واو مد بعد الجيم المضمومة."}, {"section": "السؤال الثاني", "q": "خرج الخليفة ذات ليلة مع خادمه. الكلمة المختومة بـ(هاء) في الجملة السابقة هي:", "options": ["ليلة", "خادمه", "ذات", "الخليفة"], "answer": 1, "explain": "كلمة خادمه تنتهي بهاء الضمير."}, {"section": "السؤال الثاني", "q": "عند تحويل كلمة (كتاب) من نكرة إلى معرفة تصبح:", "options": ["كاتب", "يكتب", "أكتب", "الكتاب"], "answer": 3, "explain": "بإضافة (ال) إلى كتاب تصبح الكتاب معرفة."}, {"section": "السؤال الثاني", "q": "الجملة التي تحوي أسلوب تفضيل هي:", "options": ["لعل القطار سريع", "القطار أسرع من السيارة", "إن القطار سريع", "هذا القطار سريع"], "answer": 1, "explain": "كلمة أسرع على وزن أفعل وتدل على التفضيل."}, {"section": "السؤال الثاني", "q": "اجتمع الأصدقاء إلا عمارًا. تُعدّ (إلا) في الجملة السابقة أداة:", "options": ["نفي", "توكيد", "استثناء", "استفهام"], "answer": 2, "explain": "إلا أداة استثناء تستثني عمارًا من الأصدقاء."}, {"section": "السؤال الثاني", "q": "الكلمة التي بها همزة متوسطة هي:", "options": ["أقلام", "يُسيء", "استخدام", "رأى"], "answer": 3, "explain": "الهمزة في رأى في وسط الكلمة على ألف."}, {"section": "السؤال الثاني", "q": "صوت الجرس مسموع. كلمة (مسموع) تدل على اسم:", "options": ["مفعول", "فاعل", "إشارة", "تفضيل"], "answer": 0, "explain": "مسموع على وزن مفعول فهي اسم مفعول."}, {"section": "السؤال الثاني", "q": "اصطحب أحمد أخاه فوازًا. الكلمة التي بها همزة وصل هي:", "options": ["أحمد", "أخاه", "فوازًا", "اصطحب"], "answer": 3, "explain": "همزة اصطحب همزة وصل لا تُكتب عليها همزة."}, {"section": "السؤال الثاني", "q": "عند استخدام القسم لتأكيد جملة (أعمل الخير) نقول:", "options": ["أعمل الخير للأجر.", "هل عملت الخير؟", "يعمل المسلم الخير.", "والله لأعملنّ الخير."], "answer": 3, "explain": "القسم يكون بـ(والله) مع اللام ونون التوكيد: لأعملنّ."}, {"section": "السؤال الثاني", "q": "عند تحويل الفعل (نزل) إلى اسم يدل على المكان نقول:", "options": ["نازل", "ينزل", "منزل", "نزول"], "answer": 2, "explain": "اسم المكان من نزل هو منزل."}, {"section": "السؤال الثاني", "q": "الإيثار صفة جميلة. عند تحويل الجملة السابقة إلى أسلوب التعجب نقول:", "options": ["الإيثار محمود.", "ما أجمل الإيثار!", "إن الإيثار خلق كريم.", "ما جزاء الإيثار؟"], "answer": 1, "explain": "أسلوب التعجب يكون بصيغة: ما أجمل...!"}, {"section": "السؤال الثاني", "q": "عند تحويل الفعل (منع) إلى صيغة فاعل نقول:", "options": ["مانع", "امتناع", "يمنع", "ممنوع"], "answer": 0, "explain": "اسم الفاعل من منع هو مانع على وزن فاعل."}, {"section": "السؤال الثاني", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: عالج الطبيب الجرحى. كلمة (الجرحى) خُتمت بألف لينة.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 0, "explain": "الجرحى تنتهي بألف لينة على صورة الياء (ى)."}, {"section": "السؤال الثاني", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: انتظر عمر حتى نضج الطعام. كلمة (عمر) نكرة.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 1, "explain": "عمر اسم علم لشخص معيّن فهو معرفة لا نكرة."}, {"section": "السؤال الثاني", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: وصلت إلى المدينة مغرب الشمس. كلمة (مغرب) اسم زمان.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 0, "explain": "مغرب هنا تدل على وقت غروب الشمس فهي اسم زمان."}, {"section": "السؤال الثالث", "q": "أغني الجملة الآتية بالمفردات المناسبة: سأبحث عن معلومات حول □ في مكتبة □.", "options": ["الحيوانات / المدرسة", "الطعام / السوق", "الألعاب / الحديقة", "السيارات / الشارع"], "answer": 0, "explain": "المكتبة مكان البحث عن المعلومات، فالمناسب: حول الحيوانات في مكتبة المدرسة."}, {"section": "السؤال الثالث", "q": "أعيد كتابة الجملة الآتية بطريقة أخرى: تحوّلت الساحة إلى حديقة غنّاء.", "options": ["أصبحت الساحة حديقة غنّاء.", "بقيت الساحة كما هي.", "اختفت الحديقة من الساحة.", "الساحة أكبر من الحديقة."], "answer": 0, "explain": "أصبحت تؤدي معنى تحوّلت نفسه."}]}], "skipped": ["السؤال الثالث (أ-2): حذف مفردة أو أكثر من جملة «ثمرة البرتقال مفيدة للجسم، ولذيذة الطعم» دون أن يتغير المعنى — توجد أكثر من إجابة صحيحة فتعذّر تحويلها دون تشويه.", "السؤال الثالث (ب): رسم جملة «يُحظر استخدام الهاتف المحمول في المساجد» بخط النسخ — مهارة خط يدوية.", "السؤال الثالث (ج): اكتب ما يُملى عليّ (إملاء) — لا نص مملًى في النموذج."]};
+var MODEL = DATA.models[0];
+var QUESTIONS = MODEL.questions;
+var LETTERS = ["أ","ب","ج","د"];
+var MARKER = "أنانيًا. ";
+
+/* Split the repeated reading passage from the actual question tail,
+   keeping the wording exactly as supplied. */
+function splitQ(q){
+  var i = q.q.indexOf(MARKER);
+  if(q.q.indexOf("النص:") === 0 && i > -1){
+    return { passage: q.q.slice(0, i + MARKER.length).replace(/^النص:\s*/,""),
+             text: q.q.slice(i + MARKER.length) };
+  }
+  return { passage: null, text: q.q };
+}
+QUESTIONS.forEach(function(q){ var s = splitQ(q); q._passage = s.passage; q._text = s.text; });
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function arNum(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+
+/* home section list */
+(function(){
+  var counts = [], seen = {};
+  QUESTIONS.forEach(function(q){
+    if(!(q.section in seen)){ seen[q.section] = counts.length; counts.push({name:q.section, n:0}); }
+    counts[seen[q.section]].n++;
+  });
+  $("home-sections").innerHTML = counts.map(function(c){
+    var w = c.n === 2 ? "سؤالان" : (c.n >= 3 && c.n <= 10 ? "أسئلة" : "سؤالًا");
+    return "<li>" + esc(c.name) + '<span class="n">' + arNum(c.n) + " " + w + "</span></li>";
+  }).join("");
+  $("chip-total").textContent = arNum(QUESTIONS.length) + " سؤالًا";
+})();
+
+/* ---------- state ---------- */
+var queue = [], pos = 0, answers = {}, mode = "full", passageSeen = false;
+var fullAnswers = null; /* saved full-run answers while training errors */
+
+function show(view){
+  ["home","quiz","result"].forEach(function(v){ $(v).classList.toggle("hidden", v !== view); });
+  $("bottom-bar").classList.toggle("hidden", view !== "quiz");
+  window.scrollTo(0,0);
+}
+
+function startRun(indices, runMode){
+  queue = indices.slice(); pos = 0; answers = {}; mode = runMode;
+  $("mode-banner").classList.toggle("hidden", runMode !== "errors");
+  show("quiz");
+  renderQuestion();
+}
+
+function correctCount(){
+  return queue.filter(function(i){ return answers[i] === QUESTIONS[i].answer; }).length;
+}
+
+function renderQuestion(){
+  var idx = queue[pos], q = QUESTIONS[idx];
+  var answered = idx in answers;
+  $("quiz-where").textContent = "السؤال " + arNum(pos+1) + " من " + arNum(queue.length);
+  $("quiz-score").textContent = "صحيحة: " + arNum(correctCount());
+  var pct = Math.round((pos + (answered ? 1 : 0)) / queue.length * 100);
+  $("progress-fill").style.width = pct + "%";
+  $("progress").setAttribute("aria-valuenow", pct);
+
+  if(q._passage){
+    $("passage").classList.remove("hidden");
+    $("passage-body").textContent = q._passage;
+    $("passage").open = !passageSeen;
+    passageSeen = true;
+  } else {
+    $("passage").classList.add("hidden");
+  }
+
+  $("q-section").textContent = q.section;
+  $("q-text").textContent = q._text;
+
+  $("q-options").innerHTML = q.options.map(function(opt, j){
+    var cls = "opt", mark = "";
+    if(answered){
+      if(j === q.answer){ cls += " correct"; mark = "✓"; }
+      else if(j === answers[idx]){ cls += " wrong"; mark = "✗"; }
+    }
+    return '<button type="button" class="' + cls + '" data-j="' + j + '"' +
+      (answered ? " disabled" : "") + '><span class="letter">' + LETTERS[j] + "</span><span>" +
+      esc(opt) + '</span><span class="mark" aria-hidden="true">' + mark + "</span></button>";
+  }).join("");
+
+  Array.prototype.forEach.call($("q-options").children, function(btn){
+    btn.addEventListener("click", function(){ choose(idx, Number(btn.getAttribute("data-j"))); });
+  });
+
+  var fb = $("feedback");
+  if(answered){
+    var ok = answers[idx] === q.answer;
+    fb.className = "feedback " + (ok ? "good" : "bad");
+    fb.innerHTML = "<h3>" + (ok ? "أحسنت! إجابة صحيحة ✓" : "ليست الإجابة الصحيحة ✗") + "</h3>" +
+      (ok ? "" : '<p>الإجابة الصحيحة: <span class="why">' + esc(q.options[q.answer]) + "</span></p>") +
+      "<p>" + esc(q.explain) + "</p>";
+  } else {
+    fb.className = "feedback hidden"; fb.innerHTML = "";
+  }
+
+  $("btn-prev").classList.toggle("hidden", pos === 0);
+  $("bar-hint").classList.toggle("hidden", answered);
+  var next = $("btn-next");
+  next.classList.toggle("hidden", !answered);
+  next.textContent = pos === queue.length - 1 ? "عرض النتيجة" : "التالي";
+}
+
+function choose(idx, j){
+  if(idx in answers) return;
+  answers[idx] = j;
+  renderQuestion();
+  $("btn-next").focus({preventScroll:true});
+  $("feedback").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+$("btn-prev").addEventListener("click", function(){ if(pos > 0){ pos--; renderQuestion(); } });
+$("btn-next").addEventListener("click", function(){
+  if(pos < queue.length - 1){ pos++; renderQuestion(); }
+  else finishRun();
+});
+$("btn-start").addEventListener("click", function(){
+  passageSeen = false;
+  startRun(QUESTIONS.map(function(_,i){ return i; }), "full");
+});
+
+/* ---------- result ---------- */
+function finishRun(){
+  if(mode === "full") fullAnswers = Object.assign({}, answers);
+  renderResult(queue, answers, mode);
+  show("result");
+}
+
+function renderResult(indices, ans, runMode){
+  var total = indices.length;
+  var ok = indices.filter(function(i){ return ans[i] === QUESTIONS[i].answer; }).length;
+  var wrong = indices.filter(function(i){ return ans[i] !== QUESTIONS[i].answer; });
+  var pct = total ? Math.round(ok / total * 100) : 0;
+
+  $("result-pct").textContent = arNum(pct) + "٪";
+  $("result-frac").textContent = arNum(ok) + " من " + arNum(total);
+  $("ring-arc").style.strokeDashoffset = (452.4 * (1 - pct/100)).toFixed(1);
+  $("ring-arc").style.stroke = pct >= 50 ? "var(--teal)" : "var(--coral)";
+  $("tally-ok").textContent = arNum(ok);
+  $("tally-no").textContent = arNum(wrong.length);
+
+  var title, msg;
+  if(runMode === "errors" && wrong.length === 0){
+    title = "أتقنت أخطاءك كلها!"; msg = "أجبت عن أسئلة الأخطاء كلها إجابة صحيحة. عمل رائع.";
+  } else if(pct >= 90){ title = "ممتاز! نجم لغتي"; msg = "نتيجة رائعة، واصل التدريب لتحافظ على تفوقك."; }
+  else if(pct >= 75){ title = "جيد جدًا، أحسنت!"; msg = "أنت قريب من القمة، راجع أخطاءك لتصل إلى العلامة الكاملة."; }
+  else if(pct >= 50){ title = "جيد، واصل المحاولة"; msg = "راجع أخطاءك وتدرّب عليها، وستتحسن نتيجتك بسرعة."; }
+  else { title = "لا بأس، التدريب يصنع الأبطال"; msg = "راجع الشرح في كل سؤال أخطأت فيه، ثم تدرّب على الأخطاء من جديد."; }
+  $("result-title").textContent = title;
+  $("result-msg").textContent = msg;
+
+  /* section scores, in first-appearance order */
+  var secs = [], seen = {};
+  indices.forEach(function(i){
+    var s = QUESTIONS[i].section;
+    if(!(s in seen)){ seen[s] = secs.length; secs.push({name:s, ok:0, n:0}); }
+    secs[seen[s]].n++;
+    if(ans[i] === QUESTIONS[i].answer) secs[seen[s]].ok++;
+  });
+  $("section-scores").innerHTML = secs.map(function(s){
+    var p = Math.round(s.ok / s.n * 100);
+    return '<div class="sec-score' + (s.ok === s.n ? " full" : "") + '"><div class="row"><span>' +
+      esc(s.name) + "</span><span>" + arNum(s.ok) + " / " + arNum(s.n) + '</span></div>' +
+      '<div class="bar"><i style="width:' + p + '%"></i></div></div>';
+  }).join("");
+
+  var trainBtn = $("btn-train-errors");
+  trainBtn.classList.toggle("hidden", wrong.length === 0);
+  trainBtn.textContent = "تدرّب على أخطائك (" + arNum(wrong.length) + " " +
+    (wrong.length === 1 ? "سؤال" : "أسئلة") + ")";
+  trainBtn.onclick = function(){ startRun(wrong, "errors"); };
+
+  $("btn-back-result").classList.toggle("hidden", runMode !== "errors" || !fullAnswers);
+  $("btn-review").textContent = wrong.length ? "مراجعة الأخطاء" : "مراجعة الأسئلة";
+
+  /* review list */
+  $("review").classList.add("hidden");
+  if(wrong.length === 0){
+    $("review-list").innerHTML = '<p class="all-good">لا أخطاء هنا، كل الإجابات صحيحة ✓</p>';
+  } else {
+    $("review-list").innerHTML = wrong.map(function(i){
+      var q = QUESTIONS[i];
+      return '<article class="review-item"><div class="section">' + esc(q.section) +
+        " · السؤال " + arNum(i+1) + '</div><p class="q">' + esc(q._text) + "</p>" +
+        '<p>إجابتك: <span class="mine">' + esc(q.options[ans[i]]) + " ✗</span></p>" +
+        '<p>الإجابة الصحيحة: <span class="right">' + esc(q.options[q.answer]) + " ✓</span></p>" +
+        '<p class="explain">' + esc(q.explain) + "</p></article>";
+    }).join("");
+  }
+}
+
+$("btn-review").addEventListener("click", function(){
+  var r = $("review");
+  r.classList.toggle("hidden");
+  if(!r.classList.contains("hidden")) r.scrollIntoView({behavior:"smooth"});
+});
+$("btn-restart").addEventListener("click", function(){
+  passageSeen = false;
+  startRun(QUESTIONS.map(function(_,i){ return i; }), "full");
+});
+$("btn-back-result").addEventListener("click", function(){
+  mode = "full";
+  renderResult(QUESTIONS.map(function(_,i){ return i; }), fullAnswers, "full");
+  show("result");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>اختبار رياضيات سادس الفصل الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lemonada:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef4f1; --card:#ffffff; --ink:#16302a; --muted:#5d7268;
+    --brand:#0c6b57; --brand-ink:#ffffff; --brand-soft:#e2f0ea;
+    --amber:#d9930d; --amber-soft:#fdf3df;
+    --ok:#177a3d; --ok-bg:#e4f4e8; --bad:#c0392b; --bad-bg:#fbe9e7;
+    --line:#d7e3dd; --opt-bg:#f7faf8; --shadow:0 10px 28px rgba(12,80,64,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1714; --card:#16241f; --ink:#e8f2ed; --muted:#9db4aa;
+      --brand:#1d9e7e; --brand-ink:#06231b; --brand-soft:#123128;
+      --amber:#f0b23e; --amber-soft:#2c2310;
+      --ok:#4cc273; --ok-bg:#12301d; --bad:#f0837a; --bad-bg:#381b18;
+      --line:#28443a; --opt-bg:#1b2d27; --shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    line-height:1.7; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  .hidden{display:none!important}
+
+  /* ---------- home ---------- */
+  .hero{text-align:center;padding:18px 6px 6px}
+  .hero .badge{display:inline-block;background:var(--amber-soft);color:var(--amber);
+    font-weight:700;font-size:.85rem;padding:4px 14px;border-radius:999px;border:1px solid var(--amber)}
+  .hero h1{font-family:"Lemonada",sans-serif;font-size:clamp(1.5rem,6vw,2.1rem);
+    margin:14px 0 4px;line-height:1.5;color:var(--brand)}
+  .hero p{color:var(--muted);margin:0 auto;max-width:34rem}
+  .models{display:grid;gap:14px;margin-top:26px}
+  @media(min-width:560px){.models{grid-template-columns:1fr 1fr}}
+  .model-card{background:var(--card);border:2px solid var(--line);border-radius:20px;
+    padding:22px 18px;text-align:right;width:100%;color:var(--ink);box-shadow:var(--shadow);
+    transition:border-color .15s,transform .15s}
+  .model-card:active{transform:scale(.985)}
+  .model-card:hover{border-color:var(--brand)}
+  .model-card .region{font-family:"Lemonada",sans-serif;font-size:1.45rem;font-weight:700;color:var(--brand)}
+  .model-card .meta{color:var(--muted);font-size:.95rem;margin-top:2px}
+  .model-card .sections{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+  .chip{background:var(--brand-soft);color:var(--brand);font-size:.8rem;font-weight:600;
+    padding:2px 10px;border-radius:999px}
+  .model-card .start{margin-top:16px;display:inline-block;background:var(--brand);color:var(--brand-ink);
+    font-weight:700;padding:9px 22px;border-radius:12px}
+  .how{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .how h2{font-size:1rem;margin:0 0 6px;color:var(--brand)}
+  .how ul{margin:0;padding-inline-start:1.2rem;color:var(--muted)}
+  .how li{margin:2px 0}
+
+  /* ---------- quiz ---------- */
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .topbar .title{font-weight:700;color:var(--brand);flex:1}
+  .exit-btn{background:var(--card);border:1px solid var(--line);color:var(--muted);
+    border-radius:12px;padding:6px 14px;font-weight:600}
+  .progress{height:10px;background:var(--brand-soft);border-radius:999px;overflow:hidden}
+  .progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--brand));
+    border-radius:999px;transition:width .35s ease}
+  .stats{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:8px 2px 14px}
+  .stats b{color:var(--ink)}
+  .stats .score-ok{color:var(--ok);font-weight:700}
+  .stats .score-bad{color:var(--bad);font-weight:700}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:20px 18px;box-shadow:var(--shadow)}
+  .section-label{display:inline-block;background:var(--amber-soft);color:var(--amber);
+    font-size:.82rem;font-weight:700;padding:2px 12px;border-radius:999px;margin-bottom:10px}
+  .qtext{font-size:1.18rem;font-weight:600;line-height:2;margin:0 0 18px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:right;
+    background:var(--opt-bg);border:2px solid var(--line);border-radius:14px;
+    padding:12px 14px;font-size:1.08rem;color:var(--ink);line-height:1.9;
+    transition:border-color .12s,background .12s}
+  .opt .letter{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand-soft);
+    color:var(--brand);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt:not(:disabled):hover{border-color:var(--brand)}
+  .opt:not(:disabled):active{transform:scale(.99)}
+  .opt:disabled{cursor:default;opacity:1}
+  .opt.correct{background:var(--ok-bg);border-color:var(--ok)}
+  .opt.correct .letter{background:var(--ok);color:#fff}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+  .opt.wrong .letter{background:var(--bad);color:#fff}
+  .opt.dim{opacity:.55}
+  .opt .mark{margin-inline-start:auto;font-weight:700;flex:none}
+  .opt.correct .mark{color:var(--ok)} .opt.wrong .mark{color:var(--bad)}
+
+  .feedback{margin-top:16px;border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+  .feedback.ok{background:var(--ok-bg);border-color:var(--ok)}
+  .feedback.bad{background:var(--bad-bg);border-color:var(--bad)}
+  .feedback .verdict{font-family:"Lemonada",sans-serif;font-weight:700;font-size:1.1rem}
+  .feedback.ok .verdict{color:var(--ok)} .feedback.bad .verdict{color:var(--bad)}
+  .feedback .explain-title{font-weight:700;margin-top:10px;color:var(--brand)}
+  .feedback .explain{margin-top:2px;line-height:2}
+  .next-btn{width:100%;margin-top:16px;background:var(--brand);color:var(--brand-ink);
+    border:none;border-radius:14px;padding:14px;font-size:1.1rem;font-weight:700}
+  .next-btn:active{transform:scale(.99)}
+
+  /* fractions & numbers */
+  .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;
+    margin:0 .18em;line-height:1.25;font-size:.92em;font-weight:600}
+  .frac .num{padding:0 .35em}
+  .frac .den{padding:0 .35em;border-top:2px solid currentColor}
+  .mixed{display:inline-flex;align-items:center;gap:.15em;vertical-align:middle}
+  .dec{unicode-bidi:isolate;font-weight:600;white-space:nowrap}
+
+  /* ---------- result ---------- */
+  .result-card{background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:26px 18px;box-shadow:var(--shadow);text-align:center}
+  .result-card .model-name{color:var(--muted);font-weight:600}
+  .ring{width:150px;height:150px;margin:14px auto 6px;position:relative}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .pct b{font-family:"Lemonada",sans-serif;font-size:2rem;line-height:1.2;color:var(--brand)}
+  .ring .pct span{color:var(--muted);font-size:.85rem}
+  .result-msg{font-size:1.1rem;font-weight:600;margin:8px 0 2px}
+  .totals{display:flex;justify-content:center;gap:26px;margin-top:10px;color:var(--muted)}
+  .totals b{display:block;font-size:1.3rem}
+  .totals .ok b{color:var(--ok)} .totals .bad b{color:var(--bad)}
+  .sec-break{margin-top:24px;text-align:right}
+  .sec-break h2{font-size:1rem;color:var(--brand);margin:0 0 10px}
+  .sec-row{margin-bottom:12px}
+  .sec-row .sec-head{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:4px}
+  .sec-row .sec-head .n{color:var(--muted);font-weight:700}
+  .bar{height:9px;background:var(--brand-soft);border-radius:999px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--brand);border-radius:999px}
+  .actions{display:grid;gap:10px;margin-top:24px}
+  @media(min-width:560px){.actions{grid-template-columns:1fr 1fr 1fr}}
+  .act{border-radius:14px;padding:13px 10px;font-size:1rem;font-weight:700;border:2px solid var(--brand)}
+  .act.primary{background:var(--amber);border-color:var(--amber);color:#3a2703}
+  .act.ghost{background:var(--card);color:var(--brand)}
+  .act:disabled{opacity:.45;cursor:default}
+  .review{margin-top:28px}
+  .review h2{font-size:1.1rem;color:var(--brand)}
+  .review .none{background:var(--ok-bg);border:1px solid var(--ok);color:var(--ok);
+    border-radius:14px;padding:14px 16px;font-weight:700;text-align:center}
+  .mistake{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px 18px;margin-bottom:12px}
+  .mistake .m-q{font-weight:600;line-height:2}
+  .mistake .m-line{margin-top:6px;line-height:1.9}
+  .mistake .yours{color:var(--bad);font-weight:600}
+  .mistake .right{color:var(--ok);font-weight:600}
+  .mistake .m-explain{margin-top:8px;background:var(--brand-soft);border-radius:12px;
+    padding:10px 14px;line-height:2}
+  .mistake .m-explain b{color:var(--brand)}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ======= HOME ======= -->
+  <section id="home">
+    <div class="hero">
+      <span class="badge">الاختبارات المركزية ١٤٤٧هـ</span>
+      <h1>رياضيات سادس<br>الفصل الأول</h1>
+      <p>تدرّب على أسئلة النماذج المركزية بنفس صيغتها، مع تصحيح فوري وشرح لكل سؤال خطوة بخطوة.</p>
+    </div>
+    <div class="models" id="modelCards"></div>
+    <div class="how">
+      <h2>طريقة التدريب</h2>
+      <ul>
+        <li>اختر النموذج ثم اضغط على الإجابة الصحيحة.</li>
+        <li>يظهر التصحيح والشرح مباشرة بعد كل سؤال.</li>
+        <li>في النهاية ترى نتيجتك ودرجات الأقسام، ويمكنك إعادة تدريب أخطائك فقط.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======= QUIZ ======= -->
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <div class="title" id="quizTitle"></div>
+      <button class="exit-btn" id="exitBtn" type="button">خروج</button>
+    </div>
+    <div class="progress"><i id="progressFill"></i></div>
+    <div class="stats">
+      <span>السؤال <b id="qPos"></b> من <b id="qTotal"></b></span>
+      <span>صحيح: <span class="score-ok" id="okCount">٠</span> · خطأ: <span class="score-bad" id="badCount">٠</span></span>
+    </div>
+    <div class="qcard">
+      <span class="section-label" id="sectionLabel"></span>
+      <p class="qtext" id="qText"></p>
+      <div class="opts" id="opts"></div>
+      <div class="feedback hidden" id="feedback">
+        <div class="verdict" id="verdict"></div>
+        <div class="explain-title">شرح الحل خطوة بخطوة:</div>
+        <div class="explain" id="explain"></div>
+      </div>
+      <button class="next-btn hidden" id="nextBtn" type="button"></button>
+    </div>
+  </section>
+
+  <!-- ======= RESULT ======= -->
+  <section id="result" class="hidden">
+    <div class="result-card">
+      <div class="model-name" id="resultModel"></div>
+      <div class="ring">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="66" fill="none" stroke="var(--brand-soft)" stroke-width="13"/>
+          <circle id="ringArc" cx="75" cy="75" r="66" fill="none" stroke="var(--brand)"
+                  stroke-width="13" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="414.7"/>
+        </svg>
+        <div class="pct"><b id="pctText"></b><span id="fracText"></span></div>
+      </div>
+      <p class="result-msg" id="resultMsg"></p>
+      <div class="totals">
+        <div class="ok"><b id="resOk"></b>إجابة صحيحة</div>
+        <div class="bad"><b id="resBad"></b>إجابة خاطئة</div>
+      </div>
+      <div class="sec-break">
+        <h2>درجات الأقسام</h2>
+        <div id="secBreak"></div>
+      </div>
+      <div class="actions">
+        <button class="act primary" id="retryWrongBtn" type="button">تدرّب على أخطائك فقط</button>
+        <button class="act ghost" id="retryAllBtn" type="button">إعادة النموذج كاملًا</button>
+        <button class="act ghost" id="homeBtn" type="button">اختيار نموذج آخر</button>
+      </div>
+    </div>
+    <div class="review">
+      <h2 id="reviewTitle">مراجعة الأخطاء</h2>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+"use strict";
+var MODELS = [{"region":"جدة ١٤٤٧","questions":[{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"إذا استمر نمط الأشكال المجاورة (الشكل الأول مربع واحد = ١، والثاني ٤ مربعات، والثالث ٩ مربعات)، فأيُّ القيم التالية تمثل الشكل السابع؟","options":["١⁷","٧²","٣⁷","٧⁷"],"answer":1,"explain":"عدد المربعات: ١=١²، ٤=٢²، ٩=٣²، إذن الشكل السابع = ٧²."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"مع سعاد ٣٠ قطعة كيك. قدمتها لصديقاتها في الفصل، أعطت ٣ صديقات ٤ قطع لكل واحدة، وأعطت ٥ صديقات قطعتين لكل واحدة، وبقي معها ٨ قطع. أيُّ عبارة رياضية تُمثِّل ذلك؟","options":["٣×٤ + ٥×٢ + ٨","٣×٥ + ٤×٢ + ٨","٥×٢ + ٢×٨ + ٤","٣×٤ + ٥×٢ - ٨"],"answer":0,"explain":"ما أُعطي أولًا ٣×٤، وما أُعطي ثانيًا ٥×٢، ويُضاف الباقي ٨، فالعبارة ٣×٤+٥×٢+٨ (=٣٠)."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"يُوضح الجدول عمر كلٍّ من أنس ومحمد على مدار أربع سنوات متتالية: عمر أنس (س) = ٥، ٦، ٧، ٨، وعمر محمد (ص) = ١٠، ١١، ١٢، ١٣. فأيُّ العبارات الآتية يُعد أفضل تمثيل لعُمر محمد بدلالة عُمر أنس؟","options":["٢س","ص÷٢","ص-٥","س+٥"],"answer":3,"explain":"في كل سنة عمر محمد يزيد على عمر أنس بمقدار ٥، إذن ص = س+٥."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"إذا كان مجموع ما سجَّله خالد وسعيد في مباراة كرة سلة ٢٨ نقطة، وسجَّل خالد منها ٧ نقاط، فإن حل المعادلة س+٧=٢٨ لإيجاد قيمة س التي تمثل النقاط التي سجلها سعيد هو:","options":["١٤","٢١","٢٣","٣٥"],"answer":1,"explain":"نطرح ٧ من الطرفين: س = ٢٨-٧ = ٢١ نقطة."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"ما التمثيل البياني الأنسب لتغير وزن هدى خلال خمس سنوات؟","options":["التمثيل بالأعمدة","التمثيل بالأعمدة المزدوجة","التمثيل بالخطوط","التمثيل بالنقاط"],"answer":2,"explain":"تغيُّر الوزن عبر الزمن يُمثَّل بالتمثيل بالخطوط لأنه يُظهر التغير مع مرور السنوات."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"إذا كان التمثيل المجاور يُبين متوسط العمر لبعض الحيوانات (الأرنب ٥ سنوات، الحصان ٢٠، الذئب ٥، الزرافة ١٠، القرد ١٥)، فإن الوسيط لهذه البيانات هو:","options":["٥","١٠","١٥","٢٠"],"answer":1,"explain":"نرتب القيم: ٥، ٥، ١٠، ١٥، ٢٠، والقيمة الوسطى هي ١٠."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"سجل خالد عدد الدقائق التي قضاها في حل الواجبات المنزلية خلال خمسة أيام، وكانت القيم: ٢٥، ٢٢، ٣٧، ٣١، ٨٥. لاحظ أن المتوسط الحسابي للقيم كان أكبر من عدد الدقائق في معظم الأيام. ما السبب في ارتفاع المتوسط الحسابي؟","options":["عدم وجود قيم متطرفة","وجود قيمة متطرفة أصغر من جميع القيم","وجود قيمة متطرفة أكبر من جميع القيم","وجود أكثر من قيمة متطرفة"],"answer":2,"explain":"القيمة ٨٥ أكبر بكثير من بقية القيم، فهي قيمة متطرفة رفعت المتوسط الحسابي."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"يُبيِّن الجدول الزمن الذي استغرقه كل متسابق في سباق ١٠٠م: عمر ١٥٫٢٥ ثانية، سالم ١٤٫٩٠، سامي ١٤٫٩٢، أحمد ١٤٫٦٨. أيُّ مما يأتي يمثل ترتيب وصول المتسابقين إلى خط النهاية؟","options":["عمر، سامي، سالم، أحمد","سالم، عمر، سامي، أحمد","سامي، أحمد، سالم، عمر","أحمد، سالم، سامي، عمر"],"answer":3,"explain":"الأسرع صاحب أقل زمن: أحمد ١٤٫٦٨، ثم سالم ١٤٫٩٠، ثم سامي ١٤٫٩٢، ثم عمر ١٥٫٢٥."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"يبلغ ارتفاع بيت إبراهيم ١٢٫٥ مترًا، ويزيد ارتفاع بيت صالح عليه بمقدار ٠٫٨ متر. فما التقدير المناسب لارتفاع بيت صالح بالتقريب إلى أقرب متر؟","options":["١١ مترًا","١٤ مترًا","١٦ مترًا","٢٠ مترًا"],"answer":1,"explain":"نقرّب: ١٢٫٥ ≈ ١٣، و٠٫٨ ≈ ١، فيكون التقدير ١٣+١ = ١٤ مترًا."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"لدى نجَّار لوح من الخشب طوله ٧٫٥٠ متر، قُطع منه ٢٫٧٥ متر، فكم مترًا بقي منه؟","options":["٢٫٧٥","٤٫٢٥","٤٫٧٥","١٠٫٢٥"],"answer":2,"explain":"الباقي = ٧٫٥٠ - ٢٫٧٥ = ٤٫٧٥ متر."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"إذا أراد أحمد وضع مُلصق مستطيل الشكل على كتابه، أبعاده ١٣٫٧ سم × ٣ سم، فإن مساحة الملصق بالسنتيمتر المربع (علمًا بأن مساحة المستطيل = الطول × العرض) تساوي:","options":["٤٫١١","١٦٫٧","٣٣٫٤","٤١٫١"],"answer":3,"explain":"المساحة = ١٣٫٧ × ٣ = ٤١٫١ سم²."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"إذا كانت ص=١٢٫٣، س=١٫٢، فإن قيمة العبارة (ص+٣)÷س تساوي:","options":["١٠٫٢٥","١٢٫٧٥","١٣٫٢٥","١٤٫٨"],"answer":1,"explain":"ص+٣ = ١٢٫٣+٣ = ١٥٫٣، ثم ١٥٫٣ ÷ ١٫٢ = ١٢٫٧٥."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"العدد المناسب الذي يمكن وضعه في □ ليصبح الكسران ٢٨/٦٠ = ٧/□ متكافئين هو:","options":["٤","١٥","٢٠","٣٠"],"answer":1,"explain":"قسمنا البسط ٢٨ على ٤ فصار ٧، إذن نقسم المقام ٦٠ على ٤ فيصير ١٥."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"أيُّ الكسور الآتية يقل عن ١/٢؟","options":["٣/٨","٥/٨","٥/٧","٩/١٦"],"answer":0,"explain":"نصف الثمانية ٤، و٣/٨ أقل من ٤/٨=١/٢، أما بقية الكسور فأكبر من النصف."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"في إحدى ليالي الشتاء، كانت كمية الأمطار الساقطة في المنطقة الغربية ١٢٫٠٨ ملم. ما العدد الكسري الذي يمثل كمية الأمطار الساقطة في أبسط صورة؟","options":["١٢ ٨/١٠","١٢ ٤/٥","١٢ ٤/٢٥","١٢ ٢/٢٥"],"answer":3,"explain":"٠٫٠٨ = ٨/١٠٠، وبتبسيطها بقسمة البسط والمقام على ٤ تصبح ٢/٢٥، إذن العدد ١٢ ٢/٢٥."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"من الجدول المجاور: المعدل الشهري لكميات الأمطار (ملم) في المدينة س: نوفمبر ٤ ١/٣، ديسمبر ٣ ٢/٥، يناير ٤ ٤/٥، فبراير ٣ ١/٢. ترتيب المعدل الشهري لكميات الأمطار من الأصغر إلى الأكبر هو:","options":["٣ ١/٢ ، ٣ ٢/٥ ، ٤ ٤/٥ ، ٤ ١/٣","٣ ٢/٥ ، ٣ ١/٢ ، ٤ ١/٣ ، ٤ ٤/٥","٤ ١/٣ ، ٤ ٤/٥ ، ٣ ٢/٥ ، ٣ ١/٢","٤ ٤/٥ ، ٤ ١/٣ ، ٣ ١/٢ ، ٣ ٢/٥"],"answer":1,"explain":"نحوّل إلى أعداد عشرية: ٣ ٢/٥=٣٫٤، ٣ ١/٢=٣٫٥، ٤ ١/٣≈٤٫٣٣، ٤ ٤/٥=٤٫٨، فهذا هو الترتيب التصاعدي."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"أيُّ كسر عشري مما يأتي يُمثل الكسر ٥/٢٠؟","options":["٠٫٢٥","٠٫٤","٠٫٥","٠٫٧"],"answer":0,"explain":"٥/٢٠ = ١/٤ بعد التبسيط، و١÷٤ = ٠٫٢٥."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"ما وحدة الطول المترية المناسبة لقياس سُمك قطعة نقود معدنية؟","options":["ملمتر","سنتمتر","كيلومتر","متر"],"answer":0,"explain":"سُمك قطعة النقود صغير جدًا، فالوحدة المناسبة هي الملمتر."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"يذهب عماد لنادي الحي، ويتدرب على الغطس في بركة سباحة، التقدير الأنسب لقياس عُمق البركة هو:","options":["٣٫٥ سم","٣٫٥ ملم","٣٫٥ متر","٣٫٥ كيلومتر"],"answer":2,"explain":"عمق بركة السباحة يُقاس بالمتر، فالتقدير الأنسب ٣٫٥ متر."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"في الرسم المجاور ثلاث عبوات مختلفة السعة: عبوة ماء ٢ ل، عبوة حليب ١٫٥ ل، عبوة عصير ٣٠٠ مل. كم تزيد سعة عبوة الحليب عن سعة عبوة العصير؟","options":["١٢٠٠ ل","١٢٠٠ مل","١٨٠٠ مل","١٨٠٠ ل"],"answer":1,"explain":"سعة الحليب ١٫٥ ل = ١٥٠٠ مل، والفرق = ١٥٠٠-٣٠٠ = ١٢٠٠ مل."},{"section":"السؤال الثاني: صح أم خطأ (حُوّل إلى اختيار من متعدد)","q":"إذا كانت ن=٥، فإن قيمة العبارة الجبرية ٢+٣ن تساوي:","options":["١٠","١٥","١٧","٢٥"],"answer":2,"explain":"نعوّض: ٢+٣×٥ = ٢+١٥ = ١٧، لا ٢٥ كما في العبارة الأصلية."},{"section":"السؤال الثاني: صح أم خطأ (حُوّل إلى اختيار من متعدد)","q":"المدى لمجموعة البيانات التي تمثل أسعار ملابس أطفال بالريال: ٢٤، ٣٨، ٤٣، ٥٢، ٢١ هو:","options":["٢١","٣١","٥٢","٧٣"],"answer":1,"explain":"المدى = أكبر قيمة - أصغر قيمة = ٥٢-٢١ = ٣١."},{"section":"السؤال الثاني: صح أم خطأ (حُوّل إلى اختيار من متعدد)","q":"من التمثيل المجاور للمبيعات الشهرية (يناير ٢٠٠٠، فبراير ١٠٠٠، مارس ١٨٠٠، أبريل ٢٠٠٠، مايو ٢٢٥٠ تقريبًا)، الشهر الذي حصلت فيه أكثر زيادة في المبيعات هو:","options":["يناير","مارس","أبريل","مايو"],"answer":1,"explain":"أكبر قفزة من فبراير (١٠٠٠) إلى مارس (١٨٠٠) بمقدار ٨٠٠، فأكثر زيادة في مارس لا أبريل."},{"section":"السؤال الثاني: صح أم خطأ (حُوّل إلى اختيار من متعدد)","q":"ناتج ٢١٫٤ × ٣٫٨ يساوي:","options":["٨٫١٣٢","٨١٫٣٢","٨١٣٫٢","٧١٫٣٢"],"answer":1,"explain":"٢١٤×٣٨=٨١٣٢، وفي العاملين منزلتان عشريتان، إذن الناتج ٨١٫٣٢."},{"section":"السؤال الثاني: صح أم خطأ (حُوّل إلى اختيار من متعدد)","q":"تقريب العدد ٢٧٢٫٣٣٩ إلى أقرب جزء من مئة هو:","options":["٢٧٢٫٣٣","٢٧٢٫٣٤","٢٧٢٫٤","٢٧٢"],"answer":1,"explain":"رقم جزء الألف ٩ فيُقرَّب جزء المئة ٣ إلى ٤، فيصبح العدد ٢٧٢٫٣٤."},{"section":"السؤال الثاني: صح أم خطأ (حُوّل إلى اختيار من متعدد)","q":"يُكتب العدد «عشرون وخمسة عشر من مئة» بالصيغة القياسية على الصورة:","options":["٢٠٫٠١٥","٢٠٫١٥","٢٠٫٥١","٢٥٫١٠"],"answer":1,"explain":"خمسة عشر من مئة = ٠٫١٥، إذن العدد = ٢٠٫١٥."},{"section":"السؤال الثاني: صح أم خطأ (حُوّل إلى اختيار من متعدد)","q":"القاسم المشترك الأكبر للعددين ١٨، ٣٠ هو:","options":["٣","٦","٩","٩٠"],"answer":1,"explain":"قواسم ١٨: ١،٢،٣،٦،٩،١٨ وقواسم ٣٠: ١،٢،٣،٥،٦،١٠،١٥،٣٠، وأكبر قاسم مشترك ٦."},{"section":"السؤال الثاني: صح أم خطأ (حُوّل إلى اختيار من متعدد)","q":"إذا كانت المسافة بين موقفين للحافلات تساوي ٦١/٨ كيلومترات، فيمكن كتابة هذه المسافة في صورة عدد كسري على النحو:","options":["٧ ٣/٨","٧ ٥/٨","٨ ٥/٨","٦ ١/٨"],"answer":1,"explain":"٦١÷٨ = ٧ والباقي ٥، إذن ٦١/٨ = ٧ ٥/٨."},{"section":"السؤال الثاني: صح أم خطأ (حُوّل إلى اختيار من متعدد)","q":"التقدير المناسب لسعة فنجان قهوة هو:","options":["٢٥٠ ل","٢٥ ل","٢٥٠ مل","٢٥ مل"],"answer":2,"explain":"سعة فنجان القهوة نحو ربع لتر، أي ٢٥٠ مل تقريبًا، لا ٢٥٠ لترًا."},{"section":"السؤال الثاني: صح أم خطأ (حُوّل إلى اختيار من متعدد)","q":"٢٣٥ ملم تساوي بالمتر:","options":["٢٫٣٥ م","٠٫٢٣٥ م","٢٣٫٥ م","٠٫٠٢٣٥ م"],"answer":1,"explain":"لتحويل الملمتر إلى متر نقسم على ١٠٠٠: ٢٣٥÷١٠٠٠ = ٠٫٢٣٥ م."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"حلِّل العدد ٨٤ إلى عوامله الأولية.","options":["٢×٣×٧","٢²×٣×٧","٢²×٣²×٧","٤×٣×٧"],"answer":1,"explain":"٨٤=٢×٤٢=٢×٢×٢١=٢×٢×٣×٧، أي ٢²×٣×٧."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"إذا اشترى محمد ٤ كجم موز بمبلغ ١٤٫٨ ريالًا، فما ثمن الكيلو جرام الواحد من الموز؟","options":["٣٫٥ ريالات","٣٫٧ ريالات","٤٫٨ ريالات","٥٩٫٢ ريالًا"],"answer":1,"explain":"ثمن الكيلو = ١٤٫٨ ÷ ٤ = ٣٫٧ ريالات."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"يذهب مجدي إلى المنتزه الوطني مرة كل يومين، ويذهب أحمد إلى المنتزه الوطني مرة كل ٨ أيام، في حين يذهب طلال إلى المنتزه الوطني مرة كل ١٢ يومًا. إذا ذهبوا جميعًا إلى المنتزه في يوم واحد، فبعد كم يوم يذهبون جميعًا إلى المنتزه الوطني في اليوم نفسه مرة ثانية؟","options":["١٢ يومًا","١٦ يومًا","٢٤ يومًا","٩٦ يومًا"],"answer":2,"explain":"نوجد المضاعف المشترك الأصغر للأعداد ٢، ٨، ١٢ وهو ٢٤، إذن بعد ٢٤ يومًا."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"الجدول المجاور يبين متوسط كتل بعض الطيور: بلبل ٣٤٠ جم، حمامة برية ٣١٠ جم، عصفور ١٧٠ جم، حمامة زاجل ٦٨٠ جم. فهل كتلة الحمامتين (زاجل - برية) معًا تزيد عن كيلوجرام واحد أم تقل عنه؟","options":["تزيد عن كيلوجرام","تقل عن كيلوجرام","تساوي كيلوجرامًا تمامًا","لا يمكن المقارنة"],"answer":1,"explain":"مجموع الكتلتين = ٦٨٠+٣١٠ = ٩٩٠ جم، وهو أقل من ١٠٠٠ جم (كيلوجرام واحد)."}]},{"region":"تبوك ١٤٤٧","questions":[{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"أكمل النمط: ٤٢، ٤٤، ٤٧، ٥١، ............","options":["٥٣","٥٤","٥٦","٥٧"],"answer":2,"explain":"الفروق: +٢، +٣، +٤، فالفرق التالي +٥، إذن العدد التالي ٥١+٥=٥٦."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"القوة الخامسة للعدد ٤ باستعمال الأُسس هي:","options":["٤²","٥²","٥⁴","٤⁵"],"answer":3,"explain":"القوة الخامسة تعني الأس ٥ والأساس ٤، أي ٤⁵."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"حلُّ المعادلة ٢٢ ÷ ص = ٢ هو:","options":["١١","٢٠","٢٤","٤٤"],"answer":0,"explain":"ص = ٢٢ ÷ ٢ = ١١."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"القاسم المشترك الأكبر (ق.م.أ) للعددين ١٨، ٢٧ هو:","options":["٢","٣","٦","٩"],"answer":3,"explain":"قواسم ١٨: ١،٢،٣،٦،٩،١٨ وقواسم ٢٧: ١،٣،٩،٢٧، وأكبر قاسم مشترك ٩."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"قاعدة الدالة الممثلة بالجدول المجاور (س = ٥، ١٥، ٢٥ والمخرجات = ١، ٣، ٥) هي:","options":["س ÷ ٥","٥س","س + ٥","س - ٥"],"answer":0,"explain":"كل مخرجة تساوي المدخلة مقسومة على ٥: ٥÷٥=١، ١٥÷٥=٣، ٢٥÷٥=٥."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"باستعمال الشكل المجاور (رصيد ليث: يناير ١٠٠، فبراير ١٧٥، مارس ٢٠٠، أبريل ٢٥٠ تقريبًا) ما رصيدُ ليثٍ في شهر مارس؟","options":["١٠٠","١٥٠","٢٠٠","٢٥٠"],"answer":2,"explain":"من التمثيل بالخطوط، نقطة شهر مارس تقابل ٢٠٠ في محور الرصيد."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"قيمة العبارة ٧ + ٩ × (٣ + ٨) تساوي:","options":["٧٧","٩٩","١٠٦","١٠٧"],"answer":2,"explain":"داخل القوس أولًا: ٣+٨=١١، ثم ٩×١١=٩٩، ثم ٧+٩٩=١٠٦."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"رسمت عبير مستطيلًا طوله ٤ ٣/٤ سم. اكتب هذا العدد الكسري في صورة كسر غير فعلي.","options":["١١/٤","١٦/٤","١٩/٤","٢٨/٤"],"answer":2,"explain":"٤×٤+٣=١٩، إذن العدد الكسري = ١٩/٤."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"يظهر في الشكل المجاور معدلات الفوز لثلاث فرق في كرة اليد: ٠٫٣٣٦، ٠٫٣٦٦، ٠٫٣٥٦. ترتيب هذه المعدلات تصاعديًا هو:","options":["٠٫٣٦٦ ، ٠٫٣٣٦ ، ٠٫٣٥٦","٠٫٣٥٦ ، ٠٫٣٣٦ ، ٠٫٣٦٦","٠٫٣٦٦ ، ٠٫٣٥٦ ، ٠٫٣٣٦","٠٫٣٣٦ ، ٠٫٣٥٦ ، ٠٫٣٦٦"],"answer":3,"explain":"بمقارنة جزء الألف: ٠٫٣٣٦ أصغر، ثم ٠٫٣٥٦، ثم ٠٫٣٦٦ الأكبر."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"ناتج قسمة ٣٩٫٣٩ ÷ ٣ =","options":["١٣٫١٣","١٣٫٣١","١٣٫٣٩","٣٩٫١٣"],"answer":0,"explain":"٣٩÷٣=١٣، و٠٫٣٩÷٣=٠٫١٣، إذن الناتج ١٣٫١٣."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"أيُّ مما يأتي تُقدَّر كتلته بـ ٢ كيلوجرام تقريبًا؟","options":["دفتر ملاحظات","قلم حبر","كتاب الرياضيات","حاسوب محمول"],"answer":3,"explain":"كتلة الحاسوب المحمول نحو ٢ كجم، أما القلم والدفتر والكتاب فأخف من ذلك بكثير."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"يبين التمثيل بالأعمدة المجاور عدد اللوحات الفنية التي رسمها فيصل خلال السنوات من ١٤٣٥هـ إلى ١٤٣٨هـ: ٩، ١٤، ١١، ١٠ لوحات. ما المتوسط الحسابي لعدد اللوحات التي رسمها فيصل لكل سنة؟","options":["١١","١٤","٢٠","٤٤"],"answer":0,"explain":"المجموع = ٩+١٤+١١+١٠ = ٤٤، والمتوسط = ٤٤÷٤ = ١١ لوحة."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"طاولة طولها متران. فما طولها بالسنتيمترات؟","options":["٢ سم","٢٠ سم","٢٠٠ سم","٢٠٠٠ سم"],"answer":2,"explain":"المتر = ١٠٠ سم، إذن متران = ٢×١٠٠ = ٢٠٠ سم."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"يصل طول النمر السيبيري إلى ٣ ٣/٥ أمتار تقريبًا. اكتب هذا الطول في صورة كسر عشري.","options":["١٫٦","٣٫٣","٣٫٥","٣٫٦"],"answer":3,"explain":"٣/٥ = ٦/١٠ = ٠٫٦، إذن الطول = ٣٫٦ أمتار."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"يبيع مطعم ثلاثة أنواع من الفطائر هي: فطائر باللحم، فطائر بالجبن، فطائر بالبيض. فبكم طريقة يمكن ترتيب هذه الأنواع من الفطائر في ثلاجة العرض؟","options":["٣ طرائق","٦ طرائق","٨ طرائق","١٢ طريقة"],"answer":1,"explain":"عدد الطرائق = ٣×٢×١ = ٦ طرائق."},{"section":"السؤال الأول: اختر الإجابة الصحيحة","q":"العدد المناسب في الفراغ: ٤٠٠٠ جم = □ كجم هو:","options":["٠٫٤ كجم","٤ كجم","٤٠ كجم","٤٠٠ كجم"],"answer":1,"explain":"لتحويل الجرام إلى كيلوجرام نقسم على ١٠٠٠: ٤٠٠٠÷١٠٠٠ = ٤ كجم."},{"section":"السؤال الثاني (حُوّل إلى اختيار من متعدد)","q":"وحدة الطول المترية المناسبة لقياس المسافة بين نيوم والرياض هي:","options":["المتر","السنتمتر","الكيلومتر","الملمتر"],"answer":2,"explain":"المسافة بين مدينتين كبيرة، فالوحدة المناسبة هي الكيلومتر."},{"section":"السؤال الثاني (حُوّل إلى اختيار من متعدد)","q":"الكسر العشري (خمسة عشر واثنان وسبعون من المئة) بالصيغة القياسية هو:","options":["١٥٫٠٧٢","١٥٫٧٢","١٥٫٢٧","٥١٫٧٢"],"answer":1,"explain":"اثنان وسبعون من المئة = ٠٫٧٢، إذن العدد = ١٥٫٧٢."},{"section":"السؤال الثاني (حُوّل إلى اختيار من متعدد)","q":"يحتوي كيس على ١٥ كرة، منها ١٢ كرة خضراء. الكسر الدال على عدد الكرات الخضراء في أبسط صورة هو:","options":["١٢/١٥","٤/٥","٣/٥","٥/٤"],"answer":1,"explain":"الكسر ١٢/١٥، وبقسمة البسط والمقام على ٣ يصبح ٤/٥."},{"section":"السؤال الثاني (حُوّل إلى اختيار من متعدد)","q":"قارورة حليب سعتها ٢٥٠٠ مللتر فإن سعتها باللتر تساوي:","options":["٠٫٢٥ لتر","٢٫٥ لتر","٢٥ لترًا","٢٥٠ لترًا"],"answer":1,"explain":"لتحويل المللتر إلى لتر نقسم على ١٠٠٠: ٢٥٠٠÷١٠٠٠ = ٢٫٥ لتر."},{"section":"السؤال الثاني (حُوّل إلى اختيار من متعدد)","q":"تقدير ناتج ٣٫٣٣ + ٣٫٤٥ + ٢٫٧٨ + ٢٫٩٩ باستعمال تجمُّع البيانات هو:","options":["٩","١٠","١٢","١٥"],"answer":2,"explain":"كل عدد قريب من ٣، وعددها أربعة، فالتقدير = ٤×٣ = ١٢."},{"section":"السؤال الثاني (حُوّل إلى اختيار من متعدد)","q":"ناتج ضرب ٠٫٧ × ٠٫٤ يساوي:","options":["٠٫٢٨","٢٫٨","٠٫١١","٠٫٠٢٨"],"answer":0,"explain":"٧×٤=٢٨، وفي العاملين منزلتان عشريتان، إذن الناتج ٠٫٢٨."},{"section":"السؤال الثاني (حُوّل إلى اختيار من متعدد)","q":"حلِّل العدد ٩٠ إلى عوامله الأولية مستعملًا الأُسس.","options":["٢×٣×٥","٢×٣²×٥","٢²×٣×٥","٩×١٠"],"answer":1,"explain":"٩٠=٩×١٠=(٣×٣)×(٢×٥)، أي ٢×٣²×٥."},{"section":"السؤال الثاني (حُوّل إلى اختيار من متعدد)","q":"إذا كانت ب=٧، ج=١١ فاحسب قيمة العبارة: ج - ب","options":["٤","١٨","٧٧","-٤"],"answer":0,"explain":"نعوّض: ١١-٧ = ٤."},{"section":"السؤال الثاني (حُوّل إلى اختيار من متعدد)","q":"إذا كانت ب=٧، ج=١١ فاحسب قيمة العبارة: ٢ب + ٧","options":["١٤","٢١","٢٨","٩"],"answer":1,"explain":"نعوّض: ٢×٧+٧ = ١٤+٧ = ٢١."},{"section":"السؤال الثاني (حُوّل إلى اختيار من متعدد)","q":"يبين الجدول أدناه عدد الفراشات التي جمعها محمد: الإثنين ١٠، الثلاثاء ١٣، الأربعاء ١٥، الخميس ٥٢، الجمعة ١٠. ما وسيط عدد الفراشات؟","options":["١٠","١٣","١٥","٥٢"],"answer":1,"explain":"نرتب القيم: ١٠، ١٠، ١٣، ١٥، ٥٢، والقيمة الوسطى هي ١٣."},{"section":"السؤال الثاني (حُوّل إلى اختيار من متعدد)","q":"يبين الجدول أدناه عدد الفراشات التي جمعها محمد: الإثنين ١٠، الثلاثاء ١٣، الأربعاء ١٥، الخميس ٥٢، الجمعة ١٠. ما منوال عدد الفراشات؟","options":["١٠","١٣","١٥","٥٢"],"answer":0,"explain":"المنوال هو القيمة الأكثر تكرارًا، وهي ١٠ إذ تكررت مرتين."},{"section":"السؤال الثاني (حُوّل إلى اختيار من متعدد)","q":"يبين الجدول أدناه عدد الفراشات التي جمعها محمد: الإثنين ١٠، الثلاثاء ١٣، الأربعاء ١٥، الخميس ٥٢، الجمعة ١٠. ما مدى عدد الفراشات التي جمعها محمد؟","options":["١٠","٤٢","٥٢","٦٢"],"answer":1,"explain":"المدى = أكبر قيمة - أصغر قيمة = ٥٢-١٠ = ٤٢."},{"section":"السؤال الثاني (حُوّل إلى اختيار من متعدد)","q":"يبين الجدول أدناه عدد الفراشات التي جمعها محمد: الإثنين ١٠، الثلاثاء ١٣، الأربعاء ١٥، الخميس ٥٢، الجمعة ١٠. حدِّد القيمة المتطرفة لعدد الفراشات.","options":["١٠","١٣","١٥","٥٢"],"answer":3,"explain":"القيمة ٥٢ أكبر بكثير من بقية القيم، فهي القيمة المتطرفة."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"يُصنَّف العدد ١٧ إلى عدد:","options":["غير أولي","أولي","زوجي","مربع كامل"],"answer":1,"explain":"عوامل ١٧ هي ١ و١٧ فقط، إذن هو عدد أولي، لا غير أولي كما في العبارة الأصلية."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"يبلغ ثمن حبات من البسكويت ٦٫٨٥ ريالات. تقريب هذا الثمن إلى أقرب ريال هو:","options":["٦ ريالات","٧ ريالات","٦٫٩ ريالات","٦٫٨ ريالات"],"answer":1,"explain":"رقم جزء العشرة ٨ أكبر من ٥، فيُقرَّب ٦٫٨٥ إلى ٧ ريالات."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"أيُّ الطولين أطول: ٣/٤ المتر أم ٢/٣ المتر؟","options":["٢/٣ المتر أطول","٣/٤ المتر أطول","متساويان","لا يمكن المقارنة"],"answer":1,"explain":"٣/٤=٠٫٧٥ و٢/٣≈٠٫٦٧، إذن ٣/٤ المتر أطول."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"ما الحكم الصحيح على العبارة: «أفضل تقدير لقياس سعة علبة طلاء هو ٣٠ مللترًا»؟","options":["صح، لأن ٣٠ مل سعة مناسبة لعلبة طلاء","خطأ، لأن ٣٠ مل صغيرة جدًا لعلبة طلاء وتُقدَّر سعتها باللترات","صح، لأن الطلاء يُقاس دائمًا بالمللتر","خطأ، لأن سعة علبة الطلاء تُقاس بالكيلومتر"],"answer":1,"explain":"٣٠ مل مقدار صغير جدًا (نحو ملعقتين)، وسعة علبة الطلاء تُقدَّر باللترات، فالعبارة خاطئة."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"يبعد بيت طلال مسافة ٣٫٢٥ كيلومتر عن المدرسة. تُكتب هذه المسافة في صورة عدد كسري في أبسط صورة:","options":["٣ ١/٤","٣ ٢٥/١٠٠","٣ ١/٢","٣ ٣/٤"],"answer":0,"explain":"٠٫٢٥ = ٢٥/١٠٠ = ١/٤، إذن المسافة = ٣ ١/٤ كيلومتر."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"ناتج قسمة ٨٫٤ ÷ ٠٫٢ يساوي:","options":["٤٫٢","٤٢","٠٫٤٢","٨٫٢"],"answer":1,"explain":"نضرب المقسوم والمقسوم عليه في ١٠: ٨٤÷٢ = ٤٢، لا ٤٫٢ كما في العبارة الأصلية."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"يعرض التمثيل بالنقاط المجاور المبالغ من النقود التي مع ٢٢ طالبًا (٥ ريالات: ٤ طلاب، ٦: طالب، ٧: ٣ طلاب، ٨: طالب، ٩: ٣ طلاب، ١٠: ٦ طلاب، ١١: طالب، ١٢: ٣ طلاب). ما عدد الطلاب الذين معهم ٩ ريالات؟","options":["طالب واحد","طالبان","٣ طلاب","٦ طلاب"],"answer":2,"explain":"عدد العلامات (×) فوق ٩ في التمثيل بالنقاط هو ٣، إذن ٣ طلاب."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"يعرض التمثيل بالنقاط المجاور المبالغ من النقود التي مع ٢٢ طالبًا (٥ ريالات: ٤ طلاب، ٦: طالب، ٧: ٣ طلاب، ٨: طالب، ٩: ٣ طلاب، ١٠: ٦ طلاب، ١١: طالب، ١٢: ٣ طلاب). ما المبلغ الذي مع أكثر عدد من الطلاب؟","options":["٥ ريالات","٩ ريالات","١٠ ريالات","١٢ ريالًا"],"answer":2,"explain":"أطول عمود علامات فوق ١٠ ريالات (٦ طلاب)، فهو المبلغ الأكثر شيوعًا."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"إذا كانت كتلة مقعد دراسي في فصل ٤٫٧٥ كيلوجرامات، فما كتلة ٥ مقاعد؟","options":["٩٫٧٥ كجم","٢٠٫٧٥ كجم","٢٣٫٧٥ كجم","٤٧٫٥ كجم"],"answer":2,"explain":"كتلة المقاعد = ٤٫٧٥ × ٥ = ٢٣٫٧٥ كجم."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"اشترى عليٌّ أقلامًا بمبلغ ١٠٫٥ ريالات، ودفاتر بمبلغ ١٤٫٥ ريالًا. فإذا أعطى البائع ٥٠ ريالًا، فما المبلغ الذي سيعيده إليه البائع؟","options":["١٥ ريالًا","٢٥ ريالًا","٣٥ ريالًا","٤٠ ريالًا"],"answer":1,"explain":"مجموع الشراء = ١٠٫٥+١٤٫٥ = ٢٥ ريالًا، والباقي = ٥٠-٢٥ = ٢٥ ريالًا."},{"section":"السؤال الثالث (حُوّل إلى اختيار من متعدد)","q":"شاهد إسماعيل زميله ماجدًا في المكتبة العامة في أحد الأيام. فإذا كان إسماعيل يزور المكتبة كل ٤ أيام، وماجد كل ١٠ أيام، فبعد كم يوم سيزورانها معًا في المرة القادمة؟","options":["١٠ أيام","١٤ يومًا","٢٠ يومًا","٤٠ يومًا"],"answer":2,"explain":"المضاعف المشترك الأصغر للعددين ٤ و١٠ هو ٢٠، إذن بعد ٢٠ يومًا."}]}];
+var LETTERS = ["أ","ب","ج","د","هـ","و"];
+var AR = "٠١٢٣٤٥٦٧٨٩";
+function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+/* Render fractions stacked (٢٨⁄٦٠ style) and keep decimals readable. */
+function fmt(text){
+  var s = esc(text);
+  var D = "[٠-٩0-9]";
+  // mixed number: ١٢ ٨/١٠  or  ٤ ٣/٤
+  s = s.replace(new RegExp("(" + D + "+)\\s+(" + D + "+)\\/(" + D + "+)", "g"),
+    function(m, whole, n, d){
+      return '<span class="mixed"><span>' + whole + '</span>' +
+             '<span class="frac"><span class="num">' + n + '</span>' +
+             '<span class="den">' + d + '</span></span></span>';
+    });
+  // plain fraction: ٢٨/٦٠ , ٧/□ , ١/٢
+  s = s.replace(new RegExp("(" + D + "+|□)\\/(" + D + "+|□)", "g"),
+    function(m, n, d){
+      return '<span class="frac"><span class="num">' + n + '</span>' +
+             '<span class="den">' + d + '</span></span>';
+    });
+  // decimals: ١٢٫٥
+  s = s.replace(new RegExp(D + "+٫" + D + "+", "g"),
+    function(m){ return '<span class="dec">' + m + '</span>'; });
+  return s;
+}
+
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["home","quiz","result"].forEach(function(x){ $(x).classList.toggle("hidden", x !== id); });
+  window.scrollTo(0,0);
+}
+
+/* ---------- home ---------- */
+function sectionCounts(model){
+  var order = [], map = {};
+  model.questions.forEach(function(q){
+    if(!(q.section in map)){ map[q.section] = 0; order.push(q.section); }
+    map[q.section]++;
+  });
+  return order.map(function(s){ return {name:s, n:map[s]}; });
+}
+function shortSection(s){
+  return s.replace(/\s*\(حُوّل إلى اختيار من متعدد\)\s*/,"").replace(/:.*$/,"");
+}
+function renderHome(){
+  var box = $("modelCards");
+  box.innerHTML = "";
+  MODELS.forEach(function(model, mi){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "model-card";
+    var chips = sectionCounts(model).map(function(sc){
+      return '<span class="chip">' + esc(shortSection(sc.name)) + " · " + arNum(sc.n) + " سؤالًا</span>";
+    }).join("");
+    btn.innerHTML =
+      '<div class="region">نموذج ' + esc(model.region) + '</div>' +
+      '<div class="meta">' + arNum(model.questions.length) + ' سؤال اختيار من متعدد · تصحيح فوري وشرح</div>' +
+      '<div class="sections">' + chips + '</div>' +
+      '<span class="start">ابدأ التدريب</span>';
+    btn.addEventListener("click", function(){ startQuiz(mi, null); });
+    box.appendChild(btn);
+  });
+}
+
+/* ---------- quiz state ---------- */
+var state = null;
+function startQuiz(modelIdx, onlyIndices){
+  var model = MODELS[modelIdx];
+  var queue = onlyIndices && onlyIndices.length
+    ? onlyIndices.slice()
+    : model.questions.map(function(_, i){ return i; });
+  state = {
+    modelIdx: modelIdx,
+    queue: queue,
+    pos: 0,
+    answers: {},           /* question index -> chosen option index */
+    wrongOnly: !!(onlyIndices && onlyIndices.length)
+  };
+  $("quizTitle").textContent = "نموذج " + model.region + (state.wrongOnly ? " — تدريب الأخطاء" : "");
+  show("quiz");
+  renderQuestion();
+}
+function currentQ(){
+  return MODELS[state.modelIdx].questions[state.queue[state.pos]];
+}
+function counts(){
+  var ok = 0, bad = 0, model = MODELS[state.modelIdx];
+  Object.keys(state.answers).forEach(function(k){
+    if(state.answers[k] === model.questions[+k].answer) ok++; else bad++;
+  });
+  return {ok:ok, bad:bad};
+}
+function renderQuestion(){
+  var q = currentQ(), total = state.queue.length;
+  var c = counts();
+  $("qPos").textContent = arNum(state.pos + 1);
+  $("qTotal").textContent = arNum(total);
+  $("okCount").textContent = arNum(c.ok);
+  $("badCount").textContent = arNum(c.bad);
+  $("progressFill").style.width = (state.pos / total * 100) + "%";
+  $("sectionLabel").textContent = q.section;
+  $("qText").innerHTML = fmt(q.q);
+  $("feedback").classList.add("hidden");
+  $("nextBtn").classList.add("hidden");
+
+  var box = $("opts");
+  box.innerHTML = "";
+  q.options.forEach(function(opt, oi){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.innerHTML = '<span class="letter">' + LETTERS[oi] + '</span><span>' + fmt(opt) + '</span>';
+    b.addEventListener("click", function(){ choose(oi); });
+    box.appendChild(b);
+  });
+}
+function choose(oi){
+  var q = currentQ(), qi = state.queue[state.pos];
+  if(qi in state.answers) return;
+  state.answers[qi] = oi;
+  var isOk = oi === q.answer;
+
+  var buttons = $("opts").children;
+  for(var i = 0; i < buttons.length; i++){
+    buttons[i].disabled = true;
+    if(i === q.answer){
+      buttons[i].classList.add("correct");
+      buttons[i].insertAdjacentHTML("beforeend", '<span class="mark">✓</span>');
+    } else if(i === oi){
+      buttons[i].classList.add("wrong");
+      buttons[i].insertAdjacentHTML("beforeend", '<span class="mark">✗</span>');
+    } else {
+      buttons[i].classList.add("dim");
+    }
+  }
+  var c = counts();
+  $("okCount").textContent = arNum(c.ok);
+  $("badCount").textContent = arNum(c.bad);
+  $("progressFill").style.width = ((state.pos + 1) / state.queue.length * 100) + "%";
+
+  var fb = $("feedback");
+  fb.className = "feedback " + (isOk ? "ok" : "bad");
+  $("verdict").innerHTML = isOk
+    ? "أحسنت! إجابة صحيحة ✓"
+    : "إجابة خاطئة ✗ — الصحيحة هي (" + LETTERS[q.answer] + ") " + fmt(q.options[q.answer]);
+  $("explain").innerHTML = fmt(q.explain);
+
+  var next = $("nextBtn");
+  next.textContent = state.pos + 1 < state.queue.length ? "السؤال التالي ←" : "عرض النتيجة";
+  next.classList.remove("hidden");
+  next.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+$("nextBtn").addEventListener("click", function(){
+  if(state.pos + 1 < state.queue.length){
+    state.pos++;
+    renderQuestion();
+    window.scrollTo(0,0);
+  } else {
+    renderResult();
+  }
+});
+$("exitBtn").addEventListener("click", function(){ show("home"); });
+
+/* ---------- result ---------- */
+function renderResult(){
+  var model = MODELS[state.modelIdx];
+  var total = state.queue.length;
+  var wrongIdx = state.queue.filter(function(qi){
+    return state.answers[qi] !== model.questions[qi].answer;
+  });
+  var ok = total - wrongIdx.length;
+  var pct = total ? Math.round(ok / total * 100) : 0;
+
+  $("resultModel").textContent =
+    "نموذج " + model.region + (state.wrongOnly ? " — تدريب الأخطاء" : "") + " · رياضيات سادس الفصل الأول";
+  $("pctText").textContent = arNum(pct) + "٪";
+  $("fracText").textContent = arNum(ok) + " من " + arNum(total);
+  $("ringArc").style.strokeDashoffset = String(414.7 * (1 - (total ? ok/total : 0)));
+  $("resultMsg").textContent =
+    pct === 100 ? "ممتاز! أجبت عن كل الأسئلة إجابة صحيحة." :
+    pct >= 85 ? "رائع! مستواك ممتاز، راجع أخطاءك القليلة لتصل إلى الكمال." :
+    pct >= 70 ? "جيد جدًا! راجع الأخطاء بالأسفل ثم تدرّب عليها." :
+    pct >= 50 ? "بداية طيبة، مراجعة الأخطاء والتدرب عليها سيرفع درجتك." :
+                "لا بأس، كل محاولة تقرّبك. راجع الشرح وتدرّب على أخطائك.";
+  $("resOk").textContent = arNum(ok);
+  $("resBad").textContent = arNum(wrongIdx.length);
+
+  /* section breakdown (within this run) */
+  var order = [], map = {};
+  state.queue.forEach(function(qi){
+    var q = model.questions[qi];
+    if(!(q.section in map)){ map[q.section] = {ok:0, n:0}; order.push(q.section); }
+    map[q.section].n++;
+    if(state.answers[qi] === q.answer) map[q.section].ok++;
+  });
+  $("secBreak").innerHTML = order.map(function(s){
+    var d = map[s], w = d.n ? Math.round(d.ok / d.n * 100) : 0;
+    return '<div class="sec-row"><div class="sec-head"><span>' + esc(s) + '</span>' +
+           '<span class="n">' + arNum(d.ok) + " / " + arNum(d.n) + '</span></div>' +
+           '<div class="bar"><i style="width:' + w + '%"></i></div></div>';
+  }).join("");
+
+  var retryWrong = $("retryWrongBtn");
+  retryWrong.disabled = wrongIdx.length === 0;
+  retryWrong.textContent = wrongIdx.length
+    ? "تدرّب على أخطائك فقط (" + arNum(wrongIdx.length) + ")"
+    : "لا أخطاء للتدرب عليها";
+  retryWrong.onclick = function(){ startQuiz(state.modelIdx, wrongIdx); };
+  $("retryAllBtn").onclick = function(){ startQuiz(state.modelIdx, null); };
+  $("homeBtn").onclick = function(){ show("home"); };
+
+  /* mistakes review */
+  $("reviewTitle").textContent = wrongIdx.length
+    ? "مراجعة الأخطاء (" + arNum(wrongIdx.length) + ")"
+    : "مراجعة الأخطاء";
+  $("reviewList").innerHTML = wrongIdx.length ? wrongIdx.map(function(qi){
+    var q = model.questions[qi], chosen = state.answers[qi];
+    return '<article class="mistake">' +
+      '<div class="m-q">' + fmt(q.q) + '</div>' +
+      '<div class="m-line yours">إجابتك: (' + LETTERS[chosen] + ") " + fmt(q.options[chosen]) + " ✗</div>" +
+      '<div class="m-line right">الإجابة الصحيحة: (' + LETTERS[q.answer] + ") " + fmt(q.options[q.answer]) + " ✓</div>" +
+      '<div class="m-explain"><b>الشرح:</b> ' + fmt(q.explain) + '</div>' +
+      '</article>';
+  }).join("") : '<div class="none">لا توجد أخطاء في هذه المحاولة، أحسنت! ✓</div>';
+
+  show("result");
+}
+
+renderHome();
+</script>
+</body>
+</html>

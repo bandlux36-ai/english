@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>اختبار إنجليزي رابع الفصل الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#e7f3ef; --card:#ffffff; --ink:#12312e; --muted:#5a7671;
+    --teal:#0e7c6b; --teal-dark:#0a5c4f; --amber:#f2a81d; --amber-soft:#fdf0d7;
+    --good:#178a52; --good-bg:#e2f5e9; --bad:#d64533; --bad-bg:#fdeae7;
+    --line:#d5e6e0; --chip:#eef7f4; --shadow:0 10px 30px rgba(14,80,68,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1a18; --card:#152723; --ink:#eaf5f1; --muted:#9db8b1;
+      --teal:#2bb79b; --teal-dark:#2bb79b; --amber:#f5b83d; --amber-soft:#3a2f14;
+      --good:#3ecf82; --good-bg:#123527; --bad:#ff7a66; --bad-bg:#3d1d17;
+      --line:#26423c; --chip:#1b322d; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Baloo Bhaijaan 2","Rubik",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+  .en{font-family:"Rubik",system-ui,sans-serif;direction:ltr;text-align:left}
+
+  /* ---------- hero / start ---------- */
+  .hero{
+    background:linear-gradient(150deg,var(--teal) 0%,var(--teal-dark) 100%);
+    color:#fff;border-radius:26px;padding:26px 22px 22px;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,rgba(242,168,29,.55) 0 34%,transparent 35%);
+    background-size:26px 26px;opacity:.5;pointer-events:none;
+  }
+  .badge{
+    display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    padding:3px 14px;border-radius:999px;font-weight:600;font-size:.95rem;
+  }
+  .hero h1{margin:12px 0 4px;font-size:2.15rem;line-height:1.25;font-weight:800}
+  .hero p{margin:0;font-size:1.08rem;opacity:.94;font-weight:500}
+  .stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;position:relative;z-index:1}
+  .stat{background:rgba(255,255,255,.14);border-radius:16px;padding:8px 16px;text-align:center;min-width:96px}
+  .stat b{display:block;font-size:1.45rem;line-height:1.15}
+  .stat span{font-size:.9rem;opacity:.92}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-top:16px}
+  .card h2{margin:0 0 12px;font-size:1.3rem;font-weight:800}
+  .sec-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .sec-row:last-child{border-bottom:none}
+  .sec-num{
+    flex:0 0 40px;height:40px;border-radius:13px;background:var(--chip);color:var(--teal-dark);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;
+  }
+  .sec-row .t{flex:1;font-weight:600;font-size:1.05rem}
+  .sec-row .c{color:var(--muted);font-weight:600;white-space:nowrap}
+  .how{margin:0;padding:0;list-style:none}
+  .how li{padding:6px 0;font-size:1.05rem;font-weight:500;display:flex;gap:10px;align-items:flex-start}
+  .how li::before{content:"✓";flex:0 0 26px;height:26px;border-radius:50%;background:var(--good-bg);color:var(--good);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;margin-top:2px}
+  .note{color:var(--muted);font-size:.95rem;margin:12px 0 0;font-weight:500}
+
+  .btn{
+    display:block;width:100%;border:none;cursor:pointer;border-radius:18px;
+    font-family:inherit;font-weight:800;font-size:1.25rem;padding:16px 20px;min-height:60px;
+    background:var(--amber);color:#3d2a00;box-shadow:0 8px 20px rgba(242,168,29,.35);
+    transition:transform .08s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.teal{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(14,124,107,.3)}
+  .btn.ghost{background:var(--chip);color:var(--teal-dark);box-shadow:none;border:2px solid var(--line)}
+  .btn + .btn{margin-top:12px}
+  .start-btn{margin-top:18px}
+
+  /* ---------- quiz ---------- */
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 16px;font-weight:700;font-size:1rem}
+  .pill.score{margin-inline-start:auto;background:var(--amber-soft);border-color:transparent;color:inherit}
+  .bar{height:12px;background:var(--chip);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .bar > div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:999px;transition:width .35s ease}
+  .sec-label{margin:18px 2px 0;color:var(--teal-dark);font-weight:800;font-size:1.05rem}
+  .q-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;box-shadow:var(--shadow);margin-top:10px}
+  .q-en{font-size:1.5rem;font-weight:600;line-height:1.45}
+  .q-ar{color:var(--muted);font-size:1.02rem;font-weight:600;margin-top:8px}
+  .opts{margin-top:18px;display:grid;gap:12px}
+  .opt{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:right;cursor:pointer;
+    background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;min-height:64px;
+    font-family:inherit;color:var(--ink);transition:border-color .12s ease,background .12s ease;
+  }
+  .opt .letter{
+    flex:0 0 38px;height:38px;border-radius:12px;background:var(--chip);color:var(--teal-dark);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem;
+    font-family:"Rubik",sans-serif;
+  }
+  .opt .body{flex:1;min-width:0}
+  .opt .o-en{display:block;font-family:"Rubik",sans-serif;direction:ltr;text-align:left;font-size:1.22rem;font-weight:600;line-height:1.35}
+  .opt .o-ar{display:block;color:var(--muted);font-size:.95rem;font-weight:600;margin-top:2px}
+  .opt .mark{flex:0 0 auto;font-size:1.35rem;font-weight:800;display:none}
+  .opt:not(:disabled):hover{border-color:var(--teal)}
+  .opt:disabled{cursor:default;opacity:1}
+  .opt.correct{border-color:var(--good);background:var(--good-bg)}
+  .opt.correct .letter{background:var(--good);color:#fff}
+  .opt.correct .mark{display:block;color:var(--good)}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .opt.wrong .letter{background:var(--bad);color:#fff}
+  .opt.wrong .mark{display:block;color:var(--bad)}
+  .opt.dim{opacity:.55}
+
+  .feedback{margin-top:16px;border-radius:18px;padding:16px 18px;display:none}
+  .feedback.show{display:block}
+  .feedback.good{background:var(--good-bg);border:1.5px solid var(--good)}
+  .feedback.bad{background:var(--bad-bg);border:1.5px solid var(--bad)}
+  .feedback .head{font-weight:800;font-size:1.2rem;margin-bottom:4px}
+  .feedback.good .head{color:var(--good)}
+  .feedback.bad .head{color:var(--bad)}
+  .feedback .ans-en{font-family:"Rubik",sans-serif;direction:ltr;text-align:left;font-weight:700;font-size:1.15rem;margin:2px 0 6px}
+  .feedback p{margin:0;font-size:1.05rem;font-weight:500;line-height:1.7}
+  .next-btn{margin-top:16px;display:none}
+  .next-btn.show{display:block}
+  .quit{display:block;margin:16px auto 0;background:none;border:none;color:var(--muted);
+    font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer;padding:10px 18px;min-height:44px}
+
+  /* ---------- results ---------- */
+  .result-hero{text-align:center;padding:28px 20px 22px}
+  .ring-wrap{position:relative;width:168px;height:168px;margin:0 auto}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-bg{fill:none;stroke:var(--chip);stroke-width:14}
+  .ring-fg{fill:none;stroke:var(--teal);stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring-center b{font-size:2.5rem;line-height:1;font-weight:800}
+  .ring-center span{color:var(--muted);font-weight:700}
+  .result-hero h2{margin:16px 0 4px;font-size:1.7rem;font-weight:800}
+  .result-hero p{margin:0;color:var(--muted);font-size:1.1rem;font-weight:600}
+  .score-line{margin-top:14px;font-size:1.25rem;font-weight:800}
+  .score-line .ok{color:var(--good)} .score-line .no{color:var(--bad)}
+
+  .sec-score{padding:12px 0;border-bottom:1px dashed var(--line)}
+  .sec-score:last-child{border-bottom:none}
+  .sec-score .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:1.05rem}
+  .sec-score .frac{color:var(--muted);white-space:nowrap}
+  .mini-bar{height:10px;background:var(--chip);border-radius:999px;overflow:hidden;margin-top:8px}
+  .mini-bar > div{height:100%;background:var(--teal);border-radius:999px}
+  .mini-bar > div.low{background:var(--amber)}
+  .mini-bar > div.weak{background:var(--bad)}
+
+  .mistake{border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+  .mistake .m-sec{color:var(--teal-dark);font-weight:800;font-size:.95rem}
+  .mistake .m-q{font-family:"Rubik",sans-serif;direction:ltr;text-align:left;font-weight:600;font-size:1.18rem;margin-top:6px;line-height:1.45}
+  .mistake .m-qar{color:var(--muted);font-weight:600;font-size:.98rem;margin-top:2px}
+  .mistake .m-line{margin-top:10px;font-size:1.02rem;font-weight:600;line-height:1.6}
+  .mistake .m-line .lbl{font-weight:800}
+  .mistake .m-line.yours{color:var(--bad)}
+  .mistake .m-line.right{color:var(--good)}
+  .mistake .m-line .en-inline{font-family:"Rubik",sans-serif;direction:ltr;unicode-bidi:embed;font-weight:700}
+  .mistake .m-why{margin-top:8px;background:var(--chip);border-radius:12px;padding:10px 14px;font-weight:500;line-height:1.7}
+  .all-good{text-align:center;padding:10px 0 4px;font-size:1.2rem;font-weight:800;color:var(--good)}
+
+  .hidden{display:none !important}
+  @media (max-width:420px){
+    .hero h1{font-size:1.85rem}
+    .q-en{font-size:1.32rem}
+    .stat{min-width:84px;padding:8px 10px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ======= START ======= -->
+  <section id="view-start">
+    <div class="hero">
+      <span class="badge">نموذج تبوك • الفصل الدراسي الأول</span>
+      <h1>إنجليزي رابع ابتدائي</h1>
+      <p>تدرّب على أسئلة الاختبار المركزي بنفس ترتيب النموذج، مع ترجمة عربية وتصحيح فوري وشرح لكل سؤال.</p>
+      <div class="stats">
+        <div class="stat"><b>48</b><span>سؤالًا</span></div>
+        <div class="stat"><b>6</b><span>أقسام</span></div>
+        <div class="stat"><b>✓</b><span>تصحيح فوري</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>أقسام الاختبار</h2>
+      <div id="section-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>كيف تتدرب؟</h2>
+      <ul class="how">
+        <li>اقرأ السؤال بالإنجليزية، وتحته ترجمته بالعربية.</li>
+        <li>اختر إجابة واحدة، وستعرف فورًا إن كانت صحيحة مع شرح بالعربية.</li>
+        <li>في النهاية تظهر نتيجتك ودرجة كل قسم، وتراجع أخطاءك.</li>
+        <li>يمكنك إعادة تدريب الأسئلة التي أخطأت فيها فقط حتى تتقنها.</li>
+      </ul>
+      <p class="note">التدريب اختيار من متعدد؛ أسئلة الكتابة الحرة في النموذج غير مشمولة هنا.</p>
+    </div>
+
+    <button class="btn start-btn" id="btn-start" type="button">ابدأ التدريب ▶</button>
+  </section>
+
+  <!-- ======= QUIZ ======= -->
+  <section id="view-quiz" class="hidden">
+    <div class="topbar">
+      <span class="pill" id="q-counter">السؤال 1 من 48</span>
+      <span class="pill score" id="q-score">نقاطي: 0</span>
+    </div>
+    <div class="bar" role="progressbar" aria-label="تقدم التدريب"><div id="q-progress"></div></div>
+    <div class="sec-label" id="q-section"></div>
+
+    <div class="q-card">
+      <div class="q-en en" id="q-text"></div>
+      <div class="q-ar" id="q-text-ar"></div>
+      <div class="opts" id="q-options"></div>
+      <div class="feedback" id="q-feedback" aria-live="polite"></div>
+    </div>
+
+    <button class="btn teal next-btn" id="btn-next" type="button">السؤال التالي ←</button>
+    <button class="quit" id="btn-quit" type="button">إنهاء التدريب والعودة للبداية</button>
+  </section>
+
+  <!-- ======= RESULTS ======= -->
+  <section id="view-results" class="hidden">
+    <div class="card result-hero">
+      <div class="ring-wrap">
+        <svg width="168" height="168" viewBox="0 0 168 168" aria-hidden="true">
+          <circle class="ring-bg" cx="84" cy="84" r="72"></circle>
+          <circle class="ring-fg" id="ring-fg" cx="84" cy="84" r="72"></circle>
+        </svg>
+        <div class="ring-center"><b id="r-percent">0%</b><span id="r-frac">0 من 48</span></div>
+      </div>
+      <h2 id="r-title"></h2>
+      <p id="r-subtitle"></p>
+      <div class="score-line" id="r-score-line"></div>
+    </div>
+
+    <div class="card">
+      <h2>درجات الأقسام</h2>
+      <div id="r-sections"></div>
+    </div>
+
+    <div class="card" id="r-mistakes-card">
+      <h2 id="r-mistakes-title">مراجعة الأخطاء</h2>
+      <div id="r-mistakes"></div>
+    </div>
+
+    <button class="btn start-btn" id="btn-retry-mistakes" type="button">تدرّب على أخطائي فقط</button>
+    <button class="btn teal" id="btn-restart" type="button" style="margin-top:12px">إعادة الاختبار كاملًا</button>
+    <button class="btn ghost" id="btn-home" type="button" style="margin-top:12px">العودة لصفحة البداية</button>
+  </section>
+
+</main>
+
+<script>
+"use strict";
+var QUESTIONS = [{"section": "Q1-General Questions - Answer the following questions", "q": "How many sisters do you have?", "q_ar": "كم أختًا لديك؟", "options": ["I have two sisters.", "I am two sisters.", "She have two sisters.", "I has two sisters."], "options_ar": ["لديّ أختان.", "أنا أختان.", "هي لديها أختان (بصيغة خاطئة).", "لديّ أختان (بصيغة خاطئة)."], "answer": 0, "explain": "الإجابة الصحيحة تبدأ بـ I have ثم العدد؛ وعدد الأخوات يختلف من طالب لآخر."}, {"section": "Q1-General Questions - Answer the following questions", "q": "What time do you go to sleep?", "q_ar": "في أي وقت تذهب إلى النوم؟", "options": ["I go to sleep at nine o'clock.", "I goes to sleep at nine.", "I am sleep nine.", "Sleep I nine o'clock."], "options_ar": ["أذهب إلى النوم في الساعة التاسعة.", "أذهب إلى النوم في التاسعة (بصيغة خاطئة).", "أنا نوم تسعة.", "نام أنا الساعة تسعة."], "answer": 0, "explain": "نقول I go to sleep at ثم الوقت؛ والوقت يختلف من طالب لآخر."}, {"section": "Q1-General Questions - Answer the following questions", "q": "How do you go to school?", "q_ar": "كيف تذهب إلى المدرسة؟", "options": ["I go to school by bus.", "I goes to school bus.", "I am bus to school.", "Go school I by bus."], "options_ar": ["أذهب إلى المدرسة بالحافلة.", "أذهب إلى المدرسة حافلة (بصيغة خاطئة).", "أنا حافلة إلى المدرسة.", "اذهب مدرسة أنا بالحافلة."], "answer": 0, "explain": "نقول I go to school by ثم وسيلة النقل، مثل by bus أو by car أو on foot."}, {"section": "Q1-General Questions - Put (✓) or (X)", "q": "Diriyah is a beautiful place, near Riyadh. ( ✓ / X )", "q_ar": "الدرعية مكان جميل، قرب الرياض. (صح / خطأ)", "options": ["✓ (True)", "X (False)", "✓ and X", "Neither"], "options_ar": ["صح", "خطأ", "صح وخطأ معًا", "لا هذا ولا ذاك"], "answer": 0, "explain": "الدرعية مكان جميل قرب الرياض، فالعبارة صحيحة."}, {"section": "Q1-General Questions - Match column A with column B", "q": "To remove germs and bacteria, ...", "q_ar": "لإزالة الجراثيم والبكتيريا،", "options": ["board games.", "wash your hands.", "bright and strong future.", "an activity in free time."], "options_ar": ["ألعاب لوحية.", "اغسل يديك.", "مستقبل مشرق وقوي.", "نشاط في وقت الفراغ."], "answer": 1, "explain": "التكملة الصحيحة: wash your hands. أي اغسل يديك."}, {"section": "Q1-General Questions - Match column A with column B", "q": "The Saudi Vision 2030 means ...", "q_ar": "رؤية السعودية ٢٠٣٠ تعني", "options": ["board games.", "wash your hands.", "bright and strong future.", "an activity in free time."], "options_ar": ["ألعاب لوحية.", "اغسل يديك.", "مستقبل مشرق وقوي.", "نشاط في وقت الفراغ."], "answer": 2, "explain": "التكملة الصحيحة: bright and strong future. أي مستقبلًا مشرقًا وقويًا."}, {"section": "Q1-General Questions - Match column A with column B", "q": "Catching the ball is ...", "q_ar": "الإمساك بالكرة هو", "options": ["board games.", "wash your hands.", "bright and strong future.", "an activity in free time."], "options_ar": ["ألعاب لوحية.", "اغسل يديك.", "مستقبل مشرق وقوي.", "نشاط في وقت الفراغ."], "answer": 3, "explain": "التكملة الصحيحة: an activity in free time. أي نشاط في وقت الفراغ."}, {"section": "Q1-General Questions - Match column A with column B", "q": "Dominoes are ...", "q_ar": "الدومينو هي", "options": ["board games.", "wash your hands.", "bright and strong future.", "an activity in free time."], "options_ar": ["ألعاب لوحية.", "اغسل يديك.", "مستقبل مشرق وقوي.", "نشاط في وقت الفراغ."], "answer": 0, "explain": "التكملة الصحيحة: board games. أي ألعاب لوحية."}, {"section": "Q2-Controlled Writing - Choose the correct option according to the picture", "q": "Sara gets up every morning at (picture: 6:00).", "q_ar": "تستيقظ سارة كل صباح في الساعة (الصورة: ٦:٠٠).", "options": ["6:00", "6:30", "6:15", "7:00"], "options_ar": ["الساعة ٦:٠٠", "الساعة ٦:٣٠", "الساعة ٦:١٥", "الساعة ٧:٠٠"], "answer": 0, "explain": "الساعة في الصورة 6:00."}, {"section": "Q2-Controlled Writing - Choose the correct option according to the picture", "q": "Sara makes the (picture: a bed).", "q_ar": "سارة ترتّب (الصورة: سرير).", "options": ["bed", "food", "homework", "door"], "options_ar": ["السرير", "الطعام", "الواجب", "الباب"], "answer": 0, "explain": "الصورة سرير، ونقول makes the bed أي ترتّب السرير."}, {"section": "Q2-Controlled Writing - Choose the correct option according to the picture", "q": "Sara feeds the (picture: a chicken).", "q_ar": "سارة تُطعم (الصورة: دجاجة).", "options": ["cat", "fish", "chicken", "dog"], "options_ar": ["القطة", "السمكة", "الدجاجة", "الكلب"], "answer": 2, "explain": "الصورة دجاجة chicken."}, {"section": "Q2-Controlled Writing - Choose the correct option according to the picture", "q": "Sara goes to (picture: a teacher in a classroom).", "q_ar": "سارة تذهب إلى (الصورة: معلمة في فصل).", "options": ["school", "supermarket", "hospital", "park"], "options_ar": ["المدرسة", "السوبر ماركت", "المستشفى", "الحديقة"], "answer": 0, "explain": "الصورة معلمة وفصل دراسي، فهي تذهب إلى المدرسة school."}, {"section": "Q3-Reading short sentences", "q": "Which sentence matches the picture of a boy fishing?", "q_ar": "أي جملة تطابق صورة ولد يصيد السمك؟", "options": ["My brother is very naughty.", "She has long black hair.", "I always go fishing.", "He plays guitar."], "options_ar": ["أخي مشاغب جدًا.", "لديها شعر أسود طويل.", "أذهب دائمًا للصيد.", "هو يعزف على الجيتار."], "answer": 2, "explain": "الجملة المطابقة للصورة: I always go fishing. أي أذهب دائمًا للصيد."}, {"section": "Q3-Reading short sentences", "q": "Which sentence matches the picture of a girl with long black hair?", "q_ar": "أي جملة تطابق صورة بنت ذات شعر أسود طويل؟", "options": ["My brother is very naughty.", "She has long black hair.", "I always go fishing.", "He plays guitar."], "options_ar": ["أخي مشاغب جدًا.", "لديها شعر أسود طويل.", "أذهب دائمًا للصيد.", "هو يعزف على الجيتار."], "answer": 1, "explain": "الجملة المطابقة للصورة: She has long black hair. أي لديها شعر أسود طويل."}, {"section": "Q3-Reading short sentences", "q": "Which sentence matches the picture of a naughty boy shouting?", "q_ar": "أي جملة تطابق صورة ولد مشاغب يصرخ؟", "options": ["My brother is very naughty.", "She has long black hair.", "I always go fishing.", "He plays guitar."], "options_ar": ["أخي مشاغب جدًا.", "لديها شعر أسود طويل.", "أذهب دائمًا للصيد.", "هو يعزف على الجيتار."], "answer": 0, "explain": "الجملة المطابقة للصورة: My brother is very naughty. أي أخي مشاغب جدًا."}, {"section": "Q3-Reading short sentences", "q": "Which sentence matches the picture of a boy playing the guitar?", "q_ar": "أي جملة تطابق صورة ولد يعزف على الجيتار؟", "options": ["My brother is very naughty.", "She has long black hair.", "I always go fishing.", "He plays guitar."], "options_ar": ["أخي مشاغب جدًا.", "لديها شعر أسود طويل.", "أذهب دائمًا للصيد.", "هو يعزف على الجيتار."], "answer": 3, "explain": "الجملة المطابقة للصورة: He plays guitar. أي هو يعزف على الجيتار."}, {"section": "Q3-Reading short sentences", "q": "Which sentence matches the picture of a flower?", "q_ar": "أي جملة تطابق صورة زهرة؟", "options": ["We plant flowers.", "My brother is very naughty.", "She has long black hair.", "I always go fishing."], "options_ar": ["نحن نزرع الزهور.", "أخي مشاغب جدًا.", "لديها شعر أسود طويل.", "أذهب دائمًا للصيد."], "answer": 0, "explain": "الجملة المطابقة للصورة: We plant flowers. أي نحن نزرع الزهور."}, {"section": "Q4-Grammar - Choose the correct answer", "q": "I usually .......... in the park.", "q_ar": "أنا عادةً .......... في الحديقة.", "options": ["walk", "walks", "walking", "walked"], "options_ar": ["أمشي", "يمشي", "يمشي الآن", "مشى"], "answer": 0, "explain": "مع I نستخدم الفعل دون s: I walk."}, {"section": "Q4-Grammar - Choose the correct answer", "q": "This is my bag, It's .......... .", "q_ar": "هذه حقيبتي، إنها .......... .", "options": ["ours", "mine", "hers", "yours"], "options_ar": ["لنا", "لي", "لها", "لك"], "answer": 1, "explain": "حقيبتي أنا، فنقول mine أي لي."}, {"section": "Q4-Grammar - Choose the correct answer", "q": "He is running ..........", "q_ar": "هو يجري ..........", "options": ["slow", "quick", "slowly", "slowness"], "options_ar": ["بطيء", "سريع", "ببطء", "البطء"], "answer": 2, "explain": "نصف الفعل running بحال ينتهي بـ ly: slowly أي ببطء."}, {"section": "Q4-Grammar - Choose the correct answer", "q": "I had lunch .......... I was hungry.", "q_ar": "تناولت الغداء .......... كنت جائعًا.", "options": ["because", "but", "so", "and"], "options_ar": ["لأن", "لكن", "لذلك", "و"], "answer": 0, "explain": "الجوع هو السبب، فنستخدم because أي لأن."}, {"section": "Q4-Grammar - Choose the correct answer", "q": ".......... he fix the car last week?", "q_ar": ".......... أصلح السيارة الأسبوع الماضي؟", "options": ["Do", "Did", "Does", "Is"], "options_ar": ["هل (للحاضر مع الجمع)", "هل (للماضي)", "هل (للحاضر مع المفرد)", "هل هو"], "answer": 1, "explain": "last week ماضٍ، فنستخدم Did."}, {"section": "Q4-Grammar - Choose the correct answer", "q": "Ali is .......... than Mohammed.", "q_ar": "علي .......... من محمد.", "options": ["tall", "tallest", "taller", "tallness"], "options_ar": ["طويل", "الأطول", "أطول", "الطول"], "answer": 2, "explain": "مع than نستخدم صيغة المقارنة taller أي أطول."}, {"section": "Q4-Grammar - Do as shown between brackets", "q": "Yesterday, Amal (jump) the rope. (put the verb in the correct form)", "q_ar": "أمس، أمل (تقفز) الحبل. (ضع الفعل في الصورة الصحيحة)", "options": ["Yesterday, Amal jumped the rope.", "Yesterday, Amal jumps the rope.", "Yesterday, Amal jump the rope.", "Yesterday, Amal jumping the rope."], "options_ar": ["أمس قفزت أمل الحبل.", "أمس تقفز أمل الحبل (حاضر).", "أمس أمل تقفز الحبل (دون تصريف).", "أمس أمل قافزة الحبل."], "answer": 0, "explain": "Yesterday تدل على الماضي، فنضيف ed: jumped."}, {"section": "Q4-Grammar - Do as shown between brackets", "q": "Can she cook kabsa? Yes, .......... (complete the answer)", "q_ar": "هل تستطيع طبخ الكبسة؟ نعم، .......... (أكمل الإجابة)", "options": ["she can.", "she cans.", "she does can.", "she is can."], "options_ar": ["هي تستطيع.", "هي تستطيع (بصيغة خاطئة).", "هي تفعل تستطيع.", "هي تكون تستطيع."], "answer": 0, "explain": "الإجابة القصيرة: Yes, she can."}, {"section": "Q4-Grammar - Do as shown between brackets", "q": "She is visiting her friend. (make it negative with not)", "q_ar": "هي تزور صديقتها. (اجعلها منفية بـ not)", "options": ["She is not visiting her friend.", "She not is visiting her friend.", "She is visiting not her friend.", "She does not visiting her friend."], "options_ar": ["هي لا تزور صديقتها.", "هي لا تكون تزور صديقتها (ترتيب خاطئ).", "هي تزور لا صديقتها.", "هي لا تفعل تزور صديقتها."], "answer": 0, "explain": "نضع not بعد is: She is not visiting her friend."}, {"section": "Q4-Grammar - Do as shown between brackets", "q": "has / a / He / camera. (rearrange the sentence)", "q_ar": "لديه / كاميرا (رتّب الجملة)", "options": ["He has a camera.", "Has he a camera.", "A camera he has.", "He a has camera."], "options_ar": ["لديه كاميرا.", "هل لديه كاميرا؟", "كاميرا لديه هو.", "هو كاميرا لديه (ترتيب خاطئ)."], "answer": 0, "explain": "الترتيب الصحيح: He has a camera أي لديه كاميرا."}, {"section": "Q5-Vocabulary - Write the correct word under the picture", "q": "Which word matches the picture of a man talking a lot on the phone? (balloon / happy / grandfather / burger / chatty / oven)", "q_ar": "أي كلمة تطابق صورة رجل يتحدث كثيرًا في الهاتف؟", "options": ["chatty", "balloon", "happy", "grandfather"], "options_ar": ["ثرثار", "بالون", "سعيد", "الجد"], "answer": 0, "explain": "الكلمة الصحيحة chatty أي ثرثار."}, {"section": "Q5-Vocabulary - Write the correct word under the picture", "q": "Which word matches the picture of a smiling face? (balloon / happy / grandfather / burger / chatty / oven)", "q_ar": "أي كلمة تطابق صورة وجه مبتسم؟", "options": ["balloon", "happy", "grandfather", "burger"], "options_ar": ["بالون", "سعيد", "الجد", "برجر"], "answer": 1, "explain": "الكلمة الصحيحة happy أي سعيد."}, {"section": "Q5-Vocabulary - Write the correct word under the picture", "q": "Which word matches the picture of a balloon? (balloon / happy / grandfather / burger / chatty / oven)", "q_ar": "أي كلمة تطابق صورة بالون؟", "options": ["balloon", "happy", "grandfather", "burger"], "options_ar": ["بالون", "سعيد", "الجد", "برجر"], "answer": 0, "explain": "الكلمة الصحيحة balloon أي بالون."}, {"section": "Q5-Vocabulary - Write the correct word under the picture", "q": "Which word matches the picture of a burger? (balloon / happy / grandfather / burger / chatty / oven)", "q_ar": "أي كلمة تطابق صورة برجر؟", "options": ["balloon", "happy", "grandfather", "burger"], "options_ar": ["بالون", "سعيد", "الجد", "برجر"], "answer": 3, "explain": "الكلمة الصحيحة burger أي برجر."}, {"section": "Q5-Vocabulary - Write the correct word under the picture", "q": "Which word matches the picture of an old man with glasses? (balloon / happy / grandfather / burger / chatty / oven)", "q_ar": "أي كلمة تطابق صورة رجل مسن يرتدي نظارة؟", "options": ["balloon", "happy", "grandfather", "burger"], "options_ar": ["بالون", "سعيد", "الجد", "برجر"], "answer": 2, "explain": "الكلمة الصحيحة grandfather أي الجد."}, {"section": "Q5-Vocabulary - Choose the correct option", "q": "Which word matches the picture of a family?", "q_ar": "أي كلمة تطابق صورة عائلة؟", "options": ["family", "beach", "pen", "worm"], "options_ar": ["عائلة", "شاطئ", "قلم", "دودة"], "answer": 0, "explain": "الصورة عائلة family."}, {"section": "Q5-Vocabulary - Choose the correct option", "q": "Which word matches the picture of a dish with a spoon and a fork?", "q_ar": "أي كلمة تطابق صورة طبق مع ملعقة وشوكة؟", "options": ["pen", "dish", "story", "monkey"], "options_ar": ["قلم", "طبق", "قصة", "قرد"], "answer": 1, "explain": "الصورة طبق dish."}, {"section": "Q5-Vocabulary - Choose the correct option", "q": "Which word matches the picture of a worm?", "q_ar": "أي كلمة تطابق صورة دودة؟", "options": ["worm", "story", "shark", "beach"], "options_ar": ["دودة", "قصة", "قرش", "شاطئ"], "answer": 0, "explain": "الصورة دودة worm."}, {"section": "Q5-Vocabulary - Choose the correct option", "q": "Which word matches the picture of a shark?", "q_ar": "أي كلمة تطابق صورة قرش؟", "options": ["shark", "monkey", "family", "dish"], "options_ar": ["قرش", "قرد", "عائلة", "طبق"], "answer": 0, "explain": "الصورة قرش shark."}, {"section": "Q5-Vocabulary - Fill in the blanks with suitable words", "q": "I never .......... the floor. (afraid / leaves / sweep)", "q_ar": "أنا أبدًا لا .......... الأرضية.", "options": ["afraid", "leaves", "sweep", "sweeps"], "options_ar": ["خائف", "أوراق شجر / يغادر", "أكنس", "يكنس"], "answer": 2, "explain": "نكنس الأرضية: sweep the floor، ومع I يأتي الفعل دون s."}, {"section": "Q5-Vocabulary - Fill in the blanks with suitable words", "q": "My brother sees a big spider, he feels .......... (afraid / leaves / sweep)", "q_ar": "أخي يرى عنكبوتًا كبيرًا، فيشعر بـ..........", "options": ["afraid", "leaves", "sweep", "happy"], "options_ar": ["الخوف", "أوراق شجر", "الكنس", "السعادة"], "answer": 0, "explain": "رؤية عنكبوت كبير تجعله خائفًا: afraid."}, {"section": "Q6-Orthography - Choose the correct letter", "q": "bi ( r / m ) d — picture: a bird", "q_ar": "طائر: bi..d", "options": ["r", "m", "n", "t"], "options_ar": ["حرف r", "حرف m", "حرف n", "حرف t"], "answer": 0, "explain": "الكلمة bird أي طائر، والحرف الناقص r."}, {"section": "Q6-Orthography - Choose the correct letter", "q": "l ( v / a ) zy — picture: a lazy boy", "q_ar": "ولد كسول: l..zy", "options": ["v", "a", "e", "o"], "options_ar": ["حرف v", "حرف a", "حرف e", "حرف o"], "answer": 1, "explain": "الكلمة lazy أي كسول، والحرف الناقص a."}, {"section": "Q6-Orthography - Choose the correct letter", "q": "S ( o / d ) ap — picture: soap", "q_ar": "صابون: S..ap", "options": ["o", "d", "a", "u"], "options_ar": ["حرف o", "حرف d", "حرف a", "حرف u"], "answer": 0, "explain": "الكلمة Soap أي صابون، والحرف الناقص o."}, {"section": "Q6-Orthography - Choose the correct letter", "q": "bo ( a / n ) t — picture: a boat", "q_ar": "قارب: bo..t", "options": ["a", "n", "e", "i"], "options_ar": ["حرف a", "حرف n", "حرف e", "حرف i"], "answer": 0, "explain": "الكلمة boat أي قارب، والحرف الناقص a."}, {"section": "Q6-Orthography - Choose the correct letter", "q": "au ( v / n ) t — picture: an aunt", "q_ar": "عمة / خالة: au..t", "options": ["v", "n", "m", "r"], "options_ar": ["حرف v", "حرف n", "حرف m", "حرف r"], "answer": 1, "explain": "الكلمة aunt أي عمة أو خالة، والحرف الناقص n."}, {"section": "Q6-Orthography - Choose the correct letter", "q": "Wa ( t / c ) er — picture: a glass of water", "q_ar": "ماء: Wa..er", "options": ["t", "c", "d", "p"], "options_ar": ["حرف t", "حرف c", "حرف d", "حرف p"], "answer": 0, "explain": "الكلمة Water أي ماء، والحرف الناقص t."}, {"section": "Q6-Orthography - Circle the correct letter", "q": "d __ eam", "q_ar": "حلم: d..eam", "options": ["e", "r", "v", "m"], "options_ar": ["حرف e", "حرف r", "حرف v", "حرف m"], "answer": 1, "explain": "الكلمة dream أي حلم، والحرف الناقص r."}, {"section": "Q6-Orthography - Circle the correct letter", "q": "v __ og", "q_ar": "مدونة فيديو: v..og", "options": ["l", "k", "n", "f"], "options_ar": ["حرف l", "حرف k", "حرف n", "حرف f"], "answer": 0, "explain": "الكلمة vlog أي مدونة فيديو، والحرف الناقص l."}, {"section": "Q6-Orthography - Choose the correct spelling", "q": "Which is the correct spelling? (picture: a kind girl feeding a cat)", "q_ar": "ما التهجئة الصحيحة؟ (الصورة: بنت لطيفة تُطعم قطة)", "options": ["dkni", "kind", "nkid", "kdin"], "options_ar": ["تهجئة خاطئة", "لطيف / طيّب", "تهجئة خاطئة", "تهجئة خاطئة"], "answer": 1, "explain": "التهجئة الصحيحة kind أي لطيف."}, {"section": "Q6-Orthography - Choose the correct spelling", "q": "Which is the correct spelling? (picture: a box of toys)", "q_ar": "ما التهجئة الصحيحة؟ (الصورة: صندوق ألعاب)", "options": ["toy", "yot", "oty", "tyo"], "options_ar": ["لعبة", "تهجئة خاطئة", "تهجئة خاطئة", "تهجئة خاطئة"], "answer": 0, "explain": "التهجئة الصحيحة toy أي لعبة."}];
+
+var SECTION_AR = {
+  "Q1-General Questions - Answer the following questions": "السؤال الأول: أسئلة عامة — أجب عن الأسئلة",
+  "Q1-General Questions - Put (✓) or (X)": "السؤال الأول: أسئلة عامة — ضع صح أو خطأ",
+  "Q1-General Questions - Match column A with column B": "السؤال الأول: أسئلة عامة — صِل العمودين",
+  "Q2-Controlled Writing - Choose the correct option according to the picture": "السؤال الثاني: الكتابة الموجهة — اختر حسب الصورة",
+  "Q3-Reading short sentences": "السؤال الثالث: قراءة جمل قصيرة",
+  "Q4-Grammar - Choose the correct answer": "السؤال الرابع: القواعد — اختر الإجابة الصحيحة",
+  "Q4-Grammar - Do as shown between brackets": "السؤال الرابع: القواعد — نفّذ ما بين القوسين",
+  "Q5-Vocabulary - Write the correct word under the picture": "السؤال الخامس: المفردات — الكلمة تحت الصورة",
+  "Q5-Vocabulary - Choose the correct option": "السؤال الخامس: المفردات — اختر الإجابة الصحيحة",
+  "Q5-Vocabulary - Fill in the blanks with suitable words": "السؤال الخامس: المفردات — أكمل الفراغ",
+  "Q6-Orthography - Choose the correct letter": "السؤال السادس: الإملاء — اختر الحرف الصحيح",
+  "Q6-Orthography - Circle the correct letter": "السؤال السادس: الإملاء — ضع دائرة حول الحرف الصحيح",
+  "Q6-Orthography - Choose the correct spelling": "السؤال السادس: الإملاء — التهجئة الصحيحة"
+};
+var GROUPS = [
+  { key:"Q1", name:"أسئلة عامة" },
+  { key:"Q2", name:"الكتابة الموجهة" },
+  { key:"Q3", name:"قراءة جمل قصيرة" },
+  { key:"Q4", name:"القواعد" },
+  { key:"Q5", name:"المفردات" },
+  { key:"Q6", name:"الإملاء" }
+];
+var ORDINALS = ["الأول","الثاني","الثالث","الرابع","الخامس","السادس"];
+var LETTERS = ["A","B","C","D"];
+
+function groupOf(q){ return q.section.split("-")[0].trim(); }
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, text){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+/* ----- start screen section list ----- */
+(function buildSectionList(){
+  var counts = {};
+  QUESTIONS.forEach(function(q){ var g = groupOf(q); counts[g] = (counts[g]||0)+1; });
+  var list = $("section-list");
+  GROUPS.forEach(function(g, i){
+    var row = el("div","sec-row");
+    row.appendChild(el("div","sec-num", String(i+1)));
+    row.appendChild(el("div","t","السؤال " + ORDINALS[i] + ": " + g.name));
+    row.appendChild(el("div","c", counts[g.key] + " أسئلة"));
+    list.appendChild(row);
+  });
+})();
+
+/* ----- quiz state ----- */
+var queue = [];      /* indices into QUESTIONS for this run */
+var pos = 0;         /* position within queue */
+var answers = {};    /* question index -> chosen option index (this run) */
+var answered = false;
+
+function show(view){
+  ["view-start","view-quiz","view-results"].forEach(function(v){
+    $(v).classList.toggle("hidden", v !== view);
+  });
+  window.scrollTo(0,0);
+}
+
+function startRun(indices){
+  queue = indices.slice();
+  pos = 0;
+  answers = {};
+  show("view-quiz");
+  renderQuestion();
+}
+
+function scoreSoFar(){
+  var s = 0;
+  Object.keys(answers).forEach(function(k){
+    if (answers[k] === QUESTIONS[Number(k)].answer) s++;
+  });
+  return s;
+}
+
+function renderQuestion(){
+  answered = false;
+  var qi = queue[pos];
+  var q = QUESTIONS[qi];
+
+  $("q-counter").textContent = "السؤال " + (pos+1) + " من " + queue.length;
+  $("q-score").textContent = "نقاطي: " + scoreSoFar();
+  $("q-progress").style.width = (pos / queue.length * 100) + "%";
+  $("q-section").textContent = SECTION_AR[q.section] || q.section;
+  $("q-text").textContent = q.q;
+  $("q-text-ar").textContent = q.q_ar;
+
+  var box = $("q-options");
+  box.innerHTML = "";
+  q.options.forEach(function(opt, i){
+    var b = el("button","opt");
+    b.type = "button";
+    b.appendChild(el("span","letter", LETTERS[i]));
+    var body = el("span","body");
+    body.appendChild(el("span","o-en", opt));
+    body.appendChild(el("span","o-ar", q.options_ar[i]));
+    b.appendChild(body);
+    b.appendChild(el("span","mark",""));
+    b.addEventListener("click", function(){ choose(i); });
+    box.appendChild(b);
+  });
+
+  var fb = $("q-feedback");
+  fb.className = "feedback";
+  fb.innerHTML = "";
+  $("btn-next").className = "btn teal next-btn";
+}
+
+function choose(i){
+  if (answered) return;
+  answered = true;
+  var qi = queue[pos];
+  var q = QUESTIONS[qi];
+  answers[qi] = i;
+  var correct = (i === q.answer);
+
+  var opts = $("q-options").children;
+  for (var j = 0; j < opts.length; j++){
+    opts[j].disabled = true;
+    var mark = opts[j].querySelector(".mark");
+    if (j === q.answer){ opts[j].classList.add("correct"); mark.textContent = "✓"; }
+    else if (j === i){ opts[j].classList.add("wrong"); mark.textContent = "✗"; }
+    else { opts[j].classList.add("dim"); }
+  }
+
+  var fb = $("q-feedback");
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  fb.innerHTML = "";
+  fb.appendChild(el("div","head", correct ? "أحسنت! إجابة صحيحة ✓" : "ليست الإجابة الصحيحة ✗"));
+  if (!correct){
+    fb.appendChild(el("div", null, "الإجابة الصحيحة هي:"));
+    fb.appendChild(el("div","ans-en", LETTERS[q.answer] + ") " + q.options[q.answer]));
+  }
+  fb.appendChild(el("p", null, q.explain));
+
+  $("q-score").textContent = "نقاطي: " + scoreSoFar();
+  $("q-progress").style.width = ((pos+1) / queue.length * 100) + "%";
+
+  var next = $("btn-next");
+  next.textContent = (pos === queue.length - 1) ? "عرض النتيجة 🏆" : "السؤال التالي ←";
+  next.className = "btn teal next-btn show";
+  next.focus({ preventScroll:false });
+}
+
+$("btn-next").addEventListener("click", function(){
+  if (pos < queue.length - 1){ pos++; renderQuestion(); window.scrollTo(0,0); }
+  else renderResults();
+});
+
+/* ----- results ----- */
+function mistakes(){
+  return queue.filter(function(qi){ return answers[qi] !== QUESTIONS[qi].answer; });
+}
+
+function renderResults(){
+  var total = queue.length;
+  var right = scoreSoFar();
+  var wrong = total - right;
+  var pct = total ? Math.round(right / total * 100) : 0;
+
+  $("r-percent").textContent = pct + "%";
+  $("r-frac").textContent = right + " من " + total;
+  var C = 2 * Math.PI * 72;
+  var ring = $("ring-fg");
+  ring.style.strokeDasharray = C;
+  ring.style.strokeDashoffset = C;
+  ring.style.stroke = pct >= 85 ? "var(--good)" : (pct >= 60 ? "var(--teal)" : (pct >= 40 ? "var(--amber)" : "var(--bad)"));
+
+  var title, sub;
+  if (wrong === 0){ title = "ممتاز! علامة كاملة 🌟"; sub = "أجبت عن كل الأسئلة إجابة صحيحة."; }
+  else if (pct >= 85){ title = "رائع جدًا! 👏"; sub = "مستواك ممتاز، راجع الأخطاء القليلة لتصل للعلامة الكاملة."; }
+  else if (pct >= 70){ title = "جيد جدًا 👍"; sub = "أنت قريب من الإتقان، راجع أخطاءك وتدرّب عليها."; }
+  else if (pct >= 50){ title = "جيد، واصل التدريب 💪"; sub = "راجع الأخطاء أدناه ثم تدرّب عليها فقط."; }
+  else { title = "بداية طيبة، لا تستسلم 🌱"; sub = "راجع شرح كل خطأ، ثم أعد التدريب وستتحسن بسرعة."; }
+  $("r-title").textContent = title;
+  $("r-subtitle").textContent = sub;
+
+  var line = $("r-score-line");
+  line.innerHTML = "";
+  line.appendChild(el("span","ok","صح: " + right));
+  line.appendChild(document.createTextNode("   •   "));
+  line.appendChild(el("span","no","خطأ: " + wrong));
+
+  /* section scores (only groups present in this run) */
+  var secBox = $("r-sections");
+  secBox.innerHTML = "";
+  GROUPS.forEach(function(g, gi){
+    var inGroup = queue.filter(function(qi){ return groupOf(QUESTIONS[qi]) === g.key; });
+    if (!inGroup.length) return;
+    var ok = inGroup.filter(function(qi){ return answers[qi] === QUESTIONS[qi].answer; }).length;
+    var p = Math.round(ok / inGroup.length * 100);
+    var wrap = el("div","sec-score");
+    var row = el("div","row");
+    row.appendChild(el("span", null, "السؤال " + ORDINALS[gi] + ": " + g.name));
+    row.appendChild(el("span","frac", ok + " / " + inGroup.length));
+    wrap.appendChild(row);
+    var bar = el("div","mini-bar");
+    var fill = el("div", p >= 70 ? "" : (p >= 40 ? "low" : "weak"));
+    fill.style.width = p + "%";
+    bar.appendChild(fill);
+    wrap.appendChild(bar);
+    secBox.appendChild(wrap);
+  });
+
+  /* mistakes review */
+  var miss = mistakes();
+  var mBox = $("r-mistakes");
+  mBox.innerHTML = "";
+  $("r-mistakes-title").textContent = miss.length ? ("مراجعة الأخطاء (" + miss.length + ")") : "مراجعة الأخطاء";
+  if (!miss.length){
+    mBox.appendChild(el("div","all-good","لا توجد أخطاء — أحسنت! 🎉"));
+  } else {
+    miss.forEach(function(qi){
+      var q = QUESTIONS[qi];
+      var card = el("div","mistake");
+      card.appendChild(el("div","m-sec", SECTION_AR[q.section] || q.section));
+      card.appendChild(el("div","m-q", q.q));
+      card.appendChild(el("div","m-qar", q.q_ar));
+
+      var yours = el("div","m-line yours");
+      yours.appendChild(el("span","lbl","إجابتك: "));
+      yours.appendChild(el("span","en-inline", LETTERS[answers[qi]] + ") " + q.options[answers[qi]]));
+      yours.appendChild(document.createTextNode(" — " + q.options_ar[answers[qi]]));
+      card.appendChild(yours);
+
+      var rightLine = el("div","m-line right");
+      rightLine.appendChild(el("span","lbl","الصواب: "));
+      rightLine.appendChild(el("span","en-inline", LETTERS[q.answer] + ") " + q.options[q.answer]));
+      rightLine.appendChild(document.createTextNode(" — " + q.options_ar[q.answer]));
+      card.appendChild(rightLine);
+
+      card.appendChild(el("div","m-why", q.explain));
+      mBox.appendChild(card);
+    });
+  }
+
+  var retry = $("btn-retry-mistakes");
+  retry.classList.toggle("hidden", miss.length === 0);
+  retry.textContent = "تدرّب على أخطائي فقط (" + miss.length + ")";
+
+  show("view-results");
+  /* animate ring after paint */
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      ring.style.strokeDashoffset = C * (1 - pct / 100);
+    });
+  });
+}
+
+/* ----- wiring ----- */
+function allIndices(){ return QUESTIONS.map(function(_, i){ return i; }); }
+$("btn-start").addEventListener("click", function(){ startRun(allIndices()); });
+$("btn-restart").addEventListener("click", function(){ startRun(allIndices()); });
+$("btn-retry-mistakes").addEventListener("click", function(){
+  var miss = mistakes();
+  if (miss.length) startRun(miss);
+});
+$("btn-home").addEventListener("click", function(){ show("view-start"); });
+$("btn-quit").addEventListener("click", function(){ show("view-start"); });
+</script>
+</body>
+</html>

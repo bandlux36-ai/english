@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبار رياضيات ثالث – الفصل الأول</title>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6f4; --card:#ffffff; --ink:#173a3a; --muted:#5b7672;
+  --teal:#0e7c74; --teal-d:#0a5f59; --amber:#f2a93b; --amber-d:#d98a1d;
+  --ok:#1d9d63; --ok-bg:#e2f6ec; --bad:#d64545; --bad-bg:#fdecec;
+  --line:#d8e8e4; --opt:#f4faf8; --opt-hover:#e7f3ef;
+  --shadow:0 10px 30px rgba(14,90,84,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1b1a; --card:#162826; --ink:#e8f4f1; --muted:#9db8b3;
+    --teal:#2bb3a6; --teal-d:#57cabd; --amber:#f2a93b; --amber-d:#f6bc5e;
+    --ok:#3ecf8e; --ok-bg:#123528; --bad:#ff7a7a; --bad-bg:#3a1d1d;
+    --line:#27423f; --opt:#1b322f; --opt-hover:#22403c;
+    --shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  background:var(--bg); color:var(--ink);
+  min-height:100dvh;
+}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+h1,h2,.display{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif}
+.hero{text-align:center;padding:14px 6px 6px}
+.hero .badge{
+  display:inline-block;background:var(--amber);color:#4a2f04;font-weight:700;
+  padding:4px 16px;border-radius:999px;font-size:.9rem;
+}
+.hero h1{font-size:2rem;line-height:1.25;margin:12px 0 4px;color:var(--teal-d)}
+.hero p{color:var(--muted);margin:0;font-size:1rem}
+.nums{display:flex;justify-content:center;gap:10px;margin:18px 0 4px;flex-wrap:wrap}
+.nums span{
+  font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.15rem;
+  width:44px;height:44px;display:grid;place-items:center;border-radius:14px;
+  background:var(--card);color:var(--teal);box-shadow:var(--shadow);
+}
+.nums span:nth-child(2n){color:var(--amber-d);transform:rotate(-4deg)}
+.nums span:nth-child(3n){transform:rotate(4deg)}
+.pick-title{text-align:center;font-size:1.25rem;margin:26px 0 14px}
+.models{display:grid;gap:14px}
+@media(min-width:560px){.models{grid-template-columns:1fr 1fr}}
+.model-btn{
+  text-align:right;background:var(--card);border:2px solid var(--line);
+  border-radius:20px;padding:20px;cursor:pointer;color:var(--ink);
+  font-family:inherit;box-shadow:var(--shadow);min-height:44px;
+  transition:border-color .15s, transform .15s;
+}
+.model-btn:hover,.model-btn:focus-visible{border-color:var(--teal);transform:translateY(-2px);outline:none}
+.model-btn .region{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.5rem;font-weight:800;color:var(--teal-d);display:block}
+.model-btn .meta{color:var(--muted);font-size:.95rem;display:block;margin-top:4px;line-height:1.7}
+.model-btn .start{
+  display:inline-block;margin-top:14px;background:var(--teal);color:#fff;
+  font-weight:700;padding:10px 22px;border-radius:999px;font-size:1rem;
+}
+.note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:20px;line-height:1.8}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.back-btn{
+  background:var(--card);border:2px solid var(--line);color:var(--ink);
+  border-radius:999px;padding:8px 16px;font-family:inherit;font-weight:600;
+  cursor:pointer;min-height:44px;font-size:.95rem;flex-shrink:0;
+}
+.progress{flex:1;height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--teal));border-radius:999px;transition:width .35s ease;width:0}
+.qcount{font-weight:700;color:var(--muted);font-size:.95rem;white-space:nowrap}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:22px 18px}
+.section-tag{
+  display:inline-block;background:var(--opt);color:var(--teal-d);
+  border:1px solid var(--line);border-radius:999px;padding:4px 14px;
+  font-size:.88rem;font-weight:600;margin-bottom:14px;
+}
+.qtext{font-size:1.3rem;font-weight:700;line-height:1.9;margin:0 0 18px;overflow-wrap:anywhere}
+.options{display:grid;gap:12px}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:right;
+  background:var(--opt);border:2px solid var(--line);border-radius:16px;
+  padding:14px 16px;font-family:inherit;font-size:1.12rem;font-weight:600;
+  color:var(--ink);cursor:pointer;min-height:56px;line-height:1.7;
+  transition:border-color .12s, background .12s;
+}
+.opt:hover:not(:disabled){background:var(--opt-hover);border-color:var(--teal)}
+.opt .letter{
+  flex-shrink:0;width:34px;height:34px;border-radius:50%;
+  background:var(--card);border:2px solid var(--line);
+  display:grid;place-items:center;font-family:"Baloo Bhaijaan 2",sans-serif;
+  font-weight:800;color:var(--teal-d);font-size:1rem;
+}
+.opt:disabled{cursor:default;opacity:.92}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok)}
+.opt.correct .letter{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+.feedback{margin-top:18px;border-radius:16px;padding:16px;display:none;line-height:1.9}
+.feedback.show{display:block}
+.feedback.ok{background:var(--ok-bg)}
+.feedback.bad{background:var(--bad-bg)}
+.feedback .verdict{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:1.2rem;display:block;margin-bottom:2px}
+.feedback.ok .verdict{color:var(--ok)}
+.feedback.bad .verdict{color:var(--bad)}
+.feedback .explain{font-size:1.02rem}
+.next-btn{
+  display:none;width:100%;margin-top:16px;background:var(--teal);color:#fff;
+  border:none;border-radius:16px;padding:16px;font-family:"Baloo Bhaijaan 2",sans-serif;
+  font-size:1.2rem;font-weight:800;cursor:pointer;min-height:56px;
+}
+.next-btn.show{display:block}
+.next-btn:active{background:var(--teal-d)}
+.score-chip{text-align:center;color:var(--muted);font-weight:600;margin-top:14px;font-size:.95rem}
+.result{text-align:center}
+.trophy{font-size:3.4rem;line-height:1;margin:6px 0}
+.big-score{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:3rem;font-weight:800;color:var(--teal-d);line-height:1.2}
+.big-score small{font-size:1.4rem;color:var(--muted)}
+.pct{font-size:1.15rem;font-weight:700;color:var(--amber-d)}
+.result-msg{color:var(--muted);margin:8px 0 4px;line-height:1.9}
+.sec-title{font-size:1.2rem;text-align:right;margin:26px 0 12px}
+.sec-row{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:10px;text-align:right}
+.sec-row .sec-head{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-bottom:8px;line-height:1.7}
+.sec-row .sec-head .frac{color:var(--teal-d);white-space:nowrap}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.bar i.low{background:var(--amber)}
+.mistake{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-bottom:12px;text-align:right;line-height:1.9}
+.mistake .m-sec{color:var(--muted);font-size:.85rem;font-weight:600}
+.mistake .m-q{font-weight:700;font-size:1.05rem;margin:4px 0 8px}
+.mistake .m-yours{color:var(--bad)}
+.mistake .m-right{color:var(--ok);font-weight:700}
+.mistake .m-explain{color:var(--muted);font-size:.95rem;margin-top:6px}
+.actions{display:grid;gap:12px;margin-top:24px}
+.action-btn{
+  border:none;border-radius:16px;padding:16px;cursor:pointer;min-height:56px;
+  font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.15rem;font-weight:800;
+}
+.action-btn.primary{background:var(--amber);color:#4a2f04}
+.action-btn.teal{background:var(--teal);color:#fff}
+.action-btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.hidden{display:none!important}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="screen-home">
+    <div class="hero">
+      <span class="badge">الصف الثالث الابتدائي · الفصل الأول</span>
+      <h1>تدريب اختبار الرياضيات المركزي</h1>
+      <p>أسئلة من نماذج الاختبارات المركزية، مع تصحيح فوري وشرح لكل سؤال</p>
+      <div class="nums" aria-hidden="true"><span>٣</span><span>+</span><span>٥</span><span>=</span><span>٨</span></div>
+    </div>
+    <h2 class="pick-title">اختر النموذج وابدأ التدريب</h2>
+    <div class="models" id="models"></div>
+    <p class="note">اضغط الإجابة الصحيحة، وستظهر لك النتيجة والشرح مباشرة.<br>في النهاية ترى درجتك وتراجع أخطاءك وتتدرب عليها.</p>
+  </section>
+
+  <section id="screen-quiz" class="hidden">
+    <div class="topbar">
+      <button class="back-btn" id="quit-btn" type="button">✕ إنهاء</button>
+      <div class="progress" role="progressbar" aria-label="تقدم الاختبار"><i id="progress-fill"></i></div>
+      <span class="qcount" id="qcount"></span>
+    </div>
+    <div class="card">
+      <span class="section-tag" id="section-tag"></span>
+      <p class="qtext" id="qtext"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite">
+        <span class="verdict" id="verdict"></span>
+        <span class="explain" id="explain"></span>
+      </div>
+      <button class="next-btn" id="next-btn" type="button">السؤال التالي ←</button>
+    </div>
+    <p class="score-chip" id="score-chip"></p>
+  </section>
+
+  <section id="screen-result" class="hidden">
+    <div class="card result">
+      <div class="trophy" id="trophy">🏆</div>
+      <div class="big-score" id="big-score"></div>
+      <div class="pct" id="pct"></div>
+      <p class="result-msg" id="result-msg"></p>
+    </div>
+    <h2 class="sec-title">درجاتك في كل قسم</h2>
+    <div id="sec-breakdown"></div>
+    <div id="mistakes-wrap">
+      <h2 class="sec-title">مراجعة الأخطاء</h2>
+      <div id="mistakes"></div>
+    </div>
+    <div class="actions">
+      <button class="action-btn primary hidden" id="retry-mistakes-btn" type="button">🎯 تدرّب على أخطائي فقط</button>
+      <button class="action-btn teal" id="retry-all-btn" type="button">🔁 إعادة النموذج من جديد</button>
+      <button class="action-btn ghost" id="home-btn" type="button">اختيار نموذج آخر</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+var DATA = {"grade": 3, "subject": "رياضيات", "term": 1, "models": [{"region": "تبوك 1447", "questions": [{"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "المنزلة التي يقع فيها الرقم 5 في العدد 2541 هي منزلة:", "options": ["الآحاد", "العشرات", "المئات", "الألوف"], "answer": 2, "explain": "العدد 2541: الآحاد1، العشرات4، المئات5، الألوف2."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "القيمة المنزلية للرقم 7 في العدد 7362 تساوي:", "options": ["70000", "7000", "700", "70"], "answer": 1, "explain": "الرقم 7 في منزلة الألوف فقيمته 7000."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "العدد المفقود في النمط التالي: 5، 10، ..........، 20 هو:", "options": ["15", "16", "17", "18"], "answer": 0, "explain": "النمط يزيد 5 كل مرة: 5، 10، 15، 20."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "الخاصية المستعملة في الجملة العددية 6 + 0 = 6 هي خاصية:", "options": ["الإبدال", "العنصر المحايد", "التجميع", "التوزيع"], "answer": 1, "explain": "إضافة الصفر لا تغيّر العدد، فالصفر هو العنصر المحايد في الجمع."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "كان في محفظة خالد 100 ريال، أنفق منها 25 ريالًا، فإن الباقي معه هو:", "options": ["50", "65", "70", "75"], "answer": 3, "explain": "100 - 25 = 75 ريالًا."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "تقدير ناتج جمع 31 + 57 باستعمال التقريب هو:", "options": ["90", "70", "50", "30"], "answer": 0, "explain": "نقرّب: 31≈30 و57≈60، والمجموع التقديري 30+60=90."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "جملة الضرب التي تعبّر عن الشبكة في الشكل المجاور (صفّان في كل صف 10 مربعات) هي:", "options": ["2 × 4 = 8", "2 × 6 = 12", "2 × 8 = 16", "2 × 10 = 20"], "answer": 3, "explain": "الشبكة صفّان × 10 مربعات = 20 مربعًا."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "جملة الضرب التي تبيّن أن عدد أرجل 3 أشخاص هي:", "options": ["3 × 3 = 9", "1 × 6 = 6", "2 × 3 = 6", "2 × 2 = 4"], "answer": 2, "explain": "لكل شخص رجلان: 2 × 3 = 6 أرجل."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "تقدير ناتج طرح 842 - 684 بتقريب الأعداد إلى أقرب مئة هو:", "options": ["50", "100", "150", "200"], "answer": 1, "explain": "نقرّب: 842≈800 و684≈700، والفرق التقديري 800-700=100."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "طول أحمد 130 سنتيمترًا، وطول فيصل 140 سنتيمترًا، فإن طول فيصل يزيد على طول أحمد بـ:", "options": ["40", "30", "20", "10"], "answer": 3, "explain": "140 - 130 = 10 سنتيمترات."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "العدد المناسب في الفراغ لتكون الجملة العددية صحيحة □ < 1426 هو:", "options": ["1430", "1428", "1426", "1424"], "answer": 3, "explain": "العدد 1424 أصغر من 1426، وبقية الخيارات أكبر منه أو تساويه."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "يُكتب العدد (خمسة آلاف وأربع مئة وثلاثة عشر) بالصيغة القياسية:", "options": ["5431", "5341", "5314", "5413"], "answer": 3, "explain": "خمسة آلاف=5000، وأربع مئة=400، وثلاثة عشر=13، فيكون العدد 5413."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "خاصية الضرب التي توضّح أن 5 × 4 = 4 × 5 هي:", "options": ["الإبدال", "العنصر المحايد", "التجميع", "التوزيع"], "answer": 0, "explain": "تبديل ترتيب العددين دون تغيّر الناتج هو خاصية الإبدال."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "الجملة العددية التي تمثّل المجموعة المجاورة (3 مجموعات في كل مجموعة 5) هي:", "options": ["3 × 5 = 15", "3 × 4 = 12", "2 × 5 = 10", "2 × 4 = 8"], "answer": 0, "explain": "3 مجموعات × 5 في كل مجموعة = 15."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "العدد الذي يجعل الجملة العددية الآتية صحيحة هو: (6 × 3) × 7 = 6 × (□ × 7)", "options": ["7", "6", "4", "3"], "answer": 3, "explain": "بالخاصية التجميعية يتغيّر التجميع فقط، فالعدد الناقص هو 3."}, {"section": "السؤال الثاني (أ): ضع علامة (✓) أو (×)", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: عند ضرب أي عدد في 1 يكون الناتج هو العدد 1.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 1, "explain": "ضرب أي عدد في 1 يعطي العدد نفسه لا العدد 1."}, {"section": "السؤال الثاني (أ): ضع علامة (✓) أو (×)", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: ناتج ضرب 8 × 4 = 32.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 0, "explain": "8 × 4 = 32 فعلًا."}, {"section": "السؤال الثاني (أ): ضع علامة (✓) أو (×)", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: ترتيب الأعداد الآتية: 6006، 600، 60 هو ترتيب من الأكبر إلى الأصغر.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 0, "explain": "6006 أكبر من 600، و600 أكبر من 60."}, {"section": "السؤال الثاني (أ): ضع علامة (✓) أو (×)", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: اشترت مريم 3 علب حلوى في كل واحدة منها 6 قطع، فإن عدد قطع الحلوى التي اشترتها مريم هو: 3 × 6 = 9.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 1, "explain": "3 × 6 = 18 قطعة لا 9."}, {"section": "السؤال الثاني (أ): ضع علامة (✓) أو (×)", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: 2 + 20 + 200 + 4000 + 20000 = 24222.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 0, "explain": "المجموع: 20000+4000+200+20+2 = 24222."}, {"section": "السؤال الثاني (أ): ضع علامة (✓) أو (×)", "q": "ضع علامة (✓) أمام الجملة الصحيحة وعلامة (×) أمام الجملة الخاطئة: وجد قبطان 3 صناديق فارغة من المجوهرات، فإن الجملة الضرب التي تبيّن عدد الجواهر في الصناديق هي: 3 × 0 = 0.", "options": ["✓ صحيحة", "× خاطئة", "لا يمكن معرفتها", "صحيحة وخاطئة معًا"], "answer": 0, "explain": "3 صناديق × 0 جوهرة في كل صندوق = 0."}, {"section": "السؤال الثاني: أوجد الناتج", "q": "أوجد ناتج الجمع: 73 + 18 =", "options": ["81", "91", "101", "85"], "answer": 1, "explain": "73 + 18 = 91."}, {"section": "السؤال الثاني: أوجد الناتج", "q": "أوجد ناتج الجمع: 281 + 604 =", "options": ["875", "885", "895", "785"], "answer": 1, "explain": "281 + 604 = 885."}, {"section": "السؤال الثاني: أوجد الناتج", "q": "أوجد ناتج الطرح: 44 - 40 =", "options": ["0", "4", "14", "40"], "answer": 1, "explain": "44 - 40 = 4."}, {"section": "السؤال الثاني: أوجد الناتج", "q": "أوجد ناتج الطرح: 500 - 317 =", "options": ["183", "193", "283", "217"], "answer": 0, "explain": "500 - 317 = 183."}, {"section": "السؤال الثالث: اختر من العمود الثاني", "q": "مع أحمد 18 مجلة تعليمية، أعار صديقه 10 مجلات منها، فإن عدد المجلات التي بقيت معه هو:", "options": ["9000", "49", "8", "6"], "answer": 2, "explain": "18 - 10 = 8 مجلات."}, {"section": "السؤال الثالث: اختر من العمود الثاني", "q": "ناتج ضرب 7 × 7 هو:", "options": ["49", "30", "8", "6"], "answer": 0, "explain": "7 × 7 = 49."}, {"section": "السؤال الثالث: اختر من العمود الثاني", "q": "العدد المناسب في الفراغ 9 × □ = 54 هو:", "options": ["49", "30", "8", "6"], "answer": 3, "explain": "54 ÷ 9 = 6، إذن 9 × 6 = 54."}, {"section": "السؤال الثالث: اختر من العمود الثاني", "q": "العدد المناسب في الفراغ 6 × 5 = □ هو:", "options": ["49", "30", "8", "6"], "answer": 1, "explain": "6 × 5 = 30."}, {"section": "السؤال الثالث: اختر من العمود الثاني", "q": "تقريب العدد 8982 إلى أقرب ألف هو:", "options": ["9000", "8000", "49", "30"], "answer": 0, "explain": "8982 أقرب إلى 9000 منه إلى 8000."}, {"section": "السؤال الرابع: أجب عن الأسئلة التالية", "q": "جمعت فاطمة 1500 طابع بريدي، وجمعت ليلى 1005 طوابع بريد، أيهما جمعت طوابع أكثر؟", "options": ["ليلى", "فاطمة", "تساوتا", "لا يمكن معرفة ذلك"], "answer": 1, "explain": "1500 أكبر من 1005، ففاطمة جمعت أكثر."}, {"section": "السؤال الرابع: أجب عن الأسئلة التالية", "q": "عُرضت دراجتان للبيع بسعر 199 ريالًا و458 ريالًا، فكم ريالًا ثمن الدراجتين معًا؟", "options": ["647", "657", "667", "557"], "answer": 1, "explain": "199 + 458 = 657 ريالًا."}, {"section": "السؤال الرابع: أجب عن الأسئلة التالية", "q": "في مسرح المدرسة 6 صفوف من المقاعد، في كل صف 10 مقاعد، فكم شخصًا يسع المسرح؟", "options": ["16", "50", "60", "600"], "answer": 2, "explain": "6 × 10 = 60 شخصًا."}, {"section": "السؤال الرابع: أجب عن الأسئلة التالية", "q": "يتقاضى بلال 9 ريالات في الساعة، إذا عمل ساعتين في اليوم، فما المبلغ الذي يتقاضاه في اليوم؟", "options": ["11", "18", "27", "7"], "answer": 1, "explain": "9 × 2 = 18 ريالًا."}, {"section": "السؤال الرابع: أجب عن الأسئلة التالية", "q": "زرع طلاب المدرسة في اليوم الأول 53 شجرة، وفي اليوم التالي 38 شجرة، فكم شجرة تقريبًا زرع طلاب المدرسة في اليومين؟", "options": ["80", "90", "100", "91"], "answer": 1, "explain": "نقرّب: 53≈50 و38≈40، والمجموع التقديري 90 شجرة."}]}, {"region": "الرياض 1447", "questions": [{"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "ما العدد المناسب في النمط 6، 8، 10، 12، □ ؟", "options": ["14", "16", "18", "20"], "answer": 0, "explain": "النمط يزيد 2 كل مرة، فالتالي بعد 12 هو 14."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "ما تقدير ناتج الجمع 12 + 57 ؟", "options": ["50", "60", "70", "80"], "answer": 2, "explain": "نقرّب: 12≈10 و57≈60، والمجموع التقديري 70."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "اشترى سلمان تلفازًا بـ1397 ريالًا وثلاجة بـ1625 ريالًا وغسالة بـ1580 ريالًا وفرنًا بـ1490 ريالًا، أيها أغلى ثمنًا؟", "options": ["التلفاز 1397 ريالًا", "الثلاجة 1625 ريالًا", "الغسالة 1580 ريالًا", "الفرن 1490 ريالًا"], "answer": 1, "explain": "1625 هو أكبر الأسعار، فالثلاجة أغلى ثمنًا."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "مع خالد 100 ريال، إذا أنفق منها 76 ريالًا، فكم ريالًا بقي معه؟", "options": ["20", "24", "30", "34"], "answer": 1, "explain": "100 - 76 = 24 ريالًا."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "في مكتبة المدرسة 1378 كتابًا، فكم كتابًا في المكتبة مقربًا إلى أقرب ألف؟", "options": ["2000", "1500", "1300", "1000"], "answer": 3, "explain": "1378 أقرب إلى 1000 منه إلى 2000."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "ما الرقم الذي يقع في منزلة عشرات الألوف في العدد 51302؟", "options": ["1", "2", "3", "5"], "answer": 3, "explain": "العدد 51302: عشرات الألوف 5، الألوف1، المئات3، العشرات0، الآحاد2."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "ما ناتج الضرب 3 × 6 ؟", "options": ["18", "15", "12", "9"], "answer": 0, "explain": "3 × 6 = 18."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "أي الأعداد التالية يمثّل تقريبًا للعدد 286 إلى أقرب مئة؟", "options": ["380", "300", "280", "200"], "answer": 1, "explain": "286 أقرب إلى 300 منه إلى 200."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "يركض أحمد حول الملعب 10 دورات في اليوم، فكم دورة يركض في 4 أيام؟", "options": ["14", "18", "20", "40"], "answer": 3, "explain": "10 × 4 = 40 دورة."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "ما ناتج الضرب 9 × 1 ؟", "options": ["1", "6", "9", "10"], "answer": 2, "explain": "ضرب أي عدد في 1 يعطي العدد نفسه: 9."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "دفعت مريم 65 ريالًا لشراء حقيبة، و20 ريالًا لشراء كتاب، فكم ريالًا دفعت مريم لشرائهما معًا؟", "options": ["80", "85", "90", "95"], "answer": 1, "explain": "65 + 20 = 85 ريالًا."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "صنعت فاطمة 24 فطيرة، إذا أكلت فاطمة وصديقاتها 12 فطيرة منها، فكم فطيرة بقيت؟", "options": ["6", "8", "10", "12"], "answer": 3, "explain": "24 - 12 = 12 فطيرة."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "ما تقدير ناتج الطرح بالتقريب إلى أقرب عشرة 73 - 19 ؟", "options": ["90", "70", "50", "20"], "answer": 2, "explain": "نقرّب: 73≈70 و19≈20، والفرق التقديري 50."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "إذا رتّبت مها 35 خاتمًا في 7 صفوف بالتساوي، فكم خاتمًا في الصف الواحد؟", "options": ["5", "6", "7", "8"], "answer": 0, "explain": "35 ÷ 7 = 5 خواتم في الصف."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "وفّرت عائشة 20 ريالًا في الأسبوع الأول، و40 ريالًا في الأسبوع الثاني، و60 ريالًا في الأسبوع الثالث، بحسب هذا النمط كم ريالًا توفّر في الأسبوع الرابع؟", "options": ["120", "100", "90", "80"], "answer": 3, "explain": "التوفير يزيد 20 كل أسبوع: 20، 40، 60، 80."}, {"section": "السؤال الأول: اختر الإجابة الصحيحة", "q": "ما العدد الذي يجعل الجملة العددية (4 + 1) + 3 = 4 + (□ + 3) صحيحة؟", "options": ["1", "3", "5", "8"], "answer": 0, "explain": "الطرف الأول 8، و4+3=7، فيلزم □=1 ليكون الطرف الثاني 8."}, {"section": "السؤال الثاني (أ): املأ الفراغات", "q": "شجرتان يقف على كل شجرة منهما 8 طيور، فإن عدد الطيور على الشجرتين معًا هو:", "options": ["10", "14", "16", "24"], "answer": 2, "explain": "2 × 8 = 16 طائرًا."}, {"section": "السؤال الثاني (أ): املأ الفراغات", "q": "إذا كان مع كل طالب 5 كتب، فإن عدد الكتب مع 10 طلاب هو:", "options": ["15", "25", "50", "100"], "answer": 2, "explain": "10 × 5 = 50 كتابًا."}, {"section": "السؤال الثاني (أ): املأ الفراغات", "q": "العدد المناسب في □ الذي يجعل الجملة العددية 9 + 2 = 2 + □ صحيحة هو:", "options": ["2", "9", "11", "7"], "answer": 1, "explain": "بخاصية الإبدال في الجمع يكون العدد الناقص 9."}, {"section": "السؤال الثاني (أ): املأ الفراغات", "q": "ناتج الضرب 1 × 0 =", "options": ["1", "0", "10", "11"], "answer": 1, "explain": "ضرب أي عدد في صفر ناتجه صفر."}, {"section": "السؤال الثاني (أ): املأ الفراغات", "q": "إذا جمعت أمل 311 صورة، وجمعت هند 131 صورة، فإن التي جمعت صورًا أقل هي:", "options": ["أمل", "هند", "تساوتا", "لا يمكن معرفة ذلك"], "answer": 1, "explain": "131 أصغر من 311، فهند جمعت أقل."}, {"section": "السؤال الثاني (أ): املأ الفراغات", "q": "إذا أكل كل أرنب 6 جزرات، فإن عدد الجزر التي تأكلها 6 أرانب هو:", "options": ["12", "30", "36", "42"], "answer": 2, "explain": "6 × 6 = 36 جزرة."}, {"section": "السؤال الثاني (أ): املأ الفراغات", "q": "اكتب العدد 2365 بالصيغة التحليلية: 2365 =", "options": ["2000 + 300 + 60 + 5", "2000 + 30 + 60 + 5", "200 + 300 + 60 + 5", "2000 + 300 + 6 + 5"], "answer": 0, "explain": "2365 = 2000 + 300 + 60 + 5."}, {"section": "السؤال الثاني (أ): املأ الفراغات", "q": "أوجد ناتج الجمع: 290 + 463 =", "options": ["653", "743", "753", "763"], "answer": 2, "explain": "290 + 463 = 753."}, {"section": "السؤال الثاني (أ): املأ الفراغات", "q": "كم جناحًا لعشرة طيور؟", "options": ["10", "12", "20", "22"], "answer": 2, "explain": "لكل طائر جناحان: 10 × 2 = 20 جناحًا."}, {"section": "السؤال الثالث (أ): اختر من العمود الثاني", "q": "30 - 13 =", "options": ["37", "32", "18", "17"], "answer": 3, "explain": "30 - 13 = 17."}, {"section": "السؤال الثالث (أ): اختر من العمود الثاني", "q": "13 + 24 =", "options": ["37", "32", "18", "17"], "answer": 0, "explain": "13 + 24 = 37."}, {"section": "السؤال الثالث (أ): اختر من العمود الثاني", "q": "4 × 8 =", "options": ["37", "32", "18", "16"], "answer": 1, "explain": "4 × 8 = 32."}, {"section": "السؤال الثالث (أ): اختر من العمود الثاني", "q": "2 × 9 =", "options": ["37", "32", "18", "16"], "answer": 2, "explain": "2 × 9 = 18."}, {"section": "السؤال الثالث (أ): اختر من العمود الثاني", "q": "أوجد ناتج الطرح: 273 - 115 =", "options": ["148", "158", "168", "162"], "answer": 1, "explain": "273 - 115 = 158."}, {"section": "السؤال الثالث (أ): اختر من العمود الثاني", "q": "يحل محمد 3 مسائل رياضية يوميًا، فكم مسألة يحل في الأسبوع؟", "options": ["10", "18", "21", "24"], "answer": 2, "explain": "في الأسبوع 7 أيام: 3 × 7 = 21 مسألة."}, {"section": "السؤال الثالث (أ): اختر من العمود الثاني", "q": "يوجد 5 طاولات، على كل منها 3 كتب، ومع كل كتاب قلمان، ما عدد الأقلام كلها؟", "options": ["15", "20", "30", "10"], "answer": 2, "explain": "عدد الكتب 5×3=15 كتابًا، وعدد الأقلام 15×2=30 قلمًا."}]}], "skipped": []};
+var LETTERS = ["أ","ب","ج","د","هـ","و"];
+var state = { model:null, modelIdx:0, queue:[], idx:0, answers:[], mistakesMode:false };
+
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["screen-home","screen-quiz","screen-result"].forEach(function(s){
+    $(s).classList.toggle("hidden", s!==id);
+  });
+  window.scrollTo(0,0);
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+function renderHome(){
+  var box = $("models"); box.innerHTML = "";
+  DATA.models.forEach(function(m, mi){
+    var secs = {};
+    m.questions.forEach(function(q){ secs[q.section]=true; });
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "model-btn";
+    btn.innerHTML =
+      '<span class="region">نموذج ' + esc(m.region) + '</span>' +
+      '<span class="meta">' + m.questions.length + ' سؤالًا · ' + Object.keys(secs).length + ' أقسام<br>تصحيح فوري مع الشرح</span>' +
+      '<span class="start">ابدأ التدريب ▶</span>';
+    btn.addEventListener("click", function(){ startQuiz(mi, null); });
+    box.appendChild(btn);
+  });
+  show("screen-home");
+}
+
+function startQuiz(modelIdx, queue){
+  state.model = DATA.models[modelIdx];
+  state.modelIdx = modelIdx;
+  state.queue = queue || state.model.questions.map(function(_,i){ return i; });
+  state.idx = 0;
+  state.answers = [];
+  state.mistakesMode = !!queue;
+  show("screen-quiz");
+  renderQuestion();
+}
+
+function currentQ(){ return state.model.questions[state.queue[state.idx]]; }
+
+function renderQuestion(){
+  var q = currentQ();
+  var total = state.queue.length;
+  $("qcount").textContent = (state.idx+1) + " / " + total;
+  $("progress-fill").style.width = (state.idx/total*100) + "%";
+  $("section-tag").textContent = (state.mistakesMode ? "تدريب الأخطاء · " : "نموذج " + state.model.region + " · ") + q.section;
+  $("qtext").textContent = q.q;
+  var fb = $("feedback"); fb.className = "feedback";
+  $("next-btn").className = "next-btn";
+  $("next-btn").textContent = (state.idx === total-1) ? "عرض النتيجة 🏁" : "السؤال التالي ←";
+  updateScoreChip();
+  var box = $("options"); box.innerHTML = "";
+  q.options.forEach(function(opt, oi){
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "opt";
+    btn.innerHTML = '<span class="letter">' + (LETTERS[oi]||"") + '</span><span>' + esc(opt) + '</span>';
+    btn.addEventListener("click", function(){ choose(oi, btn); });
+    box.appendChild(btn);
+  });
+}
+
+function updateScoreChip(){
+  var right = state.answers.filter(function(a){ return a.correct; }).length;
+  $("score-chip").textContent = state.answers.length
+    ? "إجاباتك الصحيحة حتى الآن: " + right + " من " + state.answers.length
+    : "بالتوفيق يا بطل! 🌟";
+}
+
+function choose(oi, btn){
+  var q = currentQ();
+  var correct = (oi === q.answer);
+  state.answers.push({ qIdx: state.queue[state.idx], chosen: oi, correct: correct });
+  var opts = $("options").children;
+  for (var i=0;i<opts.length;i++){
+    opts[i].disabled = true;
+    if (i === q.answer) opts[i].classList.add("correct");
+  }
+  if (!correct) btn.classList.add("wrong");
+  var fb = $("feedback");
+  fb.className = "feedback show " + (correct ? "ok" : "bad");
+  $("verdict").textContent = correct ? "✅ أحسنت! إجابة صحيحة" : "❌ ليست الإجابة الصحيحة";
+  $("explain").textContent = q.explain;
+  $("next-btn").className = "next-btn show";
+  $("progress-fill").style.width = ((state.idx+1)/state.queue.length*100) + "%";
+  updateScoreChip();
+}
+
+$("next-btn").addEventListener("click", function(){
+  if (state.idx < state.queue.length - 1){ state.idx++; renderQuestion(); }
+  else { renderResult(); }
+});
+$("quit-btn").addEventListener("click", renderHome);
+
+function renderResult(){
+  var total = state.answers.length;
+  var right = state.answers.filter(function(a){ return a.correct; }).length;
+  var pct = total ? Math.round(right/total*100) : 0;
+  $("trophy").textContent = pct>=90 ? "🏆" : pct>=75 ? "🌟" : pct>=50 ? "💪" : "🌱";
+  $("big-score").innerHTML = right + ' <small>من ' + total + '</small>';
+  $("pct").textContent = "نتيجتك: " + pct + "٪" + (state.mistakesMode ? " في تدريب الأخطاء" : " في نموذج " + state.model.region);
+  $("result-msg").textContent =
+    pct>=90 ? "ممتاز يا بطل! أنت جاهز للاختبار المركزي 🎉" :
+    pct>=75 ? "عمل رائع! راجع أخطاءك القليلة وستكون جاهزًا تمامًا." :
+    pct>=50 ? "جيد! راجع الأخطاء في الأسفل وتدرّب عليها لترفع درجتك." :
+              "لا بأس، التدريب يصنع الأبطال! راجع الشرح وتدرّب على أخطائك ثم أعد المحاولة.";
+  var secs = {}, order = [];
+  state.answers.forEach(function(a){
+    var q = state.model.questions[a.qIdx];
+    if (!secs[q.section]){ secs[q.section] = {right:0,total:0}; order.push(q.section); }
+    secs[q.section].total++;
+    if (a.correct) secs[q.section].right++;
+  });
+  var sb = $("sec-breakdown"); sb.innerHTML = "";
+  order.forEach(function(name){
+    var s = secs[name];
+    var p = Math.round(s.right/s.total*100);
+    var row = document.createElement("div");
+    row.className = "sec-row";
+    row.innerHTML =
+      '<div class="sec-head"><span>' + esc(name) + '</span><span class="frac">' + s.right + ' / ' + s.total + '</span></div>' +
+      '<div class="bar"><i class="' + (p<60?"low":"") + '" style="width:' + p + '%"></i></div>';
+    sb.appendChild(row);
+  });
+  var wrong = state.answers.filter(function(a){ return !a.correct; });
+  var mw = $("mistakes"); mw.innerHTML = "";
+  $("mistakes-wrap").classList.remove("hidden");
+  if (wrong.length===0){
+    var done = document.createElement("div");
+    done.className = "mistake";
+    done.innerHTML = '<div class="m-right">🎉 لا أخطاء! أجبت عن كل الأسئلة إجابة صحيحة.</div>';
+    mw.appendChild(done);
+  }
+  wrong.forEach(function(a){
+    var q = state.model.questions[a.qIdx];
+    var div = document.createElement("div");
+    div.className = "mistake";
+    div.innerHTML =
+      '<div class="m-sec">' + esc(q.section) + '</div>' +
+      '<div class="m-q">' + esc(q.q) + '</div>' +
+      '<div class="m-yours">إجابتك: ' + esc(q.options[a.chosen]) + '</div>' +
+      '<div class="m-right">الإجابة الصحيحة: ' + esc(q.options[q.answer]) + '</div>' +
+      '<div class="m-explain">' + esc(q.explain) + '</div>';
+    mw.appendChild(div);
+  });
+  $("retry-mistakes-btn").classList.toggle("hidden", wrong.length===0);
+  $("retry-mistakes-btn").onclick = function(){
+    startQuiz(state.modelIdx, wrong.map(function(a){ return a.qIdx; }));
+  };
+  $("retry-all-btn").onclick = function(){ startQuiz(state.modelIdx, null); };
+  $("home-btn").onclick = renderHome;
+  show("screen-result");
+}
+
+renderHome();
+</script>
+</body>
+</html>
