@@ -123,6 +123,34 @@ details p{color:var(--muted);margin:0 0 14px;font-size:15px}
 .sum-action{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:16px;border-radius:999px;padding:12px 26px;min-height:48px}
 .sum-action:active{background:var(--wa-dark)}
 .sum-action svg{width:20px;height:20px;flex:none;fill:#fff}
+.password-hint{margin:12px 0 0;text-align:center;color:var(--muted);font-size:14px}
+.unlock-action{display:inline-flex;align-items:center;gap:8px;margin-top:16px;margin-inline-start:8px;background:transparent;color:var(--teal-dark);border:1.5px solid var(--teal);text-decoration:none;font-weight:800;font-size:15.5px;border-radius:999px;padding:11px 22px;min-height:48px}
+.unlock-action[hidden]{display:none}
+.unlock-action svg{width:19px;height:19px;flex:none}
+@media (prefers-color-scheme: dark){.unlock-action{color:var(--teal)}}
+.modal-backdrop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;background:rgba(6,32,38,.62)}
+.modal-backdrop[hidden]{display:none!important}
+.modal-card{position:relative;width:min(440px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:28px 24px 24px;box-shadow:0 24px 60px rgba(0,0,0,.28);text-align:center}
+.modal-close{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--surface2);color:var(--ink);font-size:24px;line-height:1;display:grid;place-items:center}
+.lock-badge{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:var(--surface2);color:var(--teal);display:grid;place-items:center}
+.lock-badge svg{width:28px;height:28px}
+.modal-card h2{font-size:24px;color:var(--navy)}
+.modal-subject{margin:8px 0 20px;color:var(--muted);font-size:15px}
+.modal-card label{display:block;text-align:start;font-weight:700;margin-bottom:8px}
+#passwordInput{width:100%;min-height:58px;border:1.5px solid var(--line);border-radius:16px;background:var(--chip);color:var(--ink);font-family:"Rubik",sans-serif;font-size:26px;font-weight:700;letter-spacing:.35em;text-align:center;direction:ltr;padding:10px 14px 10px 28px;outline:none}
+#passwordInput:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--surface2)}
+.password-error{display:none;margin:10px 0 0;color:#b42318;font-weight:700;font-size:14.5px}
+.password-error.show{display:block}
+@media (prefers-color-scheme: dark){.password-error{color:#ff9a8a}}
+.password-submit,.result-action{width:100%;margin-top:18px;border:0;border-radius:16px;background:var(--teal);color:#fff;padding:14px 18px;font-size:17px;font-weight:800;min-height:54px;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none}
+.password-submit:active,.result-action:active{background:var(--teal-dark)}
+.result-action.whatsapp{background:var(--wa)}
+.result-action.whatsapp:active{background:var(--wa-dark)}
+.password-result h3{font-size:21px;color:var(--navy);margin-bottom:8px}
+.password-result p{color:var(--muted);margin:0}
+.training-url{margin-top:16px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;direction:ltr;text-align:left;word-break:break-all;font-size:13px;line-height:1.6}
+.training-url a{color:var(--teal-dark);font-weight:700;text-decoration:none}
+@media (prefers-color-scheme: dark){.training-url a{color:var(--teal)}}
 footer{text-align:center;color:var(--muted);font-size:13.5px;padding:30px 0 10px}
 .bottombar{position:fixed;inset-inline:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(10,60,55,.12);padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .bottombar-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:14px}
@@ -201,6 +229,7 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:30px 0 10px
       <div class="step">
         <div class="step-label"><span class="step-num">4</span> المادة</div>
         <div class="subjects" id="subjectGrid" role="group" aria-label="اختيار المادة"></div>
+        <p class="password-hint">عند الضغط على مادة جاهزة ستظهر نافذة كلمة المرور لفتح رابطها.</p>
       </div>
       <div class="summary" aria-live="polite">
         <h3 id="sumTitle"></h3>
@@ -208,6 +237,10 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:30px 0 10px
         <div id="sumBody"></div>
         <div class="sum-price" id="sumPrice"></div>
         <a class="sum-action" id="sumAction" href="#" target="_blank" rel="noopener"></a>
+        <button class="unlock-action" id="unlockBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          عندي كلمة المرور
+        </button>
       </div>
     </div>
   </section>
@@ -268,6 +301,24 @@ https://bandlux36-ai.github.io/english/</pre>
   <footer>تدريب الاختبارات المركزية — 20 رابطًا جاهزًا للابتدائي من الثالث إلى السادس · الطلب عبر واتساب</footer>
 </div>
 
+<div class="modal-backdrop" id="passwordModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="passwordTitle" aria-describedby="passwordSubject">
+    <button class="modal-close" id="passwordClose" type="button" aria-label="إغلاق نافذة كلمة المرور">×</button>
+    <div class="lock-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </div>
+    <h2 id="passwordTitle">أدخل كلمة المرور</h2>
+    <p class="modal-subject" id="passwordSubject"></p>
+    <form id="passwordForm" novalidate>
+      <label for="passwordInput">كلمة المرور</label>
+      <input id="passwordInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" aria-describedby="passwordError">
+      <p class="password-error" id="passwordError" role="alert">كلمة المرور غير صحيحة، حاول مرة أخرى.</p>
+      <button class="password-submit" type="submit">فتح رابط المادة</button>
+    </form>
+    <div class="password-result" id="passwordResult" hidden aria-live="polite"></div>
+  </div>
+</div>
+
 <div class="bottombar">
   <div class="bottombar-in">
     <div class="bottom-price"><b class="price" id="bottomPrice">25 ريالًا</b><span id="bottomSel"></span></div>
@@ -300,6 +351,34 @@ var READY = {
   "الخامس الابتدائي": {math:[1], english:[1], science:[1,2]},
   "السادس الابتدائي": {arabic:[1,2], math:[1,2], science:[1,2], english:[1,2]}
 };
+var ACCESS_PASSWORD = "2030";
+/*
+  روابط التدريب داخل موقع GitHub نفسه بصيغة train/<slug>/.
+  لإضافة مادة لاحقًا: أضف سطرًا بصيغة "الصف|المادة|الفصل": "train/<slug>/"
+  مثال للمادة: english / math / science / arabic، والفصل: 1 أو 2.
+*/
+var TRAINING_LINKS = {
+  "الثالث الابتدائي|arabic|1": "train/khtbr-lgty-thlth-lfsl-l-wl/",
+  "الثالث الابتدائي|arabic|2": "train/khtbr-lgty-thlth-lfsl-lthny/",
+  "الثالث الابتدائي|math|1": "train/khtbr-rydyt-thlth-lfsl-l-wl/",
+  "الثالث الابتدائي|math|2": "train/khtbr-rydyt-thlth-lfsl-lthny/",
+  "الرابع الابتدائي|arabic|1": "train/khtbr-lgty-rb-lfsl-l-wl/",
+  "الرابع الابتدائي|math|1": "train/khtbr-rydyt-rb-lfsl-l-wl/",
+  "الرابع الابتدائي|science|1": "train/khtbr-lwm-rb-lfsl-l-wl/",
+  "الرابع الابتدائي|english|1": "train/khtbr-njlyzy-rb-lfsl-l-wl/",
+  "الخامس الابتدائي|math|1": "train/khtbr-rydyt-khms-lfsl-l-wl/",
+  "الخامس الابتدائي|science|1": "train/khtbr-lwm-khms-lfsl-l-wl/",
+  "الخامس الابتدائي|science|2": "train/khtbr-lwm-khms-lfsl-lthny/",
+  "الخامس الابتدائي|english|1": "train/khtbr-njlyzy-khms-lfsl-l-wl/",
+  "السادس الابتدائي|arabic|1": "train/khtbr-lgty-sds-lfsl-l-wl/",
+  "السادس الابتدائي|arabic|2": "train/khtbr-lgty-sds-lfsl-lthny/",
+  "السادس الابتدائي|math|1": "train/khtbr-rydyt-sds-lfsl-l-wl/",
+  "السادس الابتدائي|math|2": "train/khtbr-rydyt-sds-lfsl-lthny/",
+  "السادس الابتدائي|science|1": "train/khtbr-lwm-sds-lfsl-l-wl/",
+  "السادس الابتدائي|science|2": "train/khtbr-lwm-sds-lfsl-lthny/",
+  "السادس الابتدائي|english|1": "train/khtbr-njlyzy-sds-lfsl-l-wl/",
+  "السادس الابتدائي|english|2": "train/khtbr-njlyzy-sds-lfsl-lthny/"
+};
 
 function stageObj(){ return STAGES.filter(function(s){return s.id===state.stage;})[0]; }
 function subjectObj(){ return SUBJECTS.filter(function(s){return s.id===state.subject;})[0]; }
@@ -307,6 +386,12 @@ function semesterLabel(){ return state.semester===1 ? "الفصل الأول" : 
 function isReady(){
   var g = READY[state.grade];
   return !!(g && g[state.subject] && g[state.subject].indexOf(state.semester) !== -1);
+}
+function trainingLink(){
+  return TRAINING_LINKS[state.grade + "|" + state.subject + "|" + state.semester] || "";
+}
+function selectionLabel(){
+  return subjectObj().label() + " — الصف " + state.grade + " — " + semesterLabel();
 }
 
 function renderStages(){
@@ -350,7 +435,11 @@ function renderSubjects(){
     b.type = "button"; b.className = "subject";
     b.setAttribute("aria-pressed", state.subject===s.id ? "true" : "false");
     b.innerHTML = '<span class="ic" aria-hidden="true">'+s.icon+'</span>'+s.label()+'<small>'+s.sub+'</small>';
-    b.addEventListener("click", function(){ state.subject = s.id; renderAll(); });
+    b.addEventListener("click", function(){
+      state.subject = s.id;
+      renderAll();
+      if(isReady()) openPasswordModal();
+    });
     box.appendChild(b);
   });
 }
@@ -386,6 +475,7 @@ function renderSummary(){
   var action = document.getElementById("sumAction");
   action.href = href;
   action.innerHTML = waIcon + (ready ? "اطلب عبر واتساب" : "أشعرني عند التوفر عبر واتساب");
+  document.getElementById("unlockBtn").hidden = !ready;
   document.getElementById("orderBtn").href = href;
   document.getElementById("orderLabel").textContent = ready ? "اطلب عبر واتساب" : "أشعرني عند التوفر";
   document.getElementById("bottomPrice").textContent = ready ? "25 ريالًا" : "قريبًا";
@@ -393,6 +483,67 @@ function renderSummary(){
 }
 function renderAll(){ renderStages(); renderGrades(); renderSemesters(); renderSubjects(); renderSummary(); }
 renderAll();
+
+/* Password gate for ready subjects */
+var passwordModal = document.getElementById("passwordModal");
+var passwordForm = document.getElementById("passwordForm");
+var passwordInput = document.getElementById("passwordInput");
+var passwordError = document.getElementById("passwordError");
+var passwordResult = document.getElementById("passwordResult");
+
+function openPasswordModal(){
+  if(!isReady()) return;
+  document.getElementById("passwordSubject").textContent = selectionLabel();
+  passwordForm.hidden = false;
+  passwordResult.hidden = true;
+  passwordResult.innerHTML = "";
+  passwordError.classList.remove("show");
+  passwordInput.value = "";
+  passwordModal.hidden = false;
+  document.body.style.overflow = "hidden";
+  setTimeout(function(){ passwordInput.focus(); }, 30);
+}
+function closePasswordModal(){
+  passwordModal.hidden = true;
+  document.body.style.overflow = "";
+  var selected = document.querySelector('.subject[aria-pressed="true"]');
+  if(selected) selected.focus();
+}
+document.getElementById("unlockBtn").addEventListener("click", openPasswordModal);
+document.getElementById("passwordClose").addEventListener("click", closePasswordModal);
+passwordModal.addEventListener("click", function(e){
+  if(e.target === passwordModal) closePasswordModal();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && !passwordModal.hidden) closePasswordModal();
+});
+passwordInput.addEventListener("input", function(){
+  passwordError.classList.remove("show");
+});
+passwordForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  if(passwordInput.value.trim() !== ACCESS_PASSWORD){
+    passwordError.classList.add("show");
+    passwordInput.focus();
+    passwordInput.select();
+    return;
+  }
+  var link = trainingLink();
+  passwordForm.hidden = true;
+  passwordResult.hidden = false;
+  if(link){
+    passwordResult.innerHTML =
+      "<h3>تم فتح رابط المادة ✓</h3>" +
+      "<p>" + selectionLabel() + "</p>" +
+      '<div class="training-url"><a href="' + link + '" target="_blank" rel="noopener">' + link + "</a></div>" +
+      '<a class="result-action" href="' + link + '" target="_blank" rel="noopener">ابدأ التدريب الآن</a>';
+  } else {
+    passwordResult.innerHTML =
+      "<h3>كلمة المرور صحيحة ✓</h3>" +
+      "<p>رابط هذه المادة سيصلك عبر واتساب بعد تأكيد الطلب.</p>" +
+      '<a class="result-action whatsapp" href="' + document.getElementById("orderBtn").href + '" target="_blank" rel="noopener">تأكيد الطلب عبر واتساب</a>';
+  }
+});
 
 /* Share button */
 var SITE_URL = "https://bandlux36-ai.github.io/english/";
