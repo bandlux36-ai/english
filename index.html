@@ -31,14 +31,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans A
 button{font-family:inherit;cursor:pointer;min-height:44px}
 h1,h2,h3{font-family:"Rubik","IBM Plex Sans Arabic",sans-serif;line-height:1.35;margin:0}
 .wrap{max-width:880px;margin:0 auto;padding:0 18px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 4px}
-.brand{font-weight:700;color:var(--navy);font-size:15px}
-#installBtn{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;box-shadow:var(--shadow);white-space:nowrap;flex:none}
-.brand{white-space:nowrap}
-@media (prefers-color-scheme: dark){#installBtn{background:#1d4a73}}
-#installBtn svg{width:18px;height:18px;flex:none}
-#installNotice{display:none;background:var(--notice-bg);color:var(--notice-ink);border:1px solid var(--notice-line);border-radius:14px;padding:12px 16px;margin-top:12px;font-size:14.5px}
-#installNotice.show{display:block}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:16px 0 4px}
+.brand{font-weight:700;color:var(--navy);font-size:15px;white-space:nowrap}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+#installBtn,#shareBtn{color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;box-shadow:var(--shadow);white-space:nowrap;flex:none}
+#installBtn{background:var(--navy)}
+#shareBtn{background:var(--teal)}
+#shareBtn:active{background:var(--teal-dark)}
+@media (prefers-color-scheme: dark){#installBtn{background:#1d4a73}#shareBtn{background:#0b7a6e}}
+#installBtn svg,#shareBtn svg{width:18px;height:18px;flex:none}
+#installNotice,#shareNotice{display:none;background:var(--notice-bg);color:var(--notice-ink);border:1px solid var(--notice-line);border-radius:14px;padding:12px 16px;margin-top:12px;font-size:14.5px}
+#installNotice.show,#shareNotice.show{display:block}
+#shareNotice{background:#dcf5e3;color:#0d6b34;border-color:#a9dfba;font-weight:700;text-align:center}
+@media (prefers-color-scheme: dark){#shareNotice{background:#123d24;color:#7fe0a8;border-color:#1e5c38}}
+@media(max-width:480px){#installBtn,#shareBtn{padding:9px 12px;font-size:13.5px;gap:6px}}
 .hero{text-align:center;padding:22px 0 8px}
 .badge{display:inline-block;background:var(--surface2);color:var(--teal-dark);font-weight:700;font-size:14px;border-radius:999px;padding:6px 16px}
 @media (prefers-color-scheme: dark){.badge{color:var(--teal)}}
@@ -124,11 +130,18 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:30px 0 10px
 <div class="wrap">
   <div class="topbar">
     <div class="brand">تدريب الاختبارات المركزية</div>
-    <button id="installBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-      أضف إلى شاشة جوالك
-    </button>
+    <div class="top-actions">
+      <button id="shareBtn" type="button" aria-label="مشاركة رابط الموقع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        مشاركة الرابط
+      </button>
+      <button id="installBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        أضف إلى شاشة جوالك
+      </button>
+    </div>
   </div>
+  <div id="shareNotice" role="status">تم نسخ الرابط ✓ الصقه الآن في واتساب أو أي مكان تريد مشاركته فيه.</div>
   <div id="installNotice" role="status">للتثبيت المباشر على شاشة جوالك افتح هذه الصفحة في متصفح <b>Chrome</b> ثم اضغط زر «أضف إلى شاشة جوالك»، وستظهر نافذة التثبيت فورًا. بعض المتصفحات الأخرى لا تسمح بالتثبيت المباشر من داخل الصفحة.</div>
 
   <header class="hero">
@@ -316,6 +329,42 @@ function renderSummary(){
 }
 function renderAll(){ renderStages(); renderGrades(); renderSubjects(); renderSummary(); }
 renderAll();
+
+/* Share button */
+var SITE_URL = "https://bandlux36-ai.github.io/english/";
+document.getElementById("shareBtn").addEventListener("click", function(){
+  var shareData = {
+    title: "تدريب الاختبارات المركزية",
+    text: "درّب ابنك على الاختبار المركزي من الجوال — روابط تدريب تفاعلية من الصف الأول الابتدائي إلى ثالث ثانوي، بسعر 25 ريالًا لكل رابط مادة.",
+    url: SITE_URL
+  };
+  if(navigator.share){
+    navigator.share(shareData).catch(function(err){
+      if(err && err.name === "AbortError") return;
+      copySiteLink();
+    });
+  } else {
+    copySiteLink();
+  }
+  function copySiteLink(){
+    function done(){
+      var notice = document.getElementById("shareNotice");
+      notice.classList.add("show");
+      notice.scrollIntoView({behavior:"smooth", block:"nearest"});
+      setTimeout(function(){ notice.classList.remove("show"); }, 4000);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(SITE_URL).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = SITE_URL; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+  }
+});
 
 /* Install button */
 var deferredPrompt = null;
